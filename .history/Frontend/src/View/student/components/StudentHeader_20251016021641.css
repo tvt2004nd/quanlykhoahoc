@@ -1,0 +1,340 @@
+/* src/View/student/components/StudentHeader.css */
+/* Updated to align with TeacherHeader and modern aesthetics */
+
+:root {
+  --student-header-bg: #ffffff; /* Clean white background */
+  --student-header-shadow: rgba(0, 0, 0, 0.08); /* Subtle shadow */
+  --student-nav-link-color: #34495e; /* Darker text for links */
+  --student-nav-link-hover: #3498db; /* A vibrant blue for hover/active */
+  --student-primary-color: #3498db; /* Main brand color */
+  --student-accent-color: #1abc9c; /* Secondary accent color (green) */
+  --student-text-dark: #2c3e50; /* Dark text */
+  --student-text-light: #7f8c8d; /* Lighter text for icons/secondary info */
+  --student-border-color: #e0e0e0; /* Light border */
+
+  /* Header heights for layout compensation */
+  --student-header-desktop-height: 80px; /* Match Teacher's desktop height */
+  --student-header-tablet-height: 120px; /* Match Teacher's tablet height */
+  --student-header-mobile-height: 55px; /* Match Teacher's mobile height */
+}
+
+.student-header {
+  display: flex;
+  justify-content: center; /* Center the content wrapper */
+  align-items: center;
+  padding: 15px 30px; /* This padding should match the .student-page-content-wrapper horizontal padding */
+  background-color: var(--student-header-bg);
+  box-shadow: 0 2px 10px var(--student-header-shadow);
+
+  position: fixed; /* Fixed position */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--student-header-desktop-height); /* Desktop height */
+  box-sizing: border-box;
+  z-index: 1000;
+  border-bottom: 1px solid var(--student-border-color);
+}
+
+/* New container for header content to control its max-width */
+.header-content-wrapper {
+  display: flex;
+  justify-content: space-between; /* Pushes children (logo and nav) to ends */
+  align-items: center;
+  width: 100%;
+  max-width: 1200px; /* Max width to align with main content and footer */
+  /* margin: 0 auto; Removed, as parent .student-header is now centering it */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  /* Removed gap: 30px; as there's nothing between logo and nav on the left side anymore */
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 800; /* Bolder logo */
+  font-size: 1.6rem; /* Larger logo font */
+  letter-spacing: -0.8px;
+  transition: all 0.3s ease;
+  background: linear-gradient(
+    90deg,
+    var(--student-primary-color),
+    var(--student-accent-color) 70%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* Gradient text for logo */
+  white-space: nowrap;
+  margin-right: 2000px;
+}
+
+.header-logo:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.logo-icon {
+  margin-right: 8px;
+  color: var(--student-primary-color); /* Icon color */
+}
+
+/* Nav Links */
+.header-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Space between nav items */
+  flex-shrink: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--student-nav-link-color);
+  font-weight: 600; /* Bolder nav links */
+  font-size: 1.05rem; /* Larger font size */
+  padding: 8px 0; /* Consistent padding */
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-item svg {
+  margin-right: 5px; /* Space between icon and text */
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--student-primary-color),
+    var(--student-accent-color)
+  );
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+.nav-item:hover {
+  color: var(--student-nav-link-hover);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.nav-item.active {
+  color: var(--student-primary-color);
+}
+
+.cart-link {
+  position: relative;
+}
+
+/* User Menu Dropdown */
+.user-menu-dropdown {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 20px; /* Add some space between last nav link and user dropdown */
+}
+
+.user-menu-toggle {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 12px; /* Consistent padding */
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.user-menu-toggle:hover,
+.user-menu-dropdown.open .user-menu-toggle {
+  background-color: #f0f2f5; /* Light hover background */
+}
+
+.header-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid var(--student-primary-color); /* Border with primary color */
+  transition: all 0.3s ease;
+}
+
+.user-menu-toggle:hover .header-avatar {
+  border-color: var(--student-accent-color); /* Accent color on hover */
+  transform: scale(1.05);
+}
+
+.student-name {
+  font-weight: 600;
+  color: var(--student-text-dark);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--student-header-bg);
+  border: 1px solid var(--student-border-color);
+  border-radius: 8px;
+  box-shadow: 0 5px 25px var(--student-header-shadow);
+  min-width: 200px;
+  overflow: hidden;
+  margin-top: 10px; /* Space below toggle */
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.user-menu-dropdown.open .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px; /* Consistent padding */
+  text-decoration: none;
+  color: var(--student-text-dark);
+  font-size: 0.95rem; /* Consistent font size */
+  transition: all 0.2s ease;
+}
+
+.dropdown-item .lucide {
+  color: var(--student-text-light);
+}
+
+.dropdown-item:hover {
+  background-color: #f0f8ff; /* Light blue background on hover */
+  color: var(--student-primary-color);
+}
+
+.dropdown-item:hover .lucide {
+  color: var(--student-primary-color);
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: #e74c3c; /* Red for logout */
+  font-weight: 500;
+  border-top: 1px solid var(--student-border-color);
+  margin-top: 5px;
+  padding: 12px 20px; /* Consistent padding */
+}
+
+.logout-button:hover {
+  background-color: #ffebeb; /* Light red hover */
+  color: #c0392b; /* Darker red on hover */
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 992px) {
+  .student-header {
+    height: var(--student-header-tablet-height); /* Tablet height */
+    padding: 15px 25px; /* Adjust padding for tablet */
+  }
+
+  .header-content-wrapper {
+    flex-direction: column; /* Stack items vertically */
+    align-items: flex-start;
+    gap: 15px; /* Spacing for stacked items */
+    max-width: 900px; /* Adjust max-width for tablet */
+    margin: 0; /* Remove auto margin when stacked */
+  }
+
+  .header-left {
+    width: 100%;
+    justify-content: space-between; /* Logo left, User dropdown toggle right */
+  }
+
+  .header-nav-links {
+    width: 100%;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    border-top: 1px solid var(--student-border-color);
+    padding-top: 10px;
+  }
+
+  .nav-item {
+    font-size: 0.95rem; /* Smaller font for tablet nav */
+    padding: 3px 0;
+  }
+
+  .user-menu-dropdown {
+    width: 100%;
+    margin-left: 0; /* Reset margin on smaller screens */
+    margin-top: 15px; /* Add space below nav links */
+    order: 3; /* Push dropdown below nav links */
+  }
+
+  .user-menu-toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+  }
+
+  .dropdown-content {
+    width: calc(100% - 0px); /* Full width within header-content-wrapper */
+    left: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-header {
+    height: var(--student-header-mobile-height); /* Mobile height */
+    padding: 10px 15px; /* Adjust padding */
+  }
+  .header-content-wrapper {
+    max-width: 768px; /* Adjust max-width for mobile */
+  }
+  .header-logo {
+    font-size: 1.4rem;
+    margin-right: 15px;
+  }
+  .header-avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .student-name {
+    display: none; /* Hide name on very small screens */
+  }
+  .nav-item {
+    font-size: 0.9rem;
+  }
+}

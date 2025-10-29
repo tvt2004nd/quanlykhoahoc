@@ -1,0 +1,359 @@
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { apiFetch } from "../../../utils/api";
+import "./AdminPayments.css";
+
+// Hàm helper để lấy thông tin user an toàn
+const getUserInfo = (user, field, userCache) => {
+  if (typeof user === "object" && user !== null && user[field]) {
+    return user[field];
+  }
+  if (
+    typeof user === "number" &&
+    userCache &&
+    userCache[user] &&
+    userCache[user][field]
+  ) {
+    return userCache[user][field];
+  }
+  if (typeof user === "number") {
+    return `ID: ${user} (Đang tải...)`;
+  }
+  return "N/A";
+};
+
+export default function AdminPayments() {
+  const [allPayments, setAllPayments] = useState([]);
+  const [filteredPayments, setFilteredPayments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const [userCache, setUserCache] = useState({});
+  const fetchingUserIds = useRef(new Set());
+  const courseCache = useRef({});
+  const fetchingCourseIds = useRef(new Set());
+
+  const itemsPerPage = 10;
+
+  const getCourseInfo = useCallback(async (enrollmentId) => {
+    if (!enrollmentId) return null;
+
+    if (courseCache.current[enrollmentId]) {
+      return courseCache.current[enrollmentId];
+    }
+
+    if (fetchingCourseIds.current.has(enrollmentId)) {
+      return { name: "Đang tải...", id: enrollmentId };
+    }
+
+    fetchingCourseIds.current.add(enrollmentId);
+    try {
+      const courseData = await apiFetch(
+        `/admin/enrollment/${enrollmentId}/course`
+      );
+      courseCache.current = {
+        ...courseCache.current,
+        [enrollmentId]: courseData,
+      };
+      return courseData;
+    } catch (err) {
+      console.error(
+        `Failed to fetch course for enrollment ${enrollmentId}:`,
+        err
+      );
+      courseCache.current = {
+        ...courseCache.current,
+        [enrollmentId]: { name: "Lỗi tải khóa học", id: enrollmentId },
+      };
+      return courseCache.current[enrollmentId];
+    } finally {
+      fetchingCourseIds.current.delete(enrollmentId);
+    }
+  }, []);
+
+  const fetchUserDetails = useCallback(
+    async (userId) => {
+      if (fetchingUserIds.current.has(userId) || userCache[userId]) {
+        return;
+      }
+
+      fetchingUserIds.current.add(userId);
+      try {
+        const userData = await apiFetch(`/admin/user/detail/${userId}`);
+        setUserCache((prevCache) => ({
+          ...prevCache,
+          [userId]: userData,
+        }));
+      } catch (err) {
+        console.error(`Failed to fetch user ${userId}:`, err);
+        setUserCache((prevCache) => ({
+          ...prevCache,
+          [userId]: { name: "Lỗi tải", email: "Lỗi tải" },
+        }));
+      } finally {
+        fetchingUserIds.current.delete(userId);
+      }
+    },
+    [userCache]
+  );
+
+  useEffect(() => {
+    const fetchPaymentsData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await apiFetch("/admin/payments");
+        setAllPayments(data);
+        filterAndPaginatePayments(data, searchTerm, selectedMonth, 1);
+
+        const userIdsToFetch = new Set();
+        const enrollmentIdsToFetchCourse = new Set();
+
+        data.forEach((payment) => {
+          if (typeof payment.user === "number" && !userCache[payment.user]) {
+            userIdsToFetch.add(payment.user);
+          } else if (
+            typeof payment.user === "object" &&
+            payment.user !== null &&
+            !userCache[payment.user.id]
+          ) {
+            setUserCache((prevCache) => ({
+              ...prevCache,
+              [payment.user.id]: payment.user,
+            }));
+          }
+
+          if (
+            payment.enrollment &&
+            typeof payment.enrollment === "number" &&
+            !courseCache.current[payment.enrollment]
+          ) {
+            enrollmentIdsToFetchCourse.add(payment.enrollment);
+          }
+        });
+
+        userIdsToFetch.forEach((id) => fetchUserDetails(id));
+        enrollmentIdsToFetchCourse.forEach((id) => getCourseInfo(id));
+      } catch (err) {
+        setError(err.message);
+        setAllPayments([]);
+        setFilteredPayments([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPaymentsData();
+  }, [fetchUserDetails, selectedMonth, getCourseInfo]);
+
+  const filterAndPaginatePayments = (paymentsList, search, month, page) => {
+    let currentFiltered = paymentsList;
+
+    if (search) {
+      const lowercasedSearch = search.toLowerCase();
+      currentFiltered = currentFiltered.filter((payment) => {
+        const userIdString = String(payment.id);
+        const userName = getUserInfo(
+          payment.user,
+          "name",
+          userCache
+        ).toLowerCase();
+        const userEmail = getUserInfo(
+          payment.user,
+          "email",
+          userCache
+        ).toLowerCase();
+        const paymentMethod = payment.method
+          ? payment.method.toLowerCase()
+          : "";
+
+        const courseNameFromCache =
+          payment.enrollment && courseCache.current[payment.enrollment]
+            ? courseCache.current[payment.enrollment].name.toLowerCase()
+            : "";
+
+        return (
+          userIdString.includes(lowercasedSearch) ||
+          userName.includes(lowercasedSearch) ||
+          userEmail.includes(lowercasedSearch) ||
+          paymentMethod.includes(lowercasedSearch) ||
+          courseNameFromCache.includes(lowercasedSearch)
+        );
+      });
+    }
+
+    if (month && month !== "") {
+      const selectedMonthNum = parseInt(month, 10);
+      currentFiltered = currentFiltered.filter((payment) => {
+        const paymentMonth = new Date(payment.date).getMonth() + 1;
+        return paymentMonth === selectedMonthNum;
+      });
+    }
+
+    setFilteredPayments(currentFiltered);
+    setCurrentPage(page);
+  };
+
+  useEffect(() => {
+    filterAndPaginatePayments(
+      allPayments,
+      searchTerm,
+      selectedMonth,
+      currentPage
+    );
+  }, [searchTerm, selectedMonth, currentPage, allPayments, userCache]);
+
+  const handleSearchChange = (e) => {
+    setSearchTerm(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const handleMonthChange = (e) => {
+    setSelectedMonth(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const totalPages = Math.ceil(filteredPayments.length / itemsPerPage);
+
+  const paginatedPayments = filteredPayments.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  const handlePageChange = (newPage) => {
+    if (newPage > 0 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
+  const months = Array.from({ length: 12 }, (_, i) => ({
+    value: String(i + 1).padStart(2, "0"),
+    label: `Tháng ${i + 1}`,
+  }));
+
+  if (loading)
+    return <div className="admin-loading">Đang tải dữ liệu thanh toán...</div>;
+  if (error) return <div className="admin-error">Lỗi: {error}</div>;
+
+  return (
+    <div className="admin-page-container">
+      <h1 className="admin-page-title">Quản lý Thanh toán</h1>
+
+      <div className="admin-controls">
+        <input
+          type="text"
+          placeholder="Tìm kiếm theo ID, học viên, email, phương thức, khóa học..."
+          className="admin-search-input"
+          value={searchTerm}
+          onChange={handleSearchChange}
+        />
+        <select
+          className="admin-select-filter"
+          value={selectedMonth}
+          onChange={handleMonthChange}
+        >
+          <option value="">Tất cả các tháng</option>
+          {months.map((month) => (
+            <option key={month.value} value={month.value}>
+              {month.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="admin-table-wrapper">
+        <table className="admin-data-table">
+          <thead>
+            <tr>
+              <th>ID Giao dịch</th>
+              <th>Học viên</th>
+              <th>Email Học viên</th>
+              <th>Khóa học</th>
+              <th>Số tiền</th>
+              <th>Phương thức</th>
+              <th>Ngày</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paginatedPayments.length === 0 ? (
+              <tr>
+                <td colSpan="8" className="no-data-message">
+                  Không có dữ liệu thanh toán nào phù hợp.
+                </td>
+              </tr>
+            ) : (
+              paginatedPayments.map((payment) => {
+                const userName = getUserInfo(payment.user, "name", userCache);
+                const userEmail = getUserInfo(payment.user, "email", userCache);
+                const displayStatus =
+                  payment.status ||
+                  (payment.id % 3 === 0 ? "PENDING" : "SUCCESS");
+
+                const courseNameInTable =
+                  payment.enrollment && courseCache.current[payment.enrollment]
+                    ? courseCache.current[payment.enrollment].name
+                    : payment.enrollment
+                    ? "Đang tải..."
+                    : "N/A";
+
+                return (
+                  <tr key={payment.id}>
+                    <td>{payment.id}</td>
+                    <td>{userName}</td>
+                    <td>{userEmail}</td>
+                    <td>{courseNameInTable}</td>
+                    <td>{payment.amount.toLocaleString("vi-VN")} VND</td>
+                    <td>{payment.method}</td>
+                    <td>
+                      {new Date(payment.date).toLocaleDateString("vi-VN")}
+                    </td>
+                    <td>
+                      <span
+                        className={`payment-status ${
+                          displayStatus === "SUCCESS"
+                            ? "success"
+                            : displayStatus === "PENDING"
+                            ? "pending"
+                            : "failed"
+                        }`}
+                      >
+                        {displayStatus === "SUCCESS"
+                          ? "Thành công"
+                          : displayStatus === "PENDING"
+                          ? "Đang chờ"
+                          : "Thất bại"}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="pagination-fixed-bottom">
+        <div className="admin-pagination">
+          <button
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Trước
+          </button>
+          <span>
+            Trang {currentPage} trên {totalPages === 0 ? 1 : totalPages}
+          </span>
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages || totalPages === 0}
+          >
+            Sau
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

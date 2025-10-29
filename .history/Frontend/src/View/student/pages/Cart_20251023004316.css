@@ -1,0 +1,670 @@
+/* ===================================== */
+/* General Page Styling */
+/* ===================================== */
+body {
+  background-color: #f0f2f5; /* Light grey background for the whole page */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin-top: 80px; /* Adjust if you have a fixed header */
+  padding: 0;
+}
+
+.cart-page-container {
+  max-width: 1800px; /* Max width for the content */
+  margin: 30px auto; /* Center the content with some top/bottom margin */
+  padding: 0 20px; /* Padding on sides for smaller screens */
+  animation: fadeIn 0.5s ease-out; /* Simple fade-in animation */
+  margin-top: 100px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-title {
+  font-size: 2.8rem;
+  color: #2c3e50; /* Darker title color */
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.page-title .fas {
+  color: #5624d0; /* Brand color for main icon */
+  font-size: 0.9em;
+}
+
+/* ===================================== */
+/* Loading and Error States */
+/* ===================================== */
+.loading-container,
+.empty-cart-message {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-top: 30px;
+}
+
+.loading-container .fas,
+.empty-cart-message .fas {
+  font-size: 5em;
+  color: #95a5a6; /* Muted color for info icons */
+  margin-bottom: 25px;
+}
+
+.loading-container p,
+.empty-cart-message p {
+  font-size: 1.3rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.empty-cart-message .browse-courses-link {
+  color: #5624d0;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: color 0.2s ease;
+}
+
+.empty-cart-message .browse-courses-link:hover {
+  color: #441e9b;
+  text-decoration: underline;
+}
+
+.error-message-box {
+  background-color: #ffebee; /* Light red background for error */
+  border: 1px solid #e74c3c; /* Red border */
+  color: #e74c3c; /* Red text */
+}
+
+.error-message-box .fas {
+  color: #e74c3c;
+}
+
+.error-message-box .error-text {
+  color: #e74c3c;
+}
+
+.retry-btn {
+  background-color: #5624d0;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.retry-btn:hover {
+  background-color: #441e9b;
+  transform: translateY(-2px);
+}
+
+/* ===================================== */
+/* Cart Layout - Main Structure */
+/* ===================================== */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr; /* Default to single column for small screens */
+  gap: 30px;
+}
+
+/* Responsive Grid for larger screens */
+@media (min-width: 992px) {
+  .cart-layout {
+    grid-template-columns: 2fr 1fr; /* Two columns: 2/3 for items, 1/3 for summary */
+    align-items: start; /* Align items to the top of their grid area */
+  }
+}
+
+/* Enrollment Lists Wrapper - Container for all lists on the left */
+.enrollment-lists-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Space between different section cards */
+  min-height: 500px;
+}
+
+/* Section Card Styling (for PENDING, CANCELLED, COMPLETED lists) */
+.section-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+.section-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.section-card h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #34495e; /* Section title color */
+}
+
+/* Specific Section Icon Colors */
+.cart-items-list h2 .fas {
+  color: #f39c12; /* Orange for PENDING icon */
+}
+.cancelled-items-list h2 .fas {
+  color: #e74c3c; /* Red for CANCELLED icon */
+}
+.completed-items-list h2 .fas {
+  color: #27ae60; /* Green for COMPLETED icon */
+}
+
+/* ===================================== */
+/* Cart Item Card Styling */
+/* ===================================== */
+.cart-item-card {
+  display: flex;
+  justify-content: space-between; /* Space between details and action buttons */
+  align-items: center; /* Vertically center items */
+  gap: 15px; /* Adjust gap */
+  padding: 20px;
+  border: 1px solid #ecf0f1;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  background-color: #fefefe;
+  transition: all 0.2s ease-in-out;
+}
+
+.cart-item-card:last-child {
+  margin-bottom: 0;
+}
+
+.cart-item-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.cart-item-image {
+  width: 140px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item-no-image-placeholder {
+  width: 140px;
+  height: 90px;
+  background-color: #ecf0f1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #bdc3c7;
+  font-size: 0.9em;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cart-item-no-image-placeholder .fas {
+  font-size: 2.5em;
+  margin-bottom: 8px;
+}
+
+.cart-item-details {
+  flex-grow: 1; /* Allows details to take up available space */
+  max-width: calc(
+    100% - 140px - 15px - 160px
+  ); /* Adjust max-width based on image and button group */
+}
+
+.cart-item-details h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.cart-item-details p {
+  font-size: 1rem;
+  color: #616e7c;
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+
+.cart-item-details strong {
+  color: #34495e;
+}
+
+/* Price Display */
+.price-info {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #95a5a6;
+  font-size: 0.95em;
+  margin-right: 8px;
+}
+.original-price-completed {
+  /* Specific for completed if needed, but original-price handles strikethrough */
+  text-decoration: line-through;
+  color: #95a5a6;
+  font-size: 0.95em;
+  margin-right: 8px;
+}
+
+.discounted-price {
+  color: #e74c3c; /* Red for discounted price */
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.paid-price {
+  color: #27ae60; /* Green for paid price in completed items */
+  font-weight: bold;
+  font-size: 0.6em;
+}
+
+.promotion-tag {
+  background-color: #fdf2e9; /* Lighter orange background */
+  color: #e67e22; /* Orange text */
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 8px;
+  display: inline-block;
+}
+.promotion-tag-completed {
+  background-color: #e8f5e9; /* Lighter green */
+  color: #1a6d2f; /* Darker green */
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 8px;
+  display: inline-block;
+}
+
+.promotion-tag-cancelled {
+  background-color: #ffe6e6; /* Light red */
+  color: #e74c3c; /* Red */
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 8px;
+  display: inline-block;
+  opacity: 0.8;
+}
+
+.promotion-details {
+  font-size: 0.95em;
+  color: #3498db; /* Blue for promotion text */
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: italic;
+}
+
+.promotion-details .fas {
+  color: #3498db;
+}
+
+/* ===================================== */
+/* Action Buttons Group for PENDING items */
+/* ===================================== */
+.action-buttons-group {
+  display: flex;
+  flex-direction: column; /* Stack buttons vertically */
+  gap: 10px;
+  flex-shrink: 0; /* Prevent the group from shrinking */
+  margin-left: 20px; /* Space from course details */
+  min-width: 160px; /* Ensure buttons have consistent width */
+}
+
+.pay-now-btn {
+  background-color: #27ae60; /* Green for pay now button */
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center; /* Center icon and text */
+  flex-shrink: 0;
+}
+
+.pay-now-btn:hover {
+  background-color: #219d54;
+  transform: translateY(-2px);
+}
+
+.remove-btn {
+  background-color: #e74c3c; /* Red for remove button */
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center; /* Center icon and text */
+  flex-shrink: 0;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* ===================================== */
+/* Cart Summary - Now primarily informational */
+/* ===================================== */
+.cart-summary-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  position: sticky; /* Make summary sticky */
+  top: 110px; /* Stick from the top, considering fixed header if any */
+  max-height: fit-content;
+  min-height: auto; /* Allow height to be dynamic for informational content */
+  text-align: left;
+}
+
+.cart-summary-card h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 1.15rem;
+  color: #555;
+}
+
+.summary-line strong {
+  color: #34495e;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.summary-note {
+  font-size: 0.95rem;
+  color: #7f8c8d;
+  margin-top: 30px; /* More space for the informational note */
+  text-align: center;
+  line-height: 1.5;
+}
+
+.summary-no-pending-message {
+  color: #7f8c8d;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Hide the old checkout button */
+.checkout-btn {
+  display: none;
+}
+
+/* ===================================== */
+/* CANCELLED Items Styling */
+/* ===================================== */
+.cart-item-card.cancelled {
+  opacity: 0.8;
+  background-color: #fdfdfe;
+  border: 1px dashed #dcdfe4;
+  position: relative;
+  overflow: hidden;
+}
+
+.cart-item-card.cancelled::before {
+  content: "ĐÃ HỦY";
+  position: absolute;
+  top: 68px;
+  right: -35px;
+  background-color: #e74c3c;
+  color: white;
+  padding: 6px 35px;
+  font-weight: bold;
+  font-size: 0.95em;
+  transform: rotate(45deg);
+  transform-origin: 100% 0%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+.cart-item-card.cancelled .cart-item-image {
+  filter: grayscale(70%);
+  opacity: 0.8;
+}
+
+.cart-item-card.cancelled .cart-item-details h3 {
+  color: #7f8c8d;
+}
+
+.cart-item-card.cancelled .cancelled-price-display {
+  color: #95a5a6;
+  text-decoration: line-through;
+  font-weight: normal;
+  font-size: 1em;
+}
+
+.cart-item-card.cancelled .promotion-details {
+  color: #a0a0a0;
+  font-style: italic;
+}
+
+.cart-item-card.cancelled .cancelled-status {
+  font-weight: bold;
+  color: #e74c3c;
+  margin-top: 10px;
+}
+
+.cart-item-card.cancelled .action-buttons-group {
+  display: none; /* Hide action buttons for cancelled items */
+}
+
+/* ===================================== */
+/* COMPLETED Items Styling */
+/* ===================================== */
+.cart-item-card.completed {
+  background-color: #f7fcf8;
+  border: 1px solid #d4edda;
+  position: relative;
+}
+
+.cart-item-card.completed::before {
+  content: "ĐÃ THANH TOÁN";
+  position: absolute;
+  top: 18px;
+  right: -35px;
+  background-color: #27ae60;
+  color: white;
+  padding: 6px 35px;
+  font-weight: bold;
+  font-size: 0.95em;
+  transform: rotate(45deg);
+  transform-origin: 100% 0%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+.cart-item-card.completed .cart-item-image {
+  filter: none;
+}
+
+.cart-item-card.completed .cart-item-details h3 {
+  color: #34495e;
+}
+
+.cart-item-card.completed .completed-status {
+  font-weight: bold;
+  color: #27ae60;
+  margin-top: 10px;
+}
+
+.cart-item-card.completed .action-buttons-group {
+  display: none; /* Hide action buttons for completed items */
+}
+
+/* ===================================== */
+/* General Button Styling (reusable) */
+/* ===================================== */
+.modern-action-btn {
+  background-color: #5624d0;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modern-action-btn:hover {
+  background-color: #441e9b;
+  transform: translateY(-2px);
+}
+
+/* ===================================== */
+/* Responsive Adjustments */
+/* ===================================== */
+@media (max-width: 991px) {
+  .page-title {
+    font-size: 2rem;
+    margin-bottom: 25px;
+  }
+  .section-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .cart-item-card {
+    flex-direction: column; /* Stack image, details, buttons vertically */
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+  }
+  .cart-item-image,
+  .cart-item-no-image-placeholder {
+    width: 100%; /* Image takes full width */
+    height: 150px;
+  }
+  .cart-item-details {
+    max-width: 100%; /* Details take full width */
+  }
+  .action-buttons-group {
+    flex-direction: row; /* Buttons go side-by-side on smaller screens */
+    width: 100%;
+    margin-top: 15px;
+    justify-content: space-around; /* Distribute buttons evenly */
+    margin-left: 0; /* Remove left margin */
+  }
+  .pay-now-btn,
+  .remove-btn {
+    flex: 1; /* Each button takes equal space */
+  }
+  .cart-summary-card {
+    position: static; /* Remove sticky on small screens */
+    margin-top: 30px;
+    min-height: auto;
+  }
+  .enrollment-lists-wrapper {
+    min-height: auto;
+  }
+}
+
+/* More specific adjustments for super small screens */
+@media (max-width: 576px) {
+  .cart-page-container {
+    padding: 0 10px;
+  }
+  .page-title {
+    font-size: 1.8rem;
+    gap: 10px;
+  }
+  .loading-container,
+  .empty-cart-message,
+  .section-card,
+  .cart-summary-card {
+    padding: 20px;
+  }
+  .section-card h2 {
+    font-size: 1.4rem;
+  }
+  .cart-item-details h3 {
+    font-size: 1.2rem;
+  }
+  .summary-line,
+  .summary-note {
+    font-size: 1rem;
+  }
+}
+/* New styles for the status text */
+.status-text {
+  font-size: 0.9em;
+  margin-top: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  display: inline-block; /* To allow padding/background to wrap text */
+}
+
+.cancelled-text {
+  color: #d33; /* Red color for cancelled */
+  background-color: #ffe0e0; /* Light red background */
+  border: 1px solid #d33;
+}
+
+.completed-text {
+  color: #28a745; /* Green color for completed */
+  background-color: #e6ffed; /* Light green background */
+  border: 1px solid #28a745;
+}
+
+/* Ensure the .cart-item-card no longer has overflow: hidden if it prevents children from showing */
+.cart-item-card {
+  position: relative; /* Keep this if you need it for other positioning, but remove banner-related styles */
+  /* Remove any overflow: hidden or similar that might cut off pseudo-elements */
+  /* Remove specific styles like 'itemClass' from the div that might have applied banner styles */
+}

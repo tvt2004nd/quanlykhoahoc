@@ -1,0 +1,357 @@
+/* ==========================
+   Color Palette
+   ========================== */
+:root {
+  --teal-light: #48d4c7;
+  --teal-dark: #3cb0a5;
+  --dark-blue: #23313d;
+  --dark-blue-light: #30404f;
+  --white-text: #f0f0f0;
+  --error-color: #ff6b6b;
+  --success-color: #48d4c7;
+}
+
+/* ==========================
+   General Setup & Split Screen
+   ========================== */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e06d7c, #ff9f80);
+}
+
+.split-screen-container {
+  display: flex;
+  width: 900px;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  transition: all 0.5s ease-in-out;
+}
+
+/* -------------------------------------
+   LEFT PANE (Welcome/Teal Side)
+   ------------------------------------- */
+.left-pane {
+  flex: 1;
+  background: linear-gradient(135deg, var(--teal-light), var(--teal-dark));
+  color: var(--white-text);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  align-self: flex-start;
+  letter-spacing: 1px;
+}
+
+.logo-icon {
+  margin-right: 5px;
+}
+
+.welcome-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+}
+
+.welcome-content h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.welcome-content p {
+  font-size: 16px;
+  opacity: 0.8;
+  max-width: 80%;
+}
+
+.illustration {
+  margin-top: 40px;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.dots-indicator .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  margin: 0 5px;
+  transition: background 0.3s;
+}
+
+.dots-indicator .dot.active {
+  background: var(--white-text);
+  transform: scale(1.2);
+}
+
+/* -------------------------------------
+   RIGHT PANE (Form/Dark Side)
+   ------------------------------------- */
+.right-pane {
+  flex: 1;
+  background: var(--dark-blue);
+  padding: 40px;
+  color: var(--white-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-header {
+  align-self: flex-end;
+  margin-bottom: 20px;
+}
+
+.mode-button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-left: 10px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.mode-button.active {
+  color: var(--white-text);
+  font-weight: 700;
+}
+
+.mode-button.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 3px;
+  background: var(--teal-light);
+  border-radius: 2px;
+  animation: tabUnderline 0.3s forwards;
+}
+
+@keyframes tabUnderline {
+  from {
+    width: 0;
+  }
+  to {
+    width: 50%;
+  }
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.sub-title {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 25px;
+}
+
+.input-field {
+  background: var(--dark-blue-light);
+  border: 1px solid var(--dark-blue-light);
+  color: var(--white-text);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input-field:focus {
+  border-color: var(--teal-light);
+  outline: none;
+}
+
+.forgot-link {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  text-align: right;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.forgot-link:hover {
+  color: var(--teal-light);
+}
+
+/* Buttons */
+.action-btn {
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.primary-btn {
+  background: var(--teal-light);
+  color: var(--dark-blue);
+  box-shadow: 0 5px 15px rgba(60, 176, 165, 0.4);
+}
+
+.primary-btn:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(60, 176, 165, 0.6);
+}
+
+/* Member status link */
+.member-status {
+  margin-top: 15px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.member-status .link-text {
+  color: var(--teal-light);
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.member-status .link-text:hover {
+  color: var(--teal-dark);
+}
+
+/* Messages */
+.error-text,
+.success-text {
+  font-size: 14px;
+  padding: 5px 0;
+  text-align: center;
+  animation: fadeIn 0.5s;
+}
+.error-text {
+  color: var(--error-color);
+}
+.success-text {
+  color: var(--success-color);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================
+   Responsive Design (Media Queries)
+   ========================== */
+
+/* Cho thiết bị tablet và mobile (dưới 880px) */
+@media (max-width: 880px) {
+  .split-screen-container {
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Ẩn phần Welcome/Left Pane trên mobile để tập trung vào form */
+  .left-pane {
+    display: none;
+  }
+
+  .right-pane {
+    width: 100%;
+    flex-grow: 1;
+    padding: 40px 20px;
+  }
+
+  .auth-header {
+    align-self: center;
+    margin-bottom: 40px;
+  }
+}
+
+/* Cho màn hình mobile nhỏ (dưới 480px) */
+@media (max-width: 480px) {
+  .right-pane {
+    padding: 30px 15px;
+  }
+
+  .form-title {
+    font-size: 22px;
+  }
+
+  .auth-header {
+    margin-bottom: 20px;
+  }
+
+  .action-btn {
+    padding: 12px;
+  }
+}

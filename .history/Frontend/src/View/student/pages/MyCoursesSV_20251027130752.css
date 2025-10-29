@@ -1,0 +1,1055 @@
+/* Biến màu sắc và kích thước - Đảm bảo đồng bộ với HomePage.css */
+:root {
+  --student-mycourses-primary: #5624d0;
+  --student-mycourses-primary-dark: #401b9c;
+  --student-mycourses-accent: #a435f0;
+  --student-mycourses-secondary-bg: #f7f9fa;
+  --student-mycourses-card-bg: #fff;
+  --student-mycourses-border-radius-lg: 14px;
+  --student-mycourses-border-radius-md: 10px;
+  --student-mycourses-border-radius-sm: 8px;
+  --student-mycourses-box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --student-mycourses-box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --student-mycourses-delete-color: #e63757;
+  --student-mycourses-delete-hover-color: #c70039;
+  --student-mycourses-text-dark: #333;
+  --student-mycourses-text-medium: #636376;
+  --student-mycourses-text-light: #888;
+  --student-mycourses-input-border: #d1d7dc;
+  --student-mycourses-input-focus-border: var(--student-mycourses-primary);
+  --student-mycourses-input-bg: #fdfdfd;
+  --student-mycourses-rating-star-color: #faaf00;
+}
+
+/* Base styles for MyCourses component */
+.student-mycourses-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 96vw;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto;
+  background-color: var(--student-mycourses-secondary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--student-mycourses-text-dark);
+}
+
+/* Hero Section for MyCourses */
+.student-mycourses-hero {
+  background: linear-gradient(
+    135deg,
+    var(--student-mycourses-primary) 0%,
+    var(--student-mycourses-accent) 100%
+  );
+  color: #fff;
+  padding: 80px 20px 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  animation: fadeIn 1.5s;
+
+  margin: 0 auto 30px auto;
+  max-width: 1800px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 80px;
+}
+
+.student-mycourses-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.08;
+  z-index: 1;
+}
+
+.student-mycourses-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.student-mycourses-hero-title {
+  font-size: 2em;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  color: white;
+  font-weight: 900;
+}
+
+.student-mycourses-hero-subtitle {
+  font-size: 1.3em;
+  opacity: 0.92;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+/* Main container for MyCourses */
+.student-mycourses-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  flex-grow: 1;
+  width: 100%;
+}
+
+.student-mycourses-page-title {
+  font-size: 2.2em;
+  color: var(--student-mycourses-primary-dark);
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Course Card Grid */
+.student-mycourses-course-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.student-mycourses-course-card {
+  background-color: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 290px;
+}
+
+.student-mycourses-course-card.student-mycourses-animated-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--student-mycourses-box-shadow-hover);
+}
+
+.student-mycourses-course-card-image-wrapper {
+  width: 100%;
+  height: 200px; /* Fixed height for consistent card size */
+  overflow: hidden;
+  position: relative;
+}
+
+.student-mycourses-course-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  transition: transform 0.3s ease;
+}
+
+.student-mycourses-course-card.student-mycourses-animated-card:hover
+  .student-mycourses-course-card-image {
+  transform: scale(1.05);
+}
+
+.student-mycourses-course-card-content {
+  padding: 20px;
+  flex-grow: 1; /* Allow content to take available space */
+  display: flex;
+  flex-direction: column;
+}
+
+.student-mycourses-course-card-title {
+  font-size: 1.5em;
+  color: var(--student-mycourses-primary-dark);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.student-mycourses-course-card-teacher {
+  font-size: 0.95em;
+  color: var(--student-mycourses-text-medium);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-mycourses-course-card-teacher i {
+  color: var(--student-mycourses-primary);
+}
+
+.student-mycourses-course-card-description {
+  font-size: 0.9em;
+  color: var(--student-mycourses-text-light);
+  margin-bottom: 20px;
+  flex-grow: 1; /* Allow description to grow */
+}
+
+.student-mycourses-course-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Push to the bottom of the card content */
+  padding-top: 15px; /* Add some space above the footer */
+  border-top: 1px solid #eee;
+}
+
+.student-mycourses-course-status {
+  font-size: 0.9em;
+  color: #28a745;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.student-mycourses-course-status i {
+  color: #28a745;
+}
+
+.student-mycourses-learn-now-btn {
+  background-color: var(--student-mycourses-primary);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  text-decoration: none;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.student-mycourses-learn-now-btn:hover {
+  background-color: var(--student-mycourses-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.2);
+}
+
+/* No Courses Message */
+.student-mycourses-no-courses-message {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-primary);
+  margin-top: 40px;
+  animation: fadeIn 1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-mycourses-no-courses-message i {
+  color: var(--student-mycourses-accent);
+  margin-bottom: 25px;
+  font-size: 4.5em;
+}
+
+.student-mycourses-no-courses-message h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: var(--student-mycourses-primary-dark);
+}
+
+.student-mycourses-no-courses-message p {
+  font-size: 1.1em;
+  color: var(--student-mycourses-text-medium);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.student-mycourses-browse-courses-btn {
+  background: var(--student-mycourses-primary);
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-mycourses-browse-courses-btn:hover {
+  background: var(--student-mycourses-primary-dark);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 15px rgba(86, 36, 208, 0.18);
+}
+
+/* Loading State for MyCourses */
+.student-mycourses-wrapper.student-mycourses-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  flex-direction: column;
+  background-color: var(--student-mycourses-secondary-bg);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.student-mycourses-loading-spinner {
+  text-align: center;
+  padding: 40px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-primary);
+}
+
+.student-mycourses-loading-spinner i {
+  margin-bottom: 20px;
+  color: var(--student-mycourses-accent);
+}
+
+.student-mycourses-loading-spinner p {
+  font-size: 1.2em;
+  color: var(--student-mycourses-text-medium);
+  margin: 0;
+}
+
+/* Error State for MyCourses */
+.student-mycourses-wrapper.student-mycourses-error-state {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 100px);
+  background-color: var(--student-mycourses-secondary-bg);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.student-mycourses-error-state .student-mycourses-page-title {
+  margin-bottom: 40px;
+}
+
+.student-mycourses-error-message-box {
+  text-align: center;
+  padding: 40px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-delete-color);
+  max-width: 600px;
+  width: 100%;
+}
+
+.student-mycourses-error-message-box i {
+  margin-bottom: 20px;
+  color: var(--student-mycourses-delete-color);
+}
+
+.student-mycourses-error-message-box p {
+  font-size: 1.2em;
+  color: var(--student-mycourses-text-dark);
+  margin-bottom: 25px;
+}
+
+.student-mycourses-error-message-box .student-mycourses-btn-primary {
+  background: var(--student-mycourses-primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-mycourses-error-message-box .student-mycourses-btn-primary:hover {
+  background: var(--student-mycourses-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* --- Payment History Specific Styles (if this CSS is shared, consider moving these to a separate file) --- */
+/* If this CSS file is *only* for MyCourses, then these styles are likely unused or belong elsewhere. */
+/* I'm renaming them anyway as per your request, assuming they might be used by another component that imports this CSS. */
+
+/* Base styles cho trang PaymentHistory */
+.student-payment-history-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 96vw;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto;
+  background-color: var(
+    --student-mycourses-secondary-bg
+  ); /* Using existing color variables */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(
+    --student-mycourses-text-dark
+  ); /* Using existing color variables */
+}
+
+/* Hero Section cho PaymentHistory */
+.student-payment-hero {
+  background: linear-gradient(
+    135deg,
+    var(--student-mycourses-primary) 0%,
+    var(--student-mycourses-accent) 100%
+  );
+  color: #fff;
+  padding: 80px 20px 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1.5s;
+  border-radius: var(--student-mycourses-border-radius-lg);
+  margin: 0 auto 30px auto;
+  max-width: 1600px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.student-payment-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.08;
+  z-index: 1;
+}
+
+/* Renamed to payment-hero-content as it was originally inside payment-hero */
+.student-payment-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Renamed to payment-hero-title as it was originally inside payment-hero */
+.student-payment-hero-title {
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 900;
+}
+
+/* Renamed to payment-hero-subtitle as it was originally inside payment-hero */
+.student-payment-hero-subtitle {
+  font-size: 1.3em;
+  opacity: 0.92;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+/* Main container cho lịch sử giao dịch */
+.student-payment-history-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  flex-grow: 1;
+  width: 100%;
+}
+
+/* Renamed to payment-page-title as it was originally inside payment-history-container */
+.student-payment-page-title {
+  font-size: 2.2em;
+  color: var(--student-mycourses-primary-dark);
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Bảng dữ liệu */
+.student-payment-table-responsive {
+  overflow-x: auto;
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  background-color: var(--student-mycourses-card-bg);
+  padding: 20px;
+}
+
+.student-payment-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  min-width: 700px;
+}
+
+.student-payment-data-table th,
+.student-payment-data-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.student-payment-data-table th {
+  background-color: #f0f2f5;
+  color: var(--student-mycourses-primary-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.95em;
+}
+
+.student-payment-data-table tbody tr:hover {
+  background-color: #fdfdff;
+}
+
+.student-payment-data-table td {
+  font-size: 0.9em;
+  color: var(--student-mycourses-text-dark);
+}
+
+.student-payment-data-table td strong {
+  color: var(--student-mycourses-primary);
+}
+
+.student-payment-table-link {
+  color: var(--student-mycourses-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.student-payment-table-link:hover {
+  color: var(--student-mycourses-accent);
+  text-decoration: underline;
+}
+
+.student-payment-btn-view-course {
+  background-color: var(--student-mycourses-primary);
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  text-decoration: none;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-payment-btn-view-course:hover {
+  background-color: var(--student-mycourses-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Thông báo khi không có giao dịch */
+.student-payment-no-history-message {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-primary);
+  margin-top: 40px;
+  animation: fadeIn 1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-payment-no-history-message i {
+  color: var(--student-mycourses-accent);
+  margin-bottom: 25px;
+  font-size: 4.5em;
+}
+
+.student-payment-no-history-message h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: var(--student-mycourses-primary-dark);
+}
+
+.student-payment-no-history-message p {
+  font-size: 1.1em;
+  color: var(--student-mycourses-text-medium);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.student-payment-browse-courses-btn {
+  background: var(--student-mycourses-primary);
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-payment-browse-courses-btn:hover {
+  background: var(--student-mycourses-primary-dark);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 15px rgba(86, 36, 208, 0.18);
+}
+
+/* Loading State - Cập nhật để giống MyCourses */
+.student-payment-history-wrapper.student-payment-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  flex-direction: column;
+  background-color: var(--student-mycourses-secondary-bg);
+  padding: 20px;
+  box-sizing: border-box;
+}
+.student-payment-loading-spinner {
+  text-align: center;
+  padding: 40px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-primary);
+}
+
+.student-payment-loading-spinner i {
+  margin-bottom: 20px;
+  color: var(--student-mycourses-accent);
+}
+
+.student-payment-loading-spinner p {
+  font-size: 1.2em;
+  color: var(--student-mycourses-text-medium);
+  margin: 0;
+}
+
+/* Error State - Cập nhật để giống MyCourses */
+.student-payment-history-wrapper.student-payment-error-state {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 100px);
+  background-color: var(--student-mycourses-secondary-bg);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.student-payment-error-state .student-payment-page-title {
+  margin-bottom: 40px;
+}
+
+.student-payment-error-message-box {
+  text-align: center;
+  padding: 40px;
+  background: var(--student-mycourses-card-bg);
+  border-radius: var(--student-mycourses-border-radius-lg);
+  box-shadow: var(--student-mycourses-box-shadow-light);
+  color: var(--student-mycourses-delete-color);
+  max-width: 600px;
+  width: 100%;
+}
+
+.student-payment-error-message-box i {
+  margin-bottom: 20px;
+  color: var(--student-mycourses-delete-color);
+}
+
+.student-payment-error-message-box p {
+  font-size: 1.2em;
+  color: var(--student-mycourses-text-dark);
+  margin-bottom: 25px;
+}
+
+.student-payment-error-message-box .student-payment-btn-primary {
+  background: var(--student-mycourses-primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--student-mycourses-border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-payment-error-message-box .student-payment-btn-primary:hover {
+  background: var(--student-mycourses-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design for MyCourses */
+@media (max-width: 1400px) {
+  .student-mycourses-container {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .student-mycourses-hero-title {
+    font-size: 2.4em;
+  }
+  .student-mycourses-hero-subtitle {
+    font-size: 1.1em;
+  }
+  .student-mycourses-container {
+    padding: 0 15px;
+    margin-top: 20px;
+  }
+  .student-mycourses-page-title {
+    font-size: 1.8em;
+  }
+  .student-mycourses-course-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .student-mycourses-no-courses-message h2 {
+    font-size: 1.5em;
+  }
+  .student-mycourses-no-courses-message p {
+    font-size: 1em;
+  }
+  .student-mycourses-browse-courses-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+  .student-mycourses-loading-spinner,
+  .student-mycourses-error-message-box {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .student-mycourses-hero {
+    padding: 60px 15px 40px 15px;
+    margin-bottom: 20px;
+  }
+  .student-mycourses-hero-title {
+    font-size: 2em;
+  }
+  .student-mycourses-hero-subtitle {
+    font-size: 1em;
+  }
+  .student-mycourses-container {
+    padding: 0 2vw;
+    margin-top: 15px;
+  }
+  .student-mycourses-page-title {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+  .student-mycourses-course-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .student-mycourses-hero {
+    padding: 40px 10px 30px 10px;
+  }
+  .student-mycourses-hero-title {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+  .student-mycourses-hero-subtitle {
+    font-size: 0.9em;
+  }
+  .student-mycourses-container {
+    padding: 0 1vw;
+    margin-top: 10px;
+  }
+  .student-mycourses-page-title {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    gap: 8px;
+  }
+  .student-mycourses-course-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .student-mycourses-course-card-title {
+    font-size: 1.3em;
+  }
+  .student-mycourses-learn-now-btn {
+    padding: 8px 15px;
+    font-size: 0.8em;
+  }
+  .student-mycourses-no-courses-message i {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+  }
+  .student-mycourses-no-courses-message h2 {
+    font-size: 1.3em;
+  }
+  .student-mycourses-no-courses-message p {
+    font-size: 0.9em;
+  }
+  .student-mycourses-browse-courses-btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-mycourses-hero {
+    padding: 30px 5px 20px 5px;
+  }
+  .student-mycourses-hero-title {
+    font-size: 1.4em;
+  }
+  .student-mycourses-hero-subtitle {
+    font-size: 0.8em;
+  }
+  .student-mycourses-container {
+    padding: 0 0.5vw;
+    margin-top: 8px;
+  }
+  .student-mycourses-page-title {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    gap: 6px;
+  }
+  .student-mycourses-course-card-grid {
+    grid-template-columns: 1fr; /* Stack cards on very small screens */
+    gap: 15px;
+  }
+  .student-mycourses-course-card-image-wrapper {
+    height: 180px;
+  }
+  .student-mycourses-course-card-title {
+    font-size: 1.2em;
+  }
+  .student-mycourses-learn-now-btn {
+    padding: 7px 12px;
+    font-size: 0.75em;
+  }
+  .student-mycourses-no-courses-message i {
+    font-size: 3em;
+    margin-bottom: 15px;
+  }
+  .student-mycourses-no-courses-message h2 {
+    font-size: 1.1em;
+  }
+  .student-mycourses-no-courses-message p {
+    font-size: 0.8em;
+  }
+  .student-mycourses-browse-courses-btn {
+    padding: 7px 12px;
+    font-size: 0.8em;
+  }
+  .student-mycourses-loading-spinner,
+  .student-mycourses-error-message-box {
+    padding: 20px;
+  }
+}
+
+/* Responsive Design for Payment History */
+@media (max-width: 1400px) {
+  .student-payment-history-container {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .student-payment-hero-title {
+    font-size: 2.4em;
+  }
+  .student-payment-hero-subtitle {
+    font-size: 1.1em;
+  }
+  .student-payment-history-container {
+    padding: 0 15px;
+    margin-top: 20px;
+  }
+  .student-payment-page-title {
+    font-size: 1.8em;
+  }
+  .student-payment-data-table th,
+  .student-payment-data-table td {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .student-payment-hero {
+    padding: 60px 15px 40px 15px;
+    margin-bottom: 20px;
+  }
+  .student-payment-hero-title {
+    font-size: 2em;
+  }
+  .student-payment-hero-subtitle {
+    font-size: 1em;
+  }
+  .student-payment-history-container {
+    padding: 0 2vw;
+    margin-top: 15px;
+  }
+  .student-payment-page-title {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+  .student-payment-data-table {
+    min-width: 600px;
+  }
+  .student-payment-data-table th,
+  .student-payment-data-table td {
+    padding: 12px;
+  }
+  .student-payment-no-history-message {
+    padding: 40px 15px;
+  }
+  .student-payment-no-history-message h2 {
+    font-size: 1.5em;
+  }
+  .student-payment-no-history-message p {
+    font-size: 1em;
+  }
+  .student-payment-browse-courses-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+  .student-payment-loading-spinner,
+  .student-payment-error-message-box {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .student-payment-hero {
+    padding: 40px 10px 30px 10px;
+  }
+  .student-payment-hero-title {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+  .student-payment-hero-subtitle {
+    font-size: 0.9em;
+  }
+  .student-payment-history-container {
+    padding: 0 1vw;
+    margin-top: 10px;
+  }
+  .student-payment-page-title {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    gap: 8px;
+  }
+  .student-payment-data-table {
+    min-width: 500px;
+  }
+  .student-payment-data-table th,
+  .student-payment-data-table td {
+    padding: 10px;
+    font-size: 0.85em;
+  }
+  .student-payment-btn-view-course {
+    padding: 7px 12px;
+    font-size: 0.8em;
+  }
+  .student-payment-no-history-message {
+    padding: 30px 10px;
+  }
+  .student-payment-no-history-message i {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+  }
+  .student-payment-no-history-message h2 {
+    font-size: 1.3em;
+  }
+  .student-payment-no-history-message p {
+    font-size: 0.9em;
+  }
+  .student-payment-browse-courses-btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-payment-hero {
+    padding: 30px 5px 20px 5px;
+  }
+  .student-payment-hero-title {
+    font-size: 1.4em;
+  }
+  .student-payment-hero-subtitle {
+    font-size: 0.8em;
+  }
+  .student-payment-history-container {
+    padding: 0 0.5vw;
+    margin-top: 8px;
+  }
+  .student-payment-page-title {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    gap: 6px;
+  }
+  .student-payment-data-table {
+    min-width: 400px;
+  }
+  .student-payment-data-table th,
+  .student-payment-data-table td {
+    padding: 8px;
+    font-size: 0.75em;
+  }
+  .student-payment-btn-view-course {
+    padding: 6px 10px;
+    font-size: 0.75em;
+  }
+  .student-payment-no-history-message {
+    padding: 20px 5px;
+  }
+  .student-payment-no-history-message i {
+    font-size: 3em;
+    margin-bottom: 15px;
+  }
+  .student-payment-no-history-message h2 {
+    font-size: 1.1em;
+  }
+  .student-payment-no-history-message p {
+    font-size: 0.8em;
+  }
+  .student-payment-browse-courses-btn {
+    padding: 7px 12px;
+    font-size: 0.8em;
+  }
+}

@@ -1,0 +1,1515 @@
+/* Biến màu sắc và kích thước - Kế thừa từ MyCoursesSV.css hoặc tạo mới nếu cần */
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary-bg: #f7f9fa;
+  --card-bg: #fff;
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 8px;
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --text-dark: #333;
+  --text-medium: #636376;
+  --text-light: #888;
+  --input-border: #d1d7dc;
+  --input-focus-border: var(--primary);
+  --input-bg: #fdfdfd;
+  --rating-star-color: #faaf00; /* Màu vàng cho sao rating */
+}
+
+/* General Layout */
+.student-course-detail-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 96vw; /* Kích thước tương tự homepage-container */
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto; /* Center the wrapper */
+  background-color: var(--secondary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.student-course-detail-container {
+  max-width: 1900px; /* Tương tự MyCoursesSV */
+  margin: 30px auto;
+  padding: 0 24px;
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hero Section (Course Header) */
+.hero-section {
+  /* Đã đổi từ student-course-hero-section thành hero-section nếu dùng chung */
+  position: relative;
+  height: 350px; /* Tương tự MyCoursesSV hero section */
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-bottom-left-radius: var(--border-radius-lg);
+  border-bottom-right-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 30px; /* Để tạo khoảng cách với container bên dưới */
+}
+
+.hero-section::before {
+  /* Đã đổi từ student-course-hero-section::before thành hero-section::before */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.1; /* Thêm texture nhẹ */
+  z-index: 2;
+}
+
+.hero-content {
+  /* Đã đổi từ student-course-hero-content thành hero-content */
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center; /* Căn giữa nội dung hero */
+  width: 100%;
+}
+
+.hero-title {
+  /* Đã đổi từ student-page-title thành hero-title trong hero section */
+  font-size: 2.8em;
+  font-weight: 900;
+  margin-bottom: 15px;
+  color: #fff; /* Override default color */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  /* Đã đổi từ student-course-subtitle thành hero-subtitle */
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Căn giữa */
+  gap: 10px;
+}
+
+.search-bar {
+  /* Đã đổi từ student-course-rating thành search-bar */
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto 0 auto;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 20px 12px 50px; /* Thêm padding trái cho icon */
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1em;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+}
+
+.search-bar input::placeholder {
+  color: var(--text-medium);
+  opacity: 0.8;
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(86, 36, 208, 0.2);
+  background-color: #fff;
+}
+
+.search-bar .search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 1.2em;
+}
+
+.student-page-title {
+  /* Giữ lại nếu bạn có tiêu đề trang khác */
+  font-size: 2.8em;
+  font-weight: 900;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+  text-shadow: none;
+}
+
+.student-course-subtitle {
+  /* Đã di chuyển xuống đây nếu muốn sử dụng cho info card */
+  font-size: 1em;
+  margin-bottom: 10px;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-medium);
+}
+
+.student-course-rating {
+  /* Giữ lại cho rating chung của khóa học nếu có */
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--rating-star-color);
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Căn giữa */
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.student-course-rating span {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: normal;
+}
+
+.student-course-hero-description {
+  /* Giữ lại nếu bạn có mô tả chi tiết */
+  font-size: 1.1em;
+  opacity: 0.9;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Main Content Grid */
+.student-course-main-content {
+  /* Có vẻ không dùng nữa, có thể xóa nếu đã dùng student-lessons-content-grid */
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* Main content + sidebar */
+  gap: 30px;
+}
+
+/* Left Section: Course Info and Lessons */
+.student-course-info-section {
+  /* Có vẻ không dùng nữa */
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+}
+
+.student-section-title {
+  font-size: 1.8em;
+  color: var(--primary-dark);
+  margin-bottom: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-lessons-title {
+  /* Có vẻ không dùng nữa */
+  margin-top: 40px;
+}
+
+.student-full-description {
+  /* Có vẻ không dùng nữa */
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+}
+
+.student-no-lessons-message {
+  text-align: center;
+  padding: 30px;
+  border: 1px dashed var(--input-border);
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1em;
+}
+
+.student-no-lessons-message i {
+  font-size: 2.5em;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.student-lesson-list {
+  /* Có vẻ không dùng nữa, thay bằng student-lesson-items-nav */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-lesson-item {
+  /* Có vẻ không dùng nữa */
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  background-color: #fcfcfc;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.student-lesson-item:first-child {
+  /* Có vẻ không dùng nữa */
+  border-top-left-radius: var(--border-radius-sm);
+  border-top-right-radius: var(--border-radius-sm);
+}
+
+.student-lesson-item:last-child {
+  /* Có vẻ không dùng nữa */
+  border-bottom: none;
+  border-bottom-left-radius: var(--border-radius-sm);
+  border-bottom-right-radius: var(--border-radius-sm);
+}
+
+.student-lesson-item:hover {
+  /* Có vẻ không dùng nữa */
+  background-color: #f0f0f5;
+  transform: translateX(5px);
+}
+
+.student-lesson-icon {
+  /* Có vẻ không dùng nữa */
+  color: var(--primary);
+  margin-right: 15px;
+  font-size: 1.2em;
+}
+
+.student-lesson-title {
+  /* Có vẻ không dùng nữa */
+  flex-grow: 1;
+  font-size: 1.05em;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.student-view-lesson-btn {
+  /* Có vẻ không dùng nữa */
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-view-lesson-btn:hover {
+  /* Có vẻ không dùng nữa */
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* Right Section: Action Card */
+.student-course-action-card {
+  /* Có vẻ không dùng nữa */
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+  align-self: flex-start; /* Stick to top */
+  position: sticky;
+  top: 30px; /* Adjust based on desired scroll position */
+  margin-top: 0; /* Override default margin */
+}
+
+.student-price-box {
+  /* Có vẻ không dùng nữa */
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.student-price-label {
+  /* Có vẻ không dùng nữa */
+  font-size: 1em;
+  color: var(--text-medium);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.student-price-value {
+  /* Có vẻ không dùng nữa */
+  font-size: 2.5em;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.student-modern-action-btn {
+  /* Có vẻ không dùng nữa */
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1.05em;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 15px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-modern-action-btn:last-of-type {
+  /* Có vẻ không dùng nữa */
+  margin-bottom: 0;
+}
+
+.student-enrolled-btn {
+  /* Có vẻ không dùng nữa */
+  background-color: #28a745; /* Green for enrolled */
+}
+
+.student-enrolled-btn:hover {
+  /* Có vẻ không dùng nữa */
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(40, 167, 69, 0.25);
+}
+
+.student-back-to-mycourses-btn {
+  /* Có vẻ không dùng nữa */
+  background-color: var(--primary);
+}
+
+.student-back-to-mycourses-btn:hover {
+  /* Có vẻ không dùng nữa */
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(86, 36, 208, 0.25);
+}
+
+.student-additional-actions {
+  /* Có vẻ không dùng nữa */
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px dashed #eee;
+  text-align: center;
+}
+
+.student-additional-actions-title {
+  /* Có vẻ không dùng nữa */
+  font-size: 1.1em;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.student-additional-actions p {
+  /* Có vẻ không dùng nữa */
+  font-size: 0.9em;
+  color: var(--text-medium);
+  line-height: 1.5;
+}
+
+/* Comments Section */
+.student-comments-section {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+  margin-top: 30px;
+}
+
+.student-comment-list {
+  margin-top: 20px;
+}
+
+.student-comment-item {
+  padding: 15px 0;
+  border-bottom: 1px dashed #eee; /* Kẻ border dưới */
+}
+
+.student-comment-item:last-child {
+  border-bottom: none;
+}
+
+/* Updated Comment Header */
+.student-comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.student-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+}
+
+.student-comment-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.student-comment-user {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 1.05em;
+  margin-bottom: 2px;
+}
+
+/* Star Rating Display in Comments */
+.student-comment-rating {
+  font-size: 0.9em; /* Kích thước nhỏ hơn cho sao hiển thị */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px; /* Khoảng cách với tên người dùng */
+}
+
+.student-comment-rating .student-star-filled {
+  color: var(--rating-star-color);
+}
+
+.student-comment-rating .student-star-empty {
+  color: #ccc; /* Màu xám cho sao chưa được điền */
+}
+
+.student-comment-content {
+  font-size: 0.95em;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-top: 5px; /* Khoảng cách với header */
+}
+
+.student-comment-date {
+  font-size: 0.8em;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.student-no-comments-message {
+  text-align: center;
+  padding: 30px;
+  border: 1px dashed var(--input-border);
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1em;
+  margin-top: 20px;
+}
+
+.student-no-comments-message i {
+  font-size: 3em;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.student-add-comment-form {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #eee;
+}
+
+.student-add-comment-title {
+  font-size: 1.4em;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+
+.student-comment-textarea {
+  width: calc(100% - 20px);
+  min-height: 100px;
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-md);
+  font-family: inherit;
+  font-size: 0.95em;
+  margin-bottom: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.student-comment-textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px rgba(86, 36, 208, 0.15);
+}
+
+.student-comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+/* NEW: Star Rating Input */
+.student-rating-input {
+  display: flex;
+  gap: 5px;
+  font-size: 1.5em; /* Kích thước lớn hơn cho sao input */
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.student-rating-input .student-star-filled {
+  color: var(--rating-star-color);
+  transition: color 0.2s;
+}
+
+.student-rating-input .student-star-empty {
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+.student-rating-input .student-star-empty:hover,
+.student-rating-input .student-star-filled:hover {
+  color: var(--rating-star-color);
+}
+.student-rating-input .student-star-empty:hover ~ .student-star-empty {
+  color: #ccc; /* Ensure stars to the right of hover are empty */
+}
+
+/* Loading and Error States (from MyCoursesSV.css) */
+.student-loading-state,
+.student-error-state,
+.student-no-data-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 100px);
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.student-loading-spinner,
+.student-error-message-box,
+.student-no-data-message {
+  text-align: center;
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--primary);
+  max-width: 600px;
+  width: 100%;
+}
+
+.student-loading-spinner i,
+.student-error-message-box i,
+.student-no-data-message i {
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+.student-error-message-box i {
+  color: var(--delete-color);
+}
+.student-no-data-message i {
+  color: var(--accent);
+}
+
+.student-loading-spinner p,
+.student-error-message-box p,
+.student-no-data-message p {
+  font-size: 1.2em;
+  color: var(--text-medium);
+  margin: 0;
+}
+
+.student-error-message-box .student-btn-primary,
+.student-no-data-message .student-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+.student-error-message-box .student-btn-primary:hover,
+.student-no-data-message .student-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* Helper button for error/no data states */
+.student-btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+
+.student-btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* NEW STYLES FOR STUDENT LESSON VIEW (inspired by Admin Lesson View) */
+.student-lessons-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Sidebar 1 phần, Main Content 2.5 phần */
+  gap: 30px; /* Khoảng cách giữa các cột */
+  align-items: start; /* Căn chỉnh nội dung ở trên cùng */
+  margin-top: 20px;
+}
+
+.student-lessons-sidebar {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky; /* Giữ sidebar khi cuộn */
+  top: 30px; /* Khoảng cách từ trên cùng */
+  max-height: calc(100vh - 60px); /* Giới hạn chiều cao */
+  overflow-y: auto; /* Cho phép cuộn */
+}
+
+.student-course-info-card {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.student-course-info-card h3 {
+  color: var(--primary-dark);
+  font-size: 1.6em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.student-course-sidebar-description {
+  color: var(--text-medium);
+  font-size: 0.95em;
+  line-height: 1.6;
+  max-height: 150px;
+  overflow-y: auto;
+  text-align: justify;
+}
+
+.student-lesson-list-card {
+  flex-grow: 1;
+}
+
+.student-lesson-list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.student-lesson-list-card h4 {
+  color: var(--text-dark);
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.student-lesson-items-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  /* max-height: 400px; Giới hạn chiều cao của danh sách bài học (giờ đã có overflow trên sidebar)*/
+  /* overflow-y: auto; Cho phép cuộn nếu danh sách dài */
+}
+
+.student-lesson-item-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background-color: #f0f4f8; /* Light blue-gray for normal items */
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+}
+
+.student-lesson-item-nav:hover {
+  background-color: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.student-lesson-item-nav.active {
+  background-color: #dbe9f5; /* Lighter blue for active item */
+  border-left-color: var(--primary); /* Primary color for active indicator */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.student-lesson-title-clickable {
+  font-weight: 600;
+  color: var(--text-dark);
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.05em;
+}
+
+.student-lessons-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.student-video-player-section {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 25px;
+  text-align: center;
+}
+
+.student-video-player-section h2 {
+  color: var(--primary-dark);
+  font-size: 2em;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.student-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: var(--border-radius-md);
+}
+
+.student-lesson-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.student-no-video-message {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.student-no-video-message img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.student-no-lesson-selected {
+  padding: 50px 20px;
+  background-color: #f5fafd;
+  border: 1px dashed #c0d8ed;
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.student-no-lesson-selected img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .student-course-detail-container {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-section {
+    height: 300px;
+  }
+  .hero-content {
+    padding: 25px 30px 15px 30px;
+  }
+  .hero-title {
+    font-size: 2.2em;
+  }
+  .hero-subtitle {
+    font-size: 1.1em;
+  }
+  .student-course-rating {
+    font-size: 1.1em;
+  }
+  .student-course-main-content {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+  }
+  .student-section-title {
+    font-size: 1.6em;
+  }
+  .student-full-description {
+    font-size: 1em;
+  }
+  .student-lesson-item {
+    padding: 12px 15px;
+  }
+  .student-view-lesson-btn {
+    padding: 7px 12px;
+    font-size: 0.85em;
+  }
+  .student-course-hero-description {
+    font-size: 1em;
+  }
+
+  /* Specific for new student lesson view */
+  .student-lessons-content-grid {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 25px;
+  }
+  .student-lessons-sidebar {
+    order: 2; /* Đặt sidebar xuống dưới trên di động */
+    position: static; /* Hủy sticky trên mobile */
+    max-height: none;
+    overflow-y: visible;
+  }
+  .student-lessons-main-content {
+    order: 1; /* Đặt nội dung chính lên trên */
+  }
+}
+
+@media (max-width: 768px) {
+  .student-course-detail-container {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+  .hero-section {
+    height: 250px;
+  }
+  .hero-content {
+    padding: 20px 25px 10px 25px;
+  }
+  .hero-title {
+    font-size: 2em;
+  }
+  .hero-subtitle,
+  .student-course-rating {
+    font-size: 1em;
+  }
+  .student-section-title {
+    font-size: 1.4em;
+  }
+  .student-full-description {
+    font-size: 0.95em;
+  }
+  .student-lesson-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 15px;
+  }
+  .student-lesson-icon {
+    margin-bottom: 5px;
+  }
+  .student-lesson-title {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .student-view-lesson-btn {
+    align-self: flex-end;
+  }
+  .student-modern-action-btn {
+    padding: 10px 15px;
+    font-size: 0.95em;
+  }
+  .student-comment-textarea {
+    min-height: 80px;
+  }
+  .student-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .student-rating-input {
+    /* NEW: responsive cho rating input */
+    justify-content: center;
+    font-size: 1.2em;
+  }
+  .student-course-hero-description {
+    font-size: 1em;
+    max-width: 90%;
+  }
+
+  /* Specific for new student lesson view */
+  .student-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .student-lesson-item-nav {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-course-detail-container {
+    margin: 15px auto;
+    padding: 0 10px;
+  }
+  .hero-section {
+    height: 200px;
+    border-bottom-left-radius: var(--border-radius-md);
+    border-bottom-right-radius: var(--border-radius-md);
+  }
+  .hero-content {
+    padding: 15px;
+  }
+  .hero-title {
+    font-size: 1.8em;
+    margin-bottom: 8px;
+  }
+  .hero-subtitle,
+  .student-course-rating {
+    font-size: 0.9em;
+    gap: 6px;
+  }
+  .student-section-title {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    gap: 8px;
+  }
+  .student-course-info-section,
+  .student-comments-section {
+    /* Loại bỏ student-course-action-card vì nó đã bị xóa ở trên */
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+  }
+  .student-full-description {
+    font-size: 0.9em;
+  }
+  .student-lesson-item {
+    padding: 8px 10px;
+  }
+  .student-lesson-icon {
+    font-size: 1em;
+  }
+  .student-lesson-title {
+    font-size: 0.9em;
+  }
+  .student-view-lesson-btn {
+    padding: 6px 10px;
+    font-size: 0.8em;
+  }
+  .student-modern-action-btn {
+    padding: 8px 12px;
+    font-size: 0.9em;
+  }
+  .student-comment-item {
+    padding: 10px 0;
+  }
+  .student-comment-user {
+    font-size: 0.9em;
+  }
+  .student-comment-content {
+    font-size: 0.85em;
+  }
+  .student-comment-date {
+    font-size: 0.7em;
+  }
+  .student-add-comment-title {
+    font-size: 1.2em;
+  }
+  .student-course-hero-description {
+    display: none; /* Hide on very small screens to save space */
+  }
+
+  /* Specific for new student lesson view */
+  .student-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .student-lesson-item-nav {
+    padding: 8px;
+  }
+  .student-lesson-title-clickable {
+    font-size: 0.9em;
+  }
+}
+/* Add to your existing CourseDetailStudent.css */
+
+/* Comment Avatar */
+.student-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--primary);
+  flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+.student-comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  position: relative; /* For reply button positioning if needed */
+}
+
+.student-comment-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.student-comment-user {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 1.05em;
+  margin-bottom: 2px;
+}
+
+.student-comment-rating {
+  color: var(--rating-star-color);
+  font-weight: 600;
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+/* Star styles for display */
+.student-star-filled {
+  color: var(--rating-star-color);
+}
+.student-star-empty {
+  color: #ccc; /* Light grey for unselected stars */
+}
+
+/* Reply Button */
+.student-btn-reply {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+
+.student-btn-reply:hover {
+  color: var(--primary-dark);
+}
+
+/* Add Reply Form */
+.student-add-reply-form {
+  margin-top: 15px;
+  padding-left: 55px; /* Align with parent comment content */
+  border-top: 1px dashed #eee;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-add-reply-form .student-comment-textarea {
+  width: 100%; /* Adjust to fit parent */
+  box-sizing: border-box;
+}
+
+.student-reply-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end; /* Căn nút về bên phải */
+}
+
+.student-btn-small {
+  padding: 8px 15px;
+  font-size: 0.85em;
+  width: fit-content;
+}
+
+/* Nested Replies */
+.student-comment-replies {
+  margin-left: 60px; /* Indent replies */
+  border-left: 2px solid var(--input-border);
+  padding-left: 20px;
+  margin-top: 20px;
+}
+
+.student-comment-replies .student-comment-item {
+  border-bottom: 1px dashed #eee;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.student-comment-replies .student-comment-item:last-child {
+  border-bottom: none;
+}
+
+/* Adjustments for the main comment list for better spacing */
+.student-comment-list > .student-comment-item {
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.student-comment-list > .student-comment-item:last-child {
+  border-bottom: none;
+}
+
+/* General button styles for .student-btn-primary and .student-btn-secondary */
+.student-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+.student-btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments for comments */
+@media (max-width: 768px) {
+  .student-comment-avatar {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+  }
+  .student-comment-user {
+    font-size: 0.95em;
+  }
+  .student-comment-rating {
+    font-size: 0.85em;
+  }
+  .student-comment-content {
+    font-size: 0.9em;
+  }
+  .student-comment-date {
+    font-size: 0.75em;
+  }
+  .student-btn-reply {
+    font-size: 0.85em;
+    gap: 3px;
+  }
+  .student-add-reply-form {
+    padding-left: 0; /* Remove indent on small screens */
+  }
+  .student-comment-replies {
+    margin-left: 20px; /* Reduce indent for replies */
+    padding-left: 10px;
+  }
+  .student-add-comment-form .student-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .student-add-comment-form .student-rating-select, /* Xóa hoặc thay bằng student-rating-input */
+  .student-add-comment-form .student-btn-primary {
+    width: 100%;
+    max-width: none;
+  }
+  .student-rating-input {
+    /* NEW: responsive cho rating input */
+    justify-content: center;
+    font-size: 1.2em;
+  }
+  .student-reply-form-actions {
+    justify-content: space-between; /* Đẩy nút ra 2 phía */
+  }
+}
+/* Add to your existing CourseDetailStudent.css */
+
+/* NEW: Style for disabled rating input */
+.student-rating-input.disabled .student-star-empty,
+.student-rating-input.disabled .student-star-filled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.student-rated-message {
+  color: var(--text-medium);
+  font-size: 0.9em;
+  font-style: italic;
+  flex-grow: 1; /* Allow it to take up space */
+  text-align: left;
+}
+
+/* Ensure reply form is correctly indented on larger screens */
+@media (min-width: 769px) {
+  .student-add-reply-form {
+    padding-left: 55px; /* Align with parent comment content */
+  }
+}
+
+/* Adjustments for the main comment list for better spacing */
+.student-comment-list > .student-comment-item {
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.student-comment-list > .student-comment-item:last-child {
+  border-bottom: none;
+}
+/* Add to your existing CourseDetailStudent.css */
+
+/* NEW: Style for average rating and total comments display */
+.student-course-rating-summary {
+  display: flex;
+  justify-content: center; /* Center the summary */
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 15px 25px;
+  background-color: var(--secondary-bg);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-light);
+  border: 1px solid var(--input-border);
+}
+
+.student-average-rating-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.student-rating-value {
+  color: var(--rating-star-color); /* Make the number yellow too */
+}
+
+.student-rating-stars .student-star-filled {
+  color: var(--rating-star-color);
+  font-size: 0.8em; /* Adjust size of stars in display */
+}
+
+.student-rating-stars .student-star-empty,
+.student-rating-stars .fa-star-half-alt {
+  color: #ccc; /* Grey for empty stars */
+  font-size: 0.8em;
+}
+
+.student-total-comments-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1em;
+  color: var(--text-medium);
+  font-weight: 600;
+}
+
+.student-total-comments-display i {
+  color: var(--accent);
+}
+
+/* Make sure .student-comment-textarea and button align well */
+.student-comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.student-comment-form-footer .student-btn-primary {
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+/* Existing styles for .student-rating-input remain */
+.student-rating-input {
+  display: flex;
+  gap: 5px;
+  font-size: 1.5em; /* Kích thước lớn hơn cho sao input */
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.student-rating-input.disabled {
+  pointer-events: none; /* Disable all mouse events */
+  opacity: 0.7; /* Make it look disabled */
+}
+
+.student-rating-input.disabled .student-star-empty,
+.student-rating-input.disabled .student-star-filled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.student-rated-message {
+  color: var(--delete-color); /* Make message stand out as a warning */
+  font-size: 0.95em;
+  font-style: italic;
+  flex-grow: 1; /* Allow it to take up space */
+  text-align: left;
+}
+
+/* Responsive adjustments for the new summary section */
+@media (max-width: 768px) {
+  .student-course-rating-summary {
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 15px;
+  }
+  .student-average-rating-display {
+    font-size: 1.5em;
+  }
+  .student-rating-stars .student-star-filled,
+  .student-rating-stars .student-star-empty,
+  .student-rating-stars .fa-star-half-alt {
+    font-size: 0.7em;
+  }
+  .student-total-comments-display {
+    font-size: 1em;
+  }
+  .student-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .student-comment-form-footer .student-btn-primary {
+    width: 100%;
+  }
+  .student-rating-input {
+    justify-content: center; /* Center stars on small screens */
+  }
+  .student-rated-message {
+    text-align: center;
+  }
+}
+/* Add to CourseDetailStudent.css */
+
+.student-comment-actions-menu {
+  position: relative;
+  margin-left: auto; /* Pushes the menu to the right */
+}
+
+.student-menu-toggle-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.student-menu-toggle-btn:hover {
+  background-color: #eee;
+}
+
+.student-actions-dropdown {
+  position: absolute;
+  top: 100%; /* Position below the button */
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  z-index: 100;
+  padding: 5px 0;
+}
+
+.student-actions-dropdown .student-action-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.student-actions-dropdown .student-action-item:hover {
+  background-color: #f0f0f0;
+}
+
+.student-actions-dropdown .student-action-item i {
+  margin-right: 8px;
+  width: 18px; /* Standardize icon width */
+  text-align: center;
+}
+
+.student-action-delete {
+  color: #dc3545; /* Red color for delete action */
+}
+
+.student-action-delete:hover {
+  background-color: #fde0e0; /* Lighter red hover */
+}
+
+/* Ensure the comment header accommodates the menu */
+.student-comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative; /* Needed for absolute positioning of dropdown */
+}

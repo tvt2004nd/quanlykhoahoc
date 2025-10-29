@@ -1,0 +1,62 @@
+package com.example.backendAPI.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.backendAPI.domain.Enrollments;
+import com.example.backendAPI.service.EnrollmentService;
+
+
+
+
+@RestController
+public class EnrollmentController {
+  private final EnrollmentService enrollmentService;
+  public EnrollmentController(EnrollmentService enrollmentService){
+    this.enrollmentService=enrollmentService;
+  } 
+  @GetMapping("/student/enrollment")
+  public ResponseEntity<List<Enrollments>> getAllEnrollmentForStudent() {
+    List<Enrollments> listEnrollment = enrollmentService.getEnrollmentForStudent();
+      return ResponseEntity.ok().body(listEnrollment);
+  }
+  @PostMapping("/student/create/enrollment/course/{id}")
+  public ResponseEntity<?> createEnrollmentByStudent(@RequestBody Enrollments enrollment,@PathVariable Integer id) {
+      try {
+          enrollmentService.createEnrollment(enrollment, id);
+          return  ResponseEntity.ok().body("tạo thành công đơn đăng kí");
+      } catch (Exception e) {
+        return  ResponseEntity.badRequest().body("lỗi khi tạo đơn đăng kí");
+      }
+    }
+    @PostMapping("/student/cancel/enrollment/{id}")
+    public ResponseEntity<?> cancelEnrollment(@PathVariable Integer id){
+        try{
+            enrollmentService.cancelEnrollment(id);
+            return ResponseEntity.ok().body("hủy thành công đăng kí khóa học "+id);
+        }
+        catch(Exception e){
+            return  ResponseEntity.badRequest().body("lỗi trong quá trình hủy");
+        }
+    }
+    @GetMapping("/teacher/enrollment")
+    public ResponseEntity<?> getEnrollmentForTeacher() {
+        try {
+            List<Enrollments> lisEn=enrollmentService.getEnrollmentForTeacher();
+            return ResponseEntity.ok().body(lisEn);
+        } catch (Exception e) {
+          return  ResponseEntity.badRequest().body("lỗi");
+        }
+    }
+    
+
+  
+  
+  
+}

@@ -1,0 +1,47 @@
+package com.example.backendAPI.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Courses;
+import com.example.backendAPI.domain.Teachers;
+import com.example.backendAPI.repository.CourseRepository;
+import com.example.backendAPI.repository.TeacherRepository;
+import com.example.backendAPI.repository.UserRepository;
+
+@Service
+public class CourseService {
+    private final CourseRepository courseRepository;
+    private final TeacherRepository teacherRepository;
+    private final  UserRepository userRepository;
+    public CourseService(CourseRepository courseRepository,TeacherRepository teacherRepository,UserRepository userRepository) {
+        this.courseRepository = courseRepository;
+        this.teacherRepository=teacherRepository;
+        this.userRepository=userRepository;
+    }
+    public  List<Courses> getAllCourses() {
+        return courseRepository.findAll();
+    }
+
+    public void  createCourse(Courses courses ){
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username;
+
+        if (principal instanceof UserDetails) {
+            username = ((UserDetails) principal).getUsername();
+        } else {
+            username = principal.toString();
+        }
+        Optional<Teachers> teacher = teacherRepository.findByEmail(username);
+        courses.setTeacher(teacher.get());
+        courseRepository.save(courses);
+    }
+public Courses getCourseById(Integer id) {
+    return courseRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học có id: " + id));
+}
+}

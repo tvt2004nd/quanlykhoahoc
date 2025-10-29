@@ -1,0 +1,80 @@
+/* ====================================
+   HEADER STYLES
+   ==================================== */
+.admin-header {
+  background-color: var(--bg-header);
+  color: #ffffff;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand-icon {
+  font-size: 2.2rem;
+  margin-right: 1rem;
+  color: var(--accent-color);
+  /* Hiệu ứng xoay nhẹ */
+  transition: transform 0.5s ease;
+}
+.admin-header:hover .brand-icon {
+  transform: rotate(10deg);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.logout-btn {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px; /* Bo góc mềm mại */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 191, 165, 0.3); /* Đổ bóng nổi bật */
+}
+
+.logout-btn:hover {
+  background-color: #009688; /* Màu Primary tối hơn */
+  box-shadow: 0 6px 12px rgba(0, 191, 165, 0.5);
+  transform: translateY(-2px) scale(1.02); /* Hiệu ứng nhấc và phóng nhẹ */
+}
+
+/* ====================================
+   FOOTER STYLES
+   ==================================== */
+.admin-footer {
+  background-color: var(--bg-sidebar);
+  color: var(--text-light);
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+}
+
+.footer-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--primary-color);
+  font-weight: 600;
+}

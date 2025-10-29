@@ -1,0 +1,30 @@
+/* TeacherLayout.css */
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full viewport height */
+  background-color: #f8f9fa; /* Light background for the whole app */
+  font-family: "Inter", sans-serif; /* Modern, clean font */
+}
+
+.teacher-content-wrapper {
+  display: flex;
+  flex: 1; /* Allows main content to grow and push footer down */
+}
+
+.teacher-main-content {
+  flex-grow: 1; /* Takes up remaining space after sidebar */
+  padding: 30px; /* Consistent padding around content */
+  overflow-y: auto; /* Enable scrolling for main content if needed */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-content-wrapper {
+    flex-direction: column; /* Stack sidebar and main content vertically */
+  }
+  .teacher-main-content {
+    padding: 20px;
+  }
+}

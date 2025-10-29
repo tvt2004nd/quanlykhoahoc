@@ -1,0 +1,111 @@
+/* TeacherSidebar.css */
+
+.teacher-sidebar {
+  width: 250px; /* Fixed width sidebar */
+  background-color: #343a40; /* Dark background for sidebar */
+  color: #f8f9fa; /* Light text */
+  padding: 25px 0;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.sidebar-header {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 0 25px 20px 25px;
+  border-bottom: 1px solid #495057; /* Subtle separator */
+  margin-bottom: 20px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allow nav to take available space */
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  color: #adb5bd; /* Lighter grey for links */
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+.sidebar-link:hover {
+  background-color: #495057; /* Darker grey on hover */
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background-color: #007bff; /* Primary blue for active link */
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #28a745; /* Green indicator on left */
+}
+
+.sidebar-link.active:hover {
+  background-color: #0069d9;
+}
+
+.sidebar-link::before {
+  content: attr(data-icon); /* For emojis/icons in HTML, if used */
+  margin-right: 12px;
+  font-size: 1.2em;
+}
+
+/* For Lucide icons in React, ensure they are placed directly */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-sidebar {
+    width: 100%; /* Full width on small screens */
+    height: auto;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #444;
+    position: relative; /* No longer sticky on the side */
+  }
+  .sidebar-header {
+    padding: 0 20px 15px 20px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  .sidebar-nav {
+    flex-direction: row; /* Horizontal navigation on small screens */
+    overflow-x: auto; /* Allow horizontal scrolling if links overflow */
+    justify-content: center; /* Center links */
+    padding: 0 10px;
+  }
+  .sidebar-link {
+    padding: 10px 15px;
+    white-space: nowrap; /* Prevent links from wrapping */
+    flex-shrink: 0; /* Prevent shrinking */
+    border-radius: 5px; /* Add some rounding */
+    margin: 0 5px; /* Space between items */
+  }
+  .sidebar-link.active {
+    box-shadow: none; /* Remove side indicator */
+    border-bottom: 3px solid #28a745; /* Bottom indicator instead */
+    border-radius: 0; /* No border radius for bottom indicator */
+  }
+  .sidebar-link::before {
+    margin-right: 8px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar-nav {
+    justify-content: flex-start; /* Start from left on very small screens */
+  }
+  .sidebar-link {
+    font-size: 0.95em;
+    padding: 8px 12px;
+  }
+}

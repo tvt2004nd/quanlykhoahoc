@@ -1,0 +1,58 @@
+package com.example.backendAPI.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.UserRepository;
+import com.example.backendAPI.repository.UserRoleRepository;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    private final  PasswordEncoder passwordEncoder;
+    private  final  UserRoleRepository userRoleRepository;
+    public UserService(UserRepository userRepository,PasswordEncoder passwordEncoder, UserRoleRepository userRoleRepository) {
+        this.userRepository = userRepository;
+        this.passwordEncoder=passwordEncoder;
+        this.userRoleRepository=userRoleRepository;
+    }
+
+    public  void  createUser(Users user) {
+        userRepository.save(user);
+    }
+    public List<Users> getAllUser() {
+        List<Users> user = userRepository.findAll();
+        return user;
+    }
+    public Users getUserById(int id) {
+        return userRepository.findById(id).orElse(null);
+    }
+    public void deleteUser(int id) {
+        userRepository.deleteById(id);
+    }
+    public void updateUser(int id,Users userInput) {
+        Optional<Users> userOptional = userRepository.findById(id);
+        if(userOptional.isPresent()) {
+            Users curentUser=userOptional.get();
+            curentUser.setName(userInput.getName());
+            curentUser.setPassword(userInput.getPassword());
+            curentUser.setEmail(userInput.getEmail());
+            curentUser.setPhone(userInput.getPhone());
+            curentUser.setBirthday(userInput.getBirthday());
+            curentUser.setAvatar(userInput.getAvatar());
+            userRepository.save(curentUser);
+        }
+        else {
+            throw new RuntimeException("User not found with id: " + userInput.getId());
+        }
+    }
+    public void createAccountStudent(Users user){
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+        
+    }
+}

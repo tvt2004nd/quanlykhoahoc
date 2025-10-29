@@ -1,0 +1,622 @@
+/* --- src/View/student/pages/MyCourses.css --- */
+
+/* --- Biến CSS cho màu sắc và font (Đồng bộ với HomePage) --- */
+:root {
+  --primary: #5624d0; /* Màu chính (tím đậm) */
+  --primary-dark: #401b9c; /* Màu tím đậm hơn */
+  --accent: #a435f0; /* Màu nhấn (tím nhạt hơn) */
+  --secondary-bg: #f7f9fa; /* Màu nền phụ */
+  --card-bg: #fff; /* Màu nền thẻ khóa học */
+  --border-radius-lg: 14px; /* Bo góc lớn */
+  --border-radius-md: 10px; /* Bo góc trung bình */
+  --border-radius-sm: 8px; /* Bo góc nhỏ */
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02); /* Đổ bóng nhẹ */
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13); /* Đổ bóng khi hover */
+  --delete-color: #e63757; /* Màu đỏ cho hành động xóa/reset */
+  --delete-hover-color: #c70039; /* Màu đỏ đậm hơn khi hover */
+  --text-dark: #333; /* Màu chữ đậm */
+  --text-medium: #636376; /* Màu chữ trung bình */
+  --text-light: #888; /* Màu chữ nhạt */
+  --input-border: #d1d7dc; /* Màu viền input */
+  --input-focus-border: var(--primary); /* Màu viền input khi focus */
+  --input-bg: #fdfdfd; /* Màu nền input */
+  --promo-badge-bg: #ff5e5e; /* Màu đỏ cho badge giảm giá */
+  --promo-badge-shadow: 0 1px 8px rgba(0, 0, 0, 0.15); /* Đổ bóng cho badge giảm giá */
+  --discount-text-color: #e63757; /* Màu chữ giá ưu đãi (đỏ) */
+  --original-price-color: #888; /* Màu chữ giá gốc (xám) */
+  --full-price-color: var(--primary-dark); /* Màu chữ giá đầy đủ */
+  --bestseller-bg: #e59819; /* Màu vàng cam cho bestseller badge */
+  --rating-star-color: #faaf00; /* Màu vàng cho sao rating */
+  --primary-button-bg: var(--primary);
+  --primary-button-hover-bg: var(--primary-dark);
+  --success-color: #28a745;
+  --info-color: #17a2b8;
+  --warning-color: #ffc107;
+  --error-color: #dc3545;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Đồng bộ font */
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--secondary-bg); /* Màu nền phụ */
+}
+
+/* --- General Page Layout --- */
+.my-courses-container {
+  padding: 30px 24px; /* Đồng bộ padding ngang */
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  min-height: calc(100vh - 80px); /* Đảm bảo chiều cao tối thiểu */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Căn giữa nội dung chính */
+  width: 1800px;
+}
+
+.page-title {
+  font-size: 2.8em; /* Đồng bộ với hero title */
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--accent); /* Sử dụng accent color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.page-title i {
+  color: var(--accent); /* Màu icon */
+  font-size: 1em;
+}
+
+.page-description {
+  font-size: 1.3em; /* Đồng bộ với hero subtitle */
+  opacity: 0.92;
+  color: var(--text-medium);
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 800px;
+  font-weight: 400;
+}
+
+/* --- Loading State --- */
+.loading-state {
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  background-color: var(--secondary-bg); /* Nền nhẹ */
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  margin-top: 20px;
+}
+
+.loading-spinner {
+  text-align: center;
+  color: var(--primary);
+}
+
+.loading-spinner i {
+  margin-bottom: 20px;
+  animation: spin 1.5s linear infinite;
+}
+
+.loading-spinner p {
+  font-size: 1.3em;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Error State --- */
+.error-state {
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  background-color: var(--secondary-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  margin-top: 20px;
+}
+
+.error-message-box {
+  text-align: center;
+  padding: 30px;
+  background-color: #f8d7da; /* Màu nền cảnh báo lỗi */
+  border: 1px solid #f5c6cb;
+  border-radius: var(--border-radius-md);
+  color: #721c24;
+  font-size: 1.1em;
+  max-width: 600px;
+  box-shadow: var(--box-shadow-light);
+}
+
+.error-message-box i {
+  color: #dc3545; /* Màu icon cảnh báo */
+  margin-bottom: 15px;
+}
+
+.error-message-box .btn-primary {
+  margin-top: 20px;
+}
+
+/* --- No Courses Message --- */
+.no-courses-message {
+  text-align: center;
+  padding: 50px;
+  background-color: var(--secondary-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  margin-top: 40px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.no-courses-message i {
+  color: var(--primary);
+  margin-bottom: 30px;
+  font-size: 4.5em; /* Lớn hơn */
+}
+
+.no-courses-message h2 {
+  font-size: 2.2em;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.no-courses-message p {
+  font-size: 1.2em;
+  color: var(--text-medium);
+  margin-bottom: 30px;
+}
+
+.browse-courses-btn {
+  font-size: 1.1em;
+  padding: 15px 30px;
+}
+
+/* --- Course Card Grid (Đồng bộ với HomePage) --- */
+.course-card-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(280px, 1fr)
+  ); /* Responsive grid */
+  gap: 20px; /* Khoảng cách giữa các thẻ */
+  width: 100%;
+  margin-top: 30px;
+  justify-content: center; /* Căn giữa các card trong grid */
+}
+
+.course-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eee;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  overflow: hidden; /* Đảm bảo các góc bo tròn được cắt đúng */
+  width: 280px; /* Chiều rộng cố định */
+}
+
+.course-card:hover {
+  transform: translateY(-4px) scale(1.018);
+  box-shadow: var(--box-shadow-hover);
+  border-color: var(--primary);
+}
+
+/* Header của Course Card (Trạng thái và Ratings - Thêm trạng thái) */
+.course-card-header-mycourses {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px; /* Giữ nguyên chiều cao để đồng bộ */
+  background-color: white; /* Nền trắng */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Chỉ căn phải */
+  padding: 0 10px;
+  box-sizing: border-box;
+  z-index: 10;
+  font-size: 0.9em;
+  margin-top: 145px; /* Giữ nguyên vị trí so với ảnh */
+}
+
+.course-status-badge {
+  background-color: var(--info-color); /* Màu mặc định cho trạng thái */
+  color: white;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.course-status-badge.completed {
+  background-color: var(--success-color); /* Màu xanh lá cho đã hoàn thành */
+}
+.course-status-badge.pending {
+  background-color: var(--warning-color); /* Màu vàng cho đang chờ duyệt */
+  color: var(--text-dark); /* Chữ đen trên nền vàng */
+}
+.course-status-badge.cancelled {
+  background-color: var(--delete-color); /* Màu đỏ cho đã hủy */
+}
+
+/* Wrapper ảnh khóa học */
+.course-card-image-wrapper {
+  width: 100%;
+  height: 140px; /* Đồng bộ chiều cao ảnh */
+  overflow: hidden;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+.course-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.course-card:hover .course-card-image {
+  transform: scale(1.06);
+}
+
+.no-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ccc;
+  font-size: 0.8em;
+}
+
+.no-image-placeholder i {
+  font-size: 1.7em;
+  margin-bottom: 4px;
+}
+
+/* Nội dung của card khóa học */
+.course-card-content {
+  padding: 10px; /* Đồng bộ padding */
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.course-category {
+  font-size: 0.8em; /* Nhỏ hơn để không cạnh tranh với tiêu đề */
+  color: var(--primary-dark);
+  background-color: rgba(86, 36, 208, 0.08); /* Màu nền nhẹ của primary */
+  padding: 4px 8px;
+  border-radius: 15px;
+  align-self: flex-start;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.course-category i {
+  font-size: 0.9em;
+}
+
+.course-card-title {
+  font-size: 1.2em; /* Giảm kích thước tiêu đề để phù hợp hơn */
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-height: 2.6em; /* Giới hạn 2 dòng */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.course-card-teacher {
+  font-size: 0.9em; /* Tên giáo viên */
+  color: var(--text-medium);
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.course-card-teacher i {
+  color: var(--accent);
+}
+
+.course-card-description {
+  font-size: 0.9em;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  flex-grow: 1;
+  line-height: 1.4;
+  max-height: 4.2em; /* Giới hạn 3 dòng */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* Card Footer (Status and Button) */
+.course-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Đẩy footer xuống cuối */
+  padding-top: 15px;
+  border-top: 1px dashed #eee; /* Dùng border dash */
+  flex-wrap: wrap; /* Cho phép xuống dòng trên mobile */
+  gap: 10px; /* Khoảng cách giữa các phần tử */
+}
+
+.course-status {
+  font-weight: 600;
+  color: var(--success-color); /* Màu xanh lá cho trạng thái hoàn thành */
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.course-status i {
+  color: var(--success-color);
+  font-size: 1.1em;
+}
+
+/* --- Primary Button Style (Đồng bộ với HomePage) --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px; /* Tăng padding nút */
+  background-color: var(--primary-button-bg);
+  color: white;
+  text-align: center;
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1em; /* Kích thước font nút */
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-button-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary i {
+  font-size: 1.1em;
+}
+
+.learn-now-btn {
+  background: var(--primary); /* Màu chính */
+  color: white;
+}
+.learn-now-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+  .my-courses-container {
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 95%;
+  }
+  .page-title {
+    font-size: 2.2em;
+    gap: 10px;
+  }
+  .page-description {
+    font-size: 1.1em;
+  }
+  .course-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .course-card {
+    width: 280px;
+  }
+  .course-card-image-wrapper {
+    height: 120px;
+  }
+  .course-card-header-mycourses {
+    margin-top: 120px;
+  }
+  .course-card-title {
+    font-size: 1.1em;
+  }
+  .course-card-teacher,
+  .course-card-description {
+    font-size: 0.85em;
+  }
+  .course-status {
+    font-size: 0.9em;
+  }
+  .btn-primary {
+    padding: 9px 18px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-courses-container {
+    margin: 15px auto;
+    padding: 15px;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .page-title {
+    font-size: 1.8em;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .page-description {
+    font-size: 1em;
+    margin-bottom: 30px;
+  }
+  .no-courses-message {
+    padding: 25px;
+  }
+  .no-courses-message i {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+  }
+  .no-courses-message h2 {
+    font-size: 1.6em;
+  }
+  .no-courses-message p {
+    font-size: 0.95em;
+  }
+  .browse-courses-btn {
+    font-size: 0.9em;
+    padding: 10px 20px;
+  }
+  .course-card-grid {
+    grid-template-columns: 1fr; /* Một cột trên màn hình nhỏ */
+    gap: 15px;
+  }
+  .course-card {
+    max-width: 90%;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .course-card-image-wrapper {
+    height: 150px;
+  }
+  .course-card-header-mycourses {
+    margin-top: 150px; /* Di chuyển xuống theo ảnh */
+  }
+  .course-card-title {
+    font-size: 1.05em;
+  }
+  .course-card-teacher,
+  .course-card-description {
+    font-size: 0.8em;
+  }
+  .course-card-footer {
+    flex-direction: column; /* Nút và trạng thái xuống dòng */
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .learn-now-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.9em;
+    padding: 10px 15px;
+  }
+  .course-status {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-courses-container {
+    padding: 10px;
+  }
+  .page-title {
+    font-size: 1.5em;
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .page-description {
+    font-size: 0.9em;
+    margin-bottom: 25px;
+  }
+  .no-courses-message {
+    padding: 20px;
+  }
+  .no-courses-message i {
+    font-size: 3em;
+    margin-bottom: 15px;
+  }
+  .no-courses-message h2 {
+    font-size: 1.4em;
+  }
+  .no-courses-message p {
+    font-size: 0.85em;
+  }
+  .browse-courses-btn {
+    font-size: 0.85em;
+    padding: 8px 15px;
+  }
+  .course-card {
+    max-width: 100%;
+    border-radius: var(--border-radius-md);
+  }
+  .course-card-image-wrapper {
+    height: 120px;
+  }
+  .course-card-header-mycourses {
+    margin-top: 120px;
+    padding: 0 5px;
+    height: 25px;
+  }
+  .course-status-badge {
+    font-size: 0.65em;
+    padding: 1px 5px;
+  }
+  .course-card-title {
+    font-size: 0.95em;
+    margin-bottom: 4px;
+  }
+  .course-card-teacher,
+  .course-card-description {
+    font-size: 0.75em;
+    margin-bottom: 6px;
+  }
+  .course-card-content {
+    padding: 8px;
+  }
+  .course-card-footer {
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .learn-now-btn {
+    font-size: 0.8em;
+    padding: 8px 12px;
+  }
+  .course-status {
+    font-size: 0.8em;
+  }
+}

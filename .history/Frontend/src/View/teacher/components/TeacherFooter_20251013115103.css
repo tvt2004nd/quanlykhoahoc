@@ -1,0 +1,37 @@
+/* TeacherFooter.css */
+
+.teacher-footer {
+  padding: 20px 30px;
+  background-color: #343a40; /* Dark background */
+  color: #f8f9fa; /* Light text */
+  text-align: center;
+  font-size: 0.9em;
+  border-top: 1px solid #444;
+}
+
+.teacher-footer p {
+  margin: 5px 0;
+}
+
+.teacher-footer .brand {
+  font-weight: bold;
+  color: #007bff; /* Highlight brand name */
+}
+
+.teacher-footer a {
+  color: #8abde2; /* Lighter blue for links */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.teacher-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-footer {
+    padding: 15px 20px;
+  }
+}

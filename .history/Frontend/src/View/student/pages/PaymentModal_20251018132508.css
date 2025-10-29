@@ -1,0 +1,239 @@
+/* Payment Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadein-overlay 0.3s forwards;
+}
+
+@keyframes fadein-overlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 480px; /* Giảm max-width để trông gọn gàng hơn cho 1 phương thức và QR lớn */
+  position: relative;
+  text-align: center;
+  animation: slidein-modal 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  display: flex; /* Dùng flexbox để căn chỉnh nội dung */
+  flex-direction: column;
+  align-items: center;
+  height: 500px;
+}
+
+@keyframes slidein-modal {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  color: #333;
+}
+
+.modal-content h2 {
+  font-size: 2.2rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.modal-total-amount {
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.modal-total-amount strong {
+  color: #5624d0;
+  font-size: 1.1em;
+}
+
+/* Các lựa chọn thanh toán - giờ chỉ còn VNPay */
+.payment-options.single-vnpay-option {
+  display: flex;
+  justify-content: center; /* Căn giữa card VNPay */
+  margin-bottom: 25px;
+  width: 100%;
+}
+
+.payment-option-card {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px; /* Tăng padding */
+  cursor: default; /* Không hover vì luôn chọn */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background-color: #fcfcfc;
+  max-width: 200px; /* Giới hạn chiều rộng của card */
+}
+
+.payment-option-card.selected {
+  border-color: #5624d0;
+  box-shadow: 0 5px 20px rgba(86, 36, 208, 0.2);
+  background-color: #f0f0ff;
+}
+
+.payment-option-card img {
+  width: 80px; /* Tăng kích thước logo */
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.payment-option-card span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.qr-code-section {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  border: 1px dashed #e0e0e0;
+  width: 100%; /* Đảm bảo chiếm đủ chiều rộng */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-code-section h3 {
+  font-size: 1.5rem;
+  color: #34495e;
+  margin-bottom: 20px;
+}
+
+.qr-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.qr-wrapper canvas {
+  border: 7px solid #ffffff; /* Tăng border */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Tăng shadow */
+  border-radius: 10px; /* Tăng radius */
+  max-width: 100%; /* Đảm bảo QR không tràn ra ngoài trên di động */
+  height: auto;
+  display: block; /* Quan trọng để tránh lỗi khoảng trắng dưới canvas */
+}
+
+.qr-note {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  font-style: italic;
+  margin-top: 10px;
+  max-width: 80%;
+}
+
+.qr-loading-message {
+  font-size: 1.2rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-loading-message .fa-spinner {
+  color: #5624d0;
+}
+
+.modal-action-btn {
+  width: 100%;
+  padding: 18px;
+  background-color: #5624d0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  margin-top: 30px;
+}
+
+.modal-action-btn:hover:not(:disabled) {
+  background-color: #441e9b;
+  transform: translateY(-2px);
+}
+
+.modal-action-btn:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .modal-content {
+    padding: 25px;
+  }
+  .modal-content h2 {
+    font-size: 1.8rem;
+  }
+  .modal-total-amount {
+    font-size: 1.2rem;
+  }
+  .payment-option-card {
+    padding: 15px;
+  }
+  .payment-option-card img {
+    width: 60px;
+  }
+  .payment-option-card span {
+    font-size: 1rem;
+  }
+  .qr-code-section {
+    padding: 15px;
+  }
+  .qr-code-section h3 {
+    font-size: 1.3rem;
+  }
+  .qr-wrapper canvas {
+    size: 250; /* Adjust size for smaller screens */
+    border: 5px solid #ffffff;
+  }
+  .modal-action-btn {
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+}

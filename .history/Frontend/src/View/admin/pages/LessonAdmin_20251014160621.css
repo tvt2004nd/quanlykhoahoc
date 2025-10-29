@@ -1,0 +1,37 @@
+/* Reusing most styles from Lessons.css and adding overrides */
+.lessons-container.admin-view .lesson-item {
+  cursor: pointer; /* To indicate it's still selectable */
+}
+
+.lessons-container.admin-view .lesson-item:hover {
+  background-color: #e6e6fa; /* Light purple on hover for selection */
+}
+
+.lessons-container.admin-view .lesson-item.active {
+  background-color: #5624d0;
+  color: white;
+}
+
+.lessons-container.admin-view .lesson-item.active .lesson-title-clickable {
+  color: white;
+}
+
+/* Remove or hide elements not needed for admin view */
+.lessons-container.admin-view .lesson-actions {
+  display: none; /* Hide edit/delete buttons */
+}
+
+.lessons-container.admin-view .lesson-list-card-header .add-lesson-btn {
+  display: none; /* Hide add lesson button */
+}
+
+.lessons-container.admin-view .comment-input textarea,
+.lessons-container.admin-view .comment-input button {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #f0f0f0;
+}
+
+.lessons-container.admin-view .comment-input textarea {
+  border: 1px dashed #ccc;
+}

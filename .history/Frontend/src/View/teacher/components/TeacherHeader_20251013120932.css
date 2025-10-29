@@ -1,0 +1,166 @@
+/* TeacherHeader.css */
+.teacher-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px; /* Tăng padding ngang */
+  background-color: #fff; /* Nền trắng */
+  border-bottom: 1px solid #d1d7dc; /* Đường kẻ dưới */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08); /* Bóng đổ nhẹ */
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Đảm bảo header luôn ở trên cùng */
+}
+
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.teacher-logo {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #a435f0; /* Màu tím đặc trưng của Udemy */
+  cursor: pointer;
+  margin-right: 30px; /* Khoảng cách giữa logo và nav links */
+}
+
+.teacher-logo svg {
+  margin-right: 8px;
+  color: #5624d0; /* Màu icon */
+}
+
+.teacher-nav-links {
+  display: flex;
+  gap: 20px; /* Khoảng cách giữa các nav item */
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #1c1d1f; /* Màu chữ đậm */
+  font-weight: 500;
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-item svg {
+  margin-right: 6px;
+  color: #505763; /* Màu icon */
+}
+
+.nav-item:hover {
+  color: #a435f0; /* Màu tím khi hover */
+}
+
+.nav-item.active {
+  color: #a435f0; /* Màu tím khi active */
+}
+
+/* Thêm hiệu ứng gạch chân dưới khi hover hoặc active */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: -5px; /* Điều chỉnh vị trí gạch chân */
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #a435f0;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.teacher-navbar-right {
+  position: relative;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.profile-toggle:hover {
+  background-color: #f7f9fa;
+}
+
+.teacher-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+}
+
+.teacher-name {
+  font-weight: 600;
+  color: #1c1d1f;
+  margin-right: 5px;
+}
+
+.profile-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.profile-toggle .rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px); /* Cách toggle button 10px */
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #d1d7dc;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+  min-width: 200px;
+  z-index: 1001; /* Đảm bảo trên header */
+  list-style: none; /* Bỏ dấu chấm của list */
+  padding: 10px 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #1c1d1f;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item svg {
+  margin-right: 10px;
+  color: #505763;
+}
+
+.dropdown-item:hover {
+  background-color: #f7f9fa;
+}
+
+.dropdown-item.logout-button-dropdown {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+}

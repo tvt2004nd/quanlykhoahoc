@@ -1,0 +1,170 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG MỚI (Dark Sidebar Style)
+   ==================================== */
+:root {
+  --primary-color: #00d27a; /* Xanh lá cây (Accent Color) */
+  --secondary-color: #e0e0e0; /* Chữ xám sáng */
+  --accent-color: #5879fd; /* Xanh Tím */
+  --text-dark: #333;
+  --text-light: #ffffff; /* Chữ Sidebar */
+  --bg-light: #f2f4f7; /* Nền Dashboard chính */
+  --bg-sidebar: #202940; /* Nền Sidebar TỐI */
+  --bg-header: #ffffff; /* Nền Header Mỏng, Trắng */
+  --shadow-base: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Bóng Sidebar nổi bật */
+  --border-color: #404b67; /* Viền trong Sidebar */
+  --sidebar-width: 200px;
+  --font-family-base: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================================
+   RESET VÀ BỐ CỤC CHÍNH (Giữ nguyên cấu trúc)
+   ==================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--bg-light); /* Nền chính */
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width);
+  transition: padding-left 0.3s ease-in-out;
+}
+
+/* ====================================
+   SIDEBAR STYLES (Dark Mode)
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: var(--shadow-base); /* Bóng mạnh hơn để nổi bật */
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: none;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-title {
+  color: var(--secondary-color); /* Chữ xám sáng */
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 1.5rem 1.5rem 0.5rem; /* Padding nhỏ hơn */
+  margin-bottom: 0.5rem;
+  border-bottom: none;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1.5rem; /* Padding nhỏ gọn */
+  text-decoration: none;
+  color: var(--secondary-color); /* Chữ mặc định là xám sáng */
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+  margin: 0.1rem 0;
+  border-radius: 0; /* Bỏ bo góc */
+}
+
+.sidebar-link:hover {
+  background-color: rgba(0, 210, 122, 0.15); /* Nền hover từ Primary */
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: rgba(0, 210, 122, 0.25);
+  color: var(--text-light); /* Chữ trắng khi active */
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  color: var(--secondary-color);
+  transition: color 0.2s;
+}
+
+.sidebar-link.active .link-icon {
+  color: var(--text-light); /* Icon trắng khi active */
+}
+
+/* STYLE CHO NÚT ĐĂNG XUẤT TRONG SIDEBAR */
+.sidebar-footer {
+  padding: 1rem 1.5rem 2rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  background-color: var(
+    --accent-color
+  ); /* Dùng màu Accent/Primary làm nổi bật */
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 0;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #4362d6; /* Màu accent đậm hơn */
+  box-shadow: 0 3px 6px rgba(88, 121, 253, 0.3);
+}
+
+/* ====================================
+   NỘI DUNG TRANG (FULL CONTENT)
+   ==================================== */
+.admin-page-content {
+  padding: 0; /* Bỏ padding ngoài để nội dung áp sát Header */
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: #ffffff;
+  padding: 2rem; /* Padding nội dung bên trong thẻ */
+  margin: 2.5rem; /* Tạo khoảng trắng xung quanh thẻ nội dung */
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+  min-height: calc(100vh - 120px); /* Điều chỉnh chiều cao cho Layout này */
+}
+
+/* ====================================
+   RESPONSIVE (Mobile)
+   ==================================== */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-main-content {
+    padding-left: 0;
+  }
+}

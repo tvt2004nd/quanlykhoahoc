@@ -1,0 +1,244 @@
+/* General Styling & Page Layout */
+.teachers-page {
+  padding: 30px;
+  background-color: #f8f9fa; /* Nền nhẹ nhàng cho trang */
+  min-height: calc(100vh - 60px); /* Đảm bảo trang có đủ chiều cao */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin-top: 220px;
+}
+
+.teachers-page h2 {
+  color: #343a40;
+  margin-bottom: 25px;
+  font-size: 2.2em;
+  font-weight: 600;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 10px;
+}
+
+/* Button Styling */
+.btn {
+  margin: 5px 8px 5px 0; /* Khoảng cách giữa các nút */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px; /* Bo tròn hơn */
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out; /* Hiệu ứng chuyển động mượt mà */
+  text-decoration: none; /* Đảm bảo không có gạch chân cho các nút là link */
+  display: inline-flex; /* Để icon và text canh giữa */
+  align-items: center;
+  gap: 5px; /* Khoảng cách giữa icon và text */
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ lên khi hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Thêm bóng nhẹ */
+}
+
+.btn-primary {
+  background-color: #007bff; /* Màu xanh dương hiện đại */
+  color: white;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d; /* Xám đậm hơn */
+  color: white;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #333; /* Chữ đen cho nền vàng */
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Table Styling */
+.teacher-table {
+  width: 100%;
+  border-collapse: separate; /* Để dùng border-radius cho các ô */
+  border-spacing: 0; /* Loại bỏ khoảng cách giữa các ô */
+  margin-top: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Bóng đổ đẹp mắt */
+  border-radius: 10px; /* Bo tròn góc bảng */
+  overflow: hidden; /* Quan trọng để border-radius hoạt động với border-collapse: separate */
+  background-color: #fff;
+}
+
+.teacher-table th,
+.teacher-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef; /* Chỉ có border dưới */
+}
+
+.teacher-table th {
+  background-color: #e2e6ea; /* Nền cho header */
+  color: #495057;
+  font-weight: 600;
+  font-size: 0.95em;
+  text-transform: uppercase; /* Chữ hoa đầu dòng */
+}
+
+.teacher-table tbody tr:hover {
+  background-color: #f2f2f2; /* Hiệu ứng hover cho hàng */
+}
+
+.teacher-table tbody tr:last-child td {
+  border-bottom: none; /* Loại bỏ border dưới cho hàng cuối cùng */
+}
+
+/* Avatar Styling */
+.teacher-table .teacher-avatar {
+  width: 60px; /* Kích thước vuông */
+  height: 60px; /* Kích thước vuông */
+  object-fit: cover; /* Đảm bảo ảnh không bị méo */
+  border-radius: 8px; /* Bo tròn nhẹ góc ảnh, không hoàn toàn tròn */
+  border: 1px solid #ddd; /* Viền nhẹ */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Bóng nhẹ cho ảnh */
+}
+
+/* Alert Modal Styling */
+.alert-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Nền tối hơn và đậm hơn một chút */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.alert-form {
+  background: #fff;
+  padding: 30px 40px; /* Tăng padding ngang */
+  border-radius: 15px; /* Bo tròn góc nhiều hơn */
+  width: 500px; /* Rộng hơn để form trông thoáng hơn */
+  max-width: 95%; /* Đảm bảo vẫn responsive */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Tăng khoảng cách giữa các phần tử */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* Bóng đổ mạnh và đẹp hơn */
+  animation: fadeIn 0.3s ease-out; /* Thêm animation khi mở form */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-form h3 {
+  color: #343a40;
+  margin-bottom: 15px; /* Giảm khoảng cách dưới h3 một chút */
+  font-size: 2em; /* Tăng kích thước chữ tiêu đề */
+  font-weight: 700; /* Đậm hơn */
+  text-align: center;
+}
+
+.alert-form .form-group {
+  margin-bottom: 15px; /* Khoảng cách giữa các nhóm input */
+}
+
+.alert-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95em;
+}
+
+.alert-form input[type="file"] {
+  padding: 10px; /* Điều chỉnh padding cho input file */
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #f0f2f5; /* Nền nhẹ cho input file */
+  cursor: pointer;
+}
+
+.alert-form input,
+.alert-form textarea {
+  width: 100%;
+  padding: 12px 18px; /* Tăng padding, ngang nhiều hơn */
+  border-radius: 10px; /* Bo tròn hơn nữa */
+  border: 1px solid #dcdfe4; /* Viền màu nhạt hơn */
+  font-size: 1.05em; /* Tăng kích thước font */
+  box-sizing: border-box;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  background-color: #fdfdfd; /* Nền trắng tinh */
+}
+
+.alert-form input:focus,
+.alert-form textarea:focus {
+  border-color: #007bff; /* Viền xanh khi focus */
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.2); /* Bóng mờ nhẹ hơn khi focus */
+  background-color: #fff;
+}
+
+.alert-form textarea {
+  resize: vertical;
+  min-height: 100px; /* Tăng chiều cao tối thiểu của textarea */
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end; /* Nút về bên phải */
+  gap: 12px; /* Khoảng cách giữa các nút */
+  margin-top: 20px; /* Tăng khoảng cách trên */
+}
+
+.form-buttons .btn {
+  padding: 10px 25px; /* Điều chỉnh padding cho nút trong form */
+  font-size: 1.05em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teachers-page {
+    padding: 15px;
+  }
+  .teacher-table th,
+  .teacher-table td {
+    padding: 8px 10px;
+  }
+  .teacher-table .teacher-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .alert-form {
+    padding: 25px;
+    gap: 15px;
+    width: 95%; /* Tăng độ rộng trên mobile */
+  }
+  .alert-form h3 {
+    font-size: 1.8em;
+  }
+  .form-buttons {
+    flex-direction: column; /* Xếp chồng nút trên mobile */
+    align-items: stretch;
+  }
+  .form-buttons .btn {
+    width: 100%; /* Nút full width trên mobile */
+    margin: 5px 0;
+  }
+}

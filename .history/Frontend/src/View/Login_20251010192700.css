@@ -1,0 +1,406 @@
+/* ==========================
+Color Palette
+========================== */
+:root {
+  --primary-color: #6a5acd; /* Thistle Purple - A soft, elegant purple */
+  --secondary-color: #8a2be2; /* Blue Violet - A deeper, richer purple */
+  --text-dark: #2c3e50; /* Darker text for better readability */
+  --text-light: #7f8c8d; /* Lighter text for secondary info */
+  --bg-light: #ffffff; /* Pure white background for form pane */
+  --bg-gradient-start: #a3c2f0; /* Soft blue for gradient start */
+  --bg-gradient-end: #b3a0f7; /* Lavender purple for gradient end */
+  --border-light: #e0e0e0; /* Light grey border */
+  --error-color: #e74c3c; /* Alizarin Red */
+  --success-color: #2ecc71; /* Emerald Green */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================
+General Setup & Modern Split Container
+========================== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  color: var(--text-dark);
+  overflow: hidden; /* Prevent body scroll if container is larger */
+}
+
+.modern-split-container {
+  display: flex;
+  width: 900px; /* Overall width for desktop */
+  height: 550px; /* Fixed height for consistent look */
+  background-color: var(--bg-light);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px var(--shadow-color); /* Softer, larger shadow */
+  animation: slideIn 0.8s ease-out forwards; /* 'forwards' keeps the final state */
+  position: relative; /* Needed for potential absolute positioning inside */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* -------------------------------------
+FORM PANE (Left Side - White Background)
+------------------------------------- */
+.form-pane {
+  flex: 1; /* Takes 50% width */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  text-align: center;
+  position: relative; /* For the logout button positioning if it were to be re-added */
+}
+
+.form-title {
+  font-size: 32px; /* Slightly larger title */
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 35px; /* More space below title */
+  letter-spacing: 0.8px;
+}
+
+.modern-auth-form {
+  width: 100%;
+  max-width: 320px; /* Slightly wider form for better input feel */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.modern-input-field {
+  width: 100%;
+  padding: 15px 18px; /* Slightly more padding */
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-size: 16px;
+  color: var(--text-dark);
+  background-color: #fcfcfc; /* Very light off-white */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.modern-input-field::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.modern-input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(106, 90, 205, 0.25); /* More pronounced shadow on focus */
+  outline: none;
+}
+
+.modern-action-btn {
+  width: 100%;
+  padding: 16px; /* Slightly more padding for button */
+  background-color: var(--primary-color);
+  color: var(--bg-light);
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 25px; /* More space above button */
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 10px 25px rgba(106, 90, 205, 0.3); /* Enhanced shadow */
+}
+
+.modern-action-btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-4px); /* More lift on hover */
+  box-shadow: 0 15px 30px rgba(138, 43, 226, 0.4);
+}
+
+.modern-action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(106, 90, 205, 0.2);
+}
+
+.form-footer-links {
+  margin-top: 35px; /* More space above footer links */
+  font-size: 15px; /* Slightly larger font */
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.form-footer-links p {
+  color: var(--text-light); /* Ensure consistency */
+}
+
+.modern-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.modern-link:hover {
+  color: var(--secondary-color); /* Hover color for links */
+  text-decoration: underline;
+}
+
+/* Messages */
+.error-text {
+  color: var(--error-color);
+  margin-top: 15px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.success-text {
+  color: var(--success-color);
+  margin-top: 15px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* .mode-button - Đã bị loại bỏ khỏi JSX, nên phần CSS này không còn cần thiết nếu bạn không có ý định sử dụng nó ở nơi khác.
+Nếu bạn chắc chắn không bao giờ muốn dùng nó, có thể xóa. Tôi sẽ để nó trong comment phòng trường hợp bạn muốn tham khảo.
+.mode-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.mode-button:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+*/
+
+/* -------------------------------------
+WELCOME SECTION (Right Side - Image Background)
+------------------------------------- */
+.welcome-section {
+  flex: 1;
+  background: url("./image/welcome2.jpg") no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Align content to the bottom */
+  align-items: flex-start; /* Align content to the left */
+  padding: 40px;
+  color: var(--bg-light);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7); /* Stronger text shadow for contrast */
+  position: relative;
+  z-index: 0; /* Ensure overlay works correctly */
+}
+
+.welcome-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 60%
+  ); /* Darker gradient */
+  z-index: 1;
+}
+
+.welcome-text,
+.welcome-subtext {
+  position: relative;
+  z-index: 2; /* Bring text above the overlay */
+}
+
+.welcome-text {
+  font-size: 40px; /* Larger welcome text */
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.welcome-subtext {
+  font-size: 19px; /* Slightly larger subtext */
+  opacity: 0.95;
+  max-width: 85%; /* Wider subtext */
+  line-height: 1.6;
+}
+
+/* ==========================
+Responsive Design
+========================== */
+@media (max-width: 880px) {
+  .modern-split-container {
+    flex-direction: column;
+    width: 90%;
+    height: auto; /* Allow height to adjust */
+    min-height: 90vh; /* Ensure it takes up most of the viewport */
+    max-width: 450px; /* Max width for tablet portrait */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .form-pane {
+    padding: 30px;
+    order: 2; /* Form below welcome section */
+  }
+
+  .form-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .modern-auth-form {
+    max-width: 300px; /* Adjust max-width for smaller screens */
+  }
+
+  .welcome-section {
+    order: 1; /* Welcome section above form */
+    height: 220px; /* Fixed height for mobile welcome */
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom-left-radius: 0; /* No rounding at the bottom */
+    border-bottom-right-radius: 0;
+  }
+
+  .welcome-section::before {
+    background: rgba(0, 0, 0, 0.5); /* Simpler, uniform overlay */
+  }
+
+  .welcome-text {
+    font-size: 32px;
+  }
+
+  .welcome-subtext {
+    font-size: 17px;
+    max-width: 95%;
+  }
+
+  .form-footer-links {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-split-container {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body {
+    align-items: flex-start; /* Align to top on very small screens */
+    background: var(--bg-light); /* White background for entire screen */
+  }
+
+  .form-pane {
+    padding: 25px 20px;
+  }
+
+  .form-title {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .modern-auth-form {
+    max-width: 280px;
+  }
+
+  .welcome-section {
+    height: 180px;
+    padding: 25px;
+  }
+
+  .welcome-text {
+    font-size: 28px;
+  }
+
+  .welcome-subtext {
+    font-size: 15px;
+  }
+}
+
+/* ==========================
+STYLE FOR SINGLE FORM (REGISTER)
+========================== */
+.modern-split-container.single-form-view {
+  width: 450px;
+  height: auto;
+  min-height: 600px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column; /* Ensure it stays a column on mobile, or just remove flex */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modern-split-container.single-form-view .form-pane {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  padding: 40px; /* Revert padding for single form */
+}
+
+.modern-split-container.single-form-view .welcome-section {
+  display: none;
+}
+
+/* Adjustments for Register Form specifically */
+.modern-auth-form.register-form {
+  gap: 18px; /* Slightly more space for register form */
+}
+
+.modern-auth-form.register-form .modern-action-btn {
+  margin-top: 20px;
+}
+
+.form-pane .form-footer-links {
+  margin-top: 30px;
+}

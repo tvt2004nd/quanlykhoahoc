@@ -1,0 +1,189 @@
+/* TeacherHeader.css */
+.teacher-navbar {
+  background-color: #ffffff; /* Header màu trắng */
+  padding: 15px 40px; /* Tăng padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Đổ bóng mềm mại hơn */
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.teacher-logo {
+  font-size: 26px; /* Tăng kích thước logo */
+  font-weight: 700; /* Font dày hơn */
+  color: #007bff; /* Màu xanh thương hiệu */
+  margin-right: 40px; /* Khoảng cách lớn hơn */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.teacher-logo:hover {
+  color: #0056b3;
+}
+
+.teacher-nav-links {
+  display: flex;
+  gap: 30px; /* Khoảng cách giữa các mục nav */
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #555; /* Màu chữ xám đậm */
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0; /* Tăng padding */
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #007bff;
+}
+
+.nav-item.active {
+  color: #007bff;
+  font-weight: 600; /* Font dày hơn khi active */
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px; /* Dịch xuống dưới một chút */
+  width: 100%;
+  height: 3px; /* Đường gạch chân dày hơn */
+  background-color: #007bff;
+  border-radius: 2px; /* Bo tròn gạch chân */
+}
+
+.teacher-navbar-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-toggle {
+  background: none;
+  border: none;
+  color: #333; /* Màu chữ */
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Khoảng cách giữa avatar, tên và icon */
+  padding: 8px 12px;
+  border-radius: 25px; /* Bo tròn nút toggle */
+  transition: background-color 0.3s ease;
+  min-width: 180px; /* Đảm bảo đủ rộng */
+  justify-content: flex-end; /* Căn phải các thành phần bên trong */
+}
+
+.profile-toggle:hover {
+  background-color: #f0f0f0; /* Nền xám nhạt khi hover */
+}
+
+.teacher-avatar {
+  width: 40px; /* Kích thước avatar */
+  height: 40px;
+  border-radius: 50%; /* Bo tròn hoàn toàn */
+  object-fit: cover;
+  border: 2px solid #007bff; /* Viền xanh cho avatar */
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2); /* Đổ bóng nhẹ */
+}
+
+.teacher-name {
+  color: #333;
+  margin-right: 5px; /* Khoảng cách giữa tên và icon */
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+  color: #666; /* Màu icon */
+}
+
+.dropdown-icon.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 15px); /* Dịch xuống dưới nút toggle một chút */
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); /* Đổ bóng mạnh hơn */
+  border-radius: 10px; /* Bo tròn góc menu */
+  overflow: hidden;
+  min-width: 200px; /* Rộng hơn một chút */
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none; /* Không nhận sự kiện chuột khi ẩn */
+}
+
+/* Thêm quy tắc này để hiển thị dropdown khi có lớp 'open' trên '.profile-dropdown' */
+.profile-dropdown.open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Khoảng cách giữa icon và chữ */
+  padding: 14px 20px; /* Tăng padding */
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #e9f5ff; /* Nền xanh nhạt khi hover */
+  color: #007bff;
+}
+
+.dropdown-item svg {
+  color: #666;
+}
+
+.dropdown-item:hover svg {
+  color: #007bff;
+}
+
+.logout-button-dropdown {
+  color: #dc3545;
+  border-top: 1px solid #eee;
+}
+
+.logout-button-dropdown:hover {
+  background-color: #ffebee; /* Nền đỏ nhạt hơn */
+  color: #c82333;
+}
+
+.logout-button-dropdown svg {
+  color: #dc3545;
+}
+
+.logout-button-dropdown:hover svg {
+  color: #c82333;
+}

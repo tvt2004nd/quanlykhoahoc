@@ -1,0 +1,43 @@
+package com.example.backendAPI.domain;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class userRoles {
+    @Id 
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private int id;
+    @ManyToOne
+    @JsonBackReference
+    @JoinColumn(name="user_id", nullable=false)
+    private Users user;
+    @ManyToOne
+    @JsonBackReference
+    @JoinColumn(name="role_id", nullable=false)
+    private Roles role;
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+    public Users getUser() {
+        return user;
+    }
+    public void setUser(Users user) {
+        this.user = user;
+    }
+    public Roles getRole() {
+        return role;
+    }
+    public void setRole(Roles role) {
+        this.role = role;
+    }
+}

@@ -1,0 +1,49 @@
+/* TeacherFooter.css */
+
+.teacher-footer {
+  padding: 25px 50px; /* Generous padding for a balanced look */
+  background-color: #212529; /* Darker, more professional footer background */
+  color: #e0e0e0; /* Light grey text */
+  text-align: center;
+  font-size: 0.95em;
+  border-top: 1px solid #343a40; /* Subtle top border */
+}
+
+.teacher-footer p {
+  margin: 6px 0; /* Slightly more spacing between paragraphs */
+  line-height: 1.5;
+}
+
+.teacher-footer .brand {
+  font-weight: bold;
+  color: #4da6ff; /* Lighter blue to stand out against dark background */
+}
+
+.teacher-footer a {
+  color: #8abde2; /* Lighter blue for links */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.teacher-footer a:hover {
+  color: #ffffff; /* White on hover */
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-footer {
+    padding: 20px 25px;
+    font-size: 0.9em;
+  }
+  .teacher-footer p {
+    margin: 4px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-footer {
+    padding: 15px 15px;
+    font-size: 0.85em;
+  }
+}

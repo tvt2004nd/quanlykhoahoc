@@ -1,0 +1,50 @@
+:root {
+  --student-secondary-bg: #ecf0f1; /* Light grey for overall background */
+  /* Re-use header/footer heights from StudentHeader/StudentFooter CSS files */
+}
+
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--student-secondary-bg);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.student-main-content {
+  flex-grow: 1; /* Allows main content to fill available space */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0; /* Remove internal padding, handled by page-content-wrapper */
+  /* No specific background here, assume content inside will have its own background */
+}
+
+/* Class to be applied to the top-level container of individual student pages */
+.student-page-content-wrapper {
+  /* Default padding for desktop */
+  padding: 40px 30px; /* Adjust as needed */
+  /* Compensation for fixed header height */
+  padding-top: calc(var(--student-header-desktop-height, 80px) + 40px);
+  background-color: #ffffff; /* White background for page content */
+  min-height: calc(
+    100vh - var(--student-header-desktop-height, 80px) -
+      var(--student-footer-desktop-height, 80px)
+  ); /* Example: fill remaining space */
+}
+
+/* Responsive adjustments for padding-top to compensate for header */
+@media (max-width: 992px) {
+  .student-page-content-wrapper {
+    padding: 25px; /* Adjust horizontal padding for tablet */
+    padding-top: calc(var(--student-header-tablet-height, 120px) + 25px);
+  }
+}
+
+@media (max-width: 768px) {
+  .student-page-content-wrapper {
+    padding: 20px 15px; /* Adjust horizontal padding for mobile */
+    padding-top: calc(var(--student-header-mobile-height, 55px) + 20px);
+  }
+}

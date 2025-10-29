@@ -1,0 +1,427 @@
+/* Biến màu sắc và kích thước - Đảm bảo đồng bộ với HomePage.css */
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary-bg: #f7f9fa;
+  --card-bg: #fff;
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 8px;
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --text-dark: #333;
+  --text-medium: #636376;
+  --text-light: #888;
+  --input-border: #d1d7dc;
+  --input-focus-border: var(--primary);
+  --input-bg: #fdfdfd;
+  --rating-star-color: #faaf00;
+}
+
+/* Base styles cho trang PaymentHistory */
+.student-payment-history-wrapper {
+  display: flex; /* Giữ flex để căn giữa nội dung chính nếu muốn */
+  flex-direction: column; /* Đảm bảo nội dung xếp chồng lên nhau */
+  min-height: 100vh;
+  width: 96vw; /* Kích thước tương tự homepage-container */
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto; /* Căn giữa wrapper */
+  background-color: var(--secondary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Hero Section cho PaymentHistory */
+.student-payment-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff;
+  padding: 80px 20px 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1.5s;
+  border-radius: var(--border-radius-lg);
+  margin: 0 auto 30px auto; /* Căn giữa và khoảng cách với phần bên dưới */
+  max-width: 1600px; /* Giới hạn chiều rộng như container */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.student-payment-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.08;
+  z-index: 1;
+}
+
+.student-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.student-hero-title {
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  font-weight: 900;
+}
+
+.student-hero-subtitle {
+  font-size: 1.3em;
+  opacity: 0.92;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+/* Main container cho lịch sử giao dịch */
+.student-payment-history-container {
+  max-width: 1600px;
+  margin: 0 auto; /* Căn giữa */
+  padding: 0 24px;
+  box-sizing: border-box;
+  flex-grow: 1; /* Để chiếm không gian còn lại */
+  width: 100%;
+}
+
+.student-page-title {
+  font-size: 2.2em;
+  color: var(--primary-dark);
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Bảng dữ liệu */
+.student-table-responsive {
+  overflow-x: auto;
+  box-shadow: var(--box-shadow-light);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--card-bg);
+  padding: 20px;
+}
+
+.student-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  min-width: 700px;
+}
+
+.student-data-table th,
+.student-data-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.student-data-table th {
+  background-color: #f0f2f5;
+  color: var(--primary-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.95em;
+}
+
+.student-data-table tbody tr:hover {
+  background-color: #fdfdff;
+}
+
+.student-data-table td {
+  font-size: 0.9em;
+  color: var(--text-dark);
+}
+
+.student-data-table td strong {
+  color: var(--primary);
+}
+
+.student-table-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.student-table-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.student-btn-view-course {
+  background-color: var(--primary);
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-btn-view-course:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Thông báo khi không có giao dịch */
+.student-no-history-message {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--primary);
+  margin-top: 40px;
+  animation: fadeIn 1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-no-history-message i {
+  color: var(--accent);
+  margin-bottom: 25px;
+  font-size: 4.5em;
+}
+
+.student-no-history-message h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+}
+
+.student-no-history-message p {
+  font-size: 1.1em;
+  color: var(--text-medium);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.student-browse-courses-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-browse-courses-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 15px rgba(86, 36, 208, 0.18);
+}
+
+/* Loading State - Cập nhật để giống MyCourses */
+.student-payment-history-wrapper.student-loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px); /* Tùy chỉnh chiều cao */
+  flex-direction: column;
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  box-sizing: border-box;
+}
+.student-loading-spinner {
+  text-align: center;
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--primary);
+}
+
+.student-loading-spinner i {
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.student-loading-spinner p {
+  font-size: 1.2em;
+  color: var(--text-medium);
+  margin: 0;
+}
+
+/* Error State - Cập nhật để giống MyCourses */
+.student-payment-history-wrapper.student-error-state {
+  display: flex;
+  justify-content: flex-start; /* Giữ tiêu đề ở trên */
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 100px); /* Tùy chỉnh chiều cao */
+  background-color: var(--secondary-bg);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.student-error-state .student-page-title {
+  margin-bottom: 40px;
+}
+
+.student-error-message-box {
+  text-align: center;
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--delete-color);
+  max-width: 600px;
+  width: 100%;
+}
+
+.student-error-message-box i {
+  margin-bottom: 20px;
+  color: var(--delete-color);
+}
+
+.student-error-message-box p {
+  font-size: 1.2em;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+}
+
+.student-error-message-box .student-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-error-message-box .student-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .student-payment-history-container {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .student-hero-title {
+    font-size: 2.4em;
+  }
+  .student-hero-subtitle {
+    font-size: 1.1em;
+  }
+  .student-payment-history-container {
+    padding: 0 15px;
+    margin-top: 20px;
+  }
+  .student-page-title {
+    font-size: 1.8em;
+  }
+  .student-data-table th, .student-data-table td {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .student-payment-hero {
+    padding: 60px 15px 40px 15px;
+    margin-bottom: 20px;
+  }
+  .student-hero-title {
+    font-size: 2em;
+  }
+  .student-hero-subtitle {
+    font-size: 1em;
+  }
+  .student-payment-history-container {
+    padding: 0 2vw;
+    margin-top: 15px;
+  }
+  .student-page-title {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+  .student-data-table {
+    min-width: 600px;
+  }
+  .student-data-table th, .student-data-table td {
+    padding: 12px;
+  }
+  .student-no-history-message {
+    padding: 40px 15px;
+  }
+  .student-no-history-message h2 {
+    font-size: 1.5em;
+  }
+  .student-no-history-message p {
+    font-size: 1em;
+  }
+  .student-browse-courses-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+  .student-loading-spinner,
+  .student-error-message-box {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .student-payment-hero {
+    padding: 40px 10px 30px 10px;
+  }
+  .student-hero-title {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+  .student-hero-subtitle {
+    font-size: 0.9em;
+  }
+  .student-payment-history-container {
+    padd

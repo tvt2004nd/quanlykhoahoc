@@ -1,0 +1,308 @@
+/* CoursesAdmin.css */
+
+.admin-courses-container {
+  max-width: 1300px; /* Giới hạn chiều rộng tối đa của toàn bộ container */
+  margin: 20px auto; /* Căn giữa container trên màn hình lớn */
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2.2em;
+}
+
+.actions-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.btn-add-course {
+  background-color: #5624d0;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+  text-decoration: none; /* For Link component */
+  display: inline-block;
+}
+
+.btn-add-course:hover {
+  background-color: #4a1eab;
+}
+
+.no-courses-message {
+  text-align: center;
+  font-size: 1.1em;
+  color: #666;
+  padding: 40px 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+/* TABLE STYLES */
+.table-responsive {
+  width: 100%; /* Đảm bảo wrapper chiếm 100% chiều rộng của .admin-courses-container */
+  overflow-x: auto; /* Cho phép cuộn ngang nếu bảng quá rộng */
+  -webkit-overflow-scrolling: touch; /* Cải thiện cuộn trên thiết bị di động */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.courses-table {
+  width: 100%; /* Bảng cố gắng chiếm 100% của .table-responsive */
+  border-collapse: collapse;
+  min-width: 800px; /* Đặt chiều rộng tối thiểu cho bảng để tránh quá hẹp */
+  background-color: #fff;
+}
+
+.courses-table thead tr {
+  background-color: #5624d0;
+  color: white;
+  text-align: left;
+}
+
+.courses-table th,
+.courses-table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.courses-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.courses-table tbody tr:hover {
+  background-color: #e6e6e6;
+}
+
+/* Specific column adjustments */
+.courses-table th:nth-child(1),
+.courses-table td:nth-child(1) {
+  width: 15%; /* Tên khóa học */
+  min-width: 150px;
+}
+.courses-table th:nth-child(2),
+.courses-table td:nth-child(2) {
+  width: 25%; /* Mô tả */
+  min-width: 200px;
+  white-space: normal; /* Cho phép text xuống dòng */
+}
+.courses-table th:nth-child(3),
+.courses-table td:nth-child(3) {
+  width: 10%; /* Giá */
+  min-width: 100px;
+}
+.courses-table th:nth-child(4),
+.courses-table td:nth-child(4) {
+  width: 10%; /* Loại */
+  min-width: 100px;
+}
+.courses-table th:nth-child(5),
+.courses-table td:nth-child(5) {
+  width: 15%; /* Giáo viên */
+  min-width: 150px;
+  font-size: 0.9em;
+}
+.teacher-email {
+  display: block;
+  font-size: 0.8em;
+  color: #666;
+}
+.courses-table th:nth-child(6),
+.courses-table td:nth-child(6) {
+  width: 10%; /* Trạng thái */
+  min-width: 90px;
+}
+.courses-table th:nth-child(7),
+.courses-table td:nth-child(7) {
+  width: 10%; /* Ảnh */
+  min-width: 100px;
+}
+.courses-table th:nth-child(8),
+.courses-table td:nth-child(8) {
+  width: 15%; /* Hành động */
+  min-width: 180px;
+  text-align: center;
+}
+
+.course-table-image {
+  width: 80px; /* Giới hạn chiều rộng ảnh */
+  height: auto; /* Giữ tỷ lệ khung hình */
+  max-height: 50px; /* Giới hạn chiều cao */
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+  object-fit: cover; /* Đảm bảo ảnh hiển thị đẹp */
+}
+
+.no-image-placeholder {
+  width: 80px;
+  height: 50px;
+  background-color: #e0e0e0;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75em;
+  text-align: center;
+  border-radius: 4px;
+  margin: 0 auto;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-align: center;
+}
+
+.status-badge.status-approved {
+  background-color: #e6ffe6;
+  color: #28a745;
+} /* Green */
+.status-badge.status-waiting {
+  background-color: #fffbe6;
+  color: #ffc107;
+} /* Yellow/Orange */
+.status-badge.status-rejected {
+  background-color: #ffe6e6;
+  color: #dc3545;
+} /* Red */
+
+/* Action Buttons */
+.actions-cell {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các nút xuống dòng nếu không đủ chỗ */
+  gap: 8px; /* Khoảng cách giữa các nút */
+  justify-content: center;
+}
+
+.btn-action {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85em;
+  white-space: nowrap; /* Ngăn nút bị ngắt dòng chữ */
+  text-decoration: none; /* For Link components */
+  display: inline-flex; /* Để căn giữa icon/text nếu cần */
+  align-items: center;
+  justify-content: center;
+  min-width: 60px; /* Chiều rộng tối thiểu cho nút */
+}
+
+.btn-action.btn-view-details {
+  background-color: #007bff;
+  color: white;
+}
+.btn-action.btn-view-details:hover {
+  background-color: #0056b3;
+}
+
+.btn-action.btn-confirm-course {
+  background-color: #28a745;
+  color: white;
+}
+.btn-action.btn-confirm-course:hover {
+  background-color: #218838;
+}
+
+.btn-action.btn-delete-course {
+  background-color: #dc3545;
+  color: white;
+}
+.btn-action.btn-delete-course:hover {
+  background-color: #c82333;
+}
+
+/* Loading and Error States */
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #555;
+}
+
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #5624d0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-courses-container {
+    padding: 10px;
+    margin: 10px auto;
+  }
+  h1 {
+    font-size: 1.8em;
+  }
+  .courses-table th,
+  .courses-table td {
+    padding: 8px 10px;
+    font-size: 0.9em;
+  }
+  .actions-cell {
+    flex-direction: column; /* Xếp các nút hành động theo cột trên màn hình nhỏ */
+    gap: 5px;
+  }
+  .btn-action {
+    width: 100%; /* Các nút chiếm toàn bộ chiều rộng có sẵn */
+    min-width: unset;
+  }
+  /* Giảm min-width của bảng để phù hợp hơn trên màn hình nhỏ */
+  .courses-table {
+    min-width: 600px; /* Vẫn giữ cuộn ngang nhưng bớt rộng hơn */
+  }
+}
+
+@media (max-width: 480px) {
+  .courses-table {
+    min-width: 400px; /* Thậm chí hẹp hơn cho các điện thoại nhỏ */
+  }
+  .courses-table th:nth-child(2),
+  .courses-table td:nth-child(2) {
+    /* Mô tả */
+    min-width: 150px;
+  }
+  .courses-table th:nth-child(5),
+  .courses-table td:nth-child(5) {
+    /* Giáo viên */
+    min-width: 120px;
+  }
+  .course-table-image,
+  .no-image-placeholder {
+    width: 60px;
+    height: 40px;
+    font-size: 0.7em;
+  }
+}

@@ -1,0 +1,332 @@
+/* TeacherProfile.css */
+
+.teacher-profile-container {
+  padding: 20px;
+  width: 1800px;
+  margin: 20px auto;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-top: 80px;
+}
+
+.teacher-profile-title {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 15px;
+}
+
+.teacher-profile-message {
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.teacher-profile-message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.teacher-profile-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.teacher-profile-section {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  width: 900px;
+}
+
+.teacher-profile-section-title {
+  font-size: 1.6em;
+  color: #444;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.teacher-profile-form {
+  display: grid;
+  gap: 15px;
+}
+
+.teacher-profile-form-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative; /* For the edit icon positioning */
+}
+
+.teacher-profile-label {
+  font-weight: bold;
+  color: #555;
+  width: 120px; /* Align labels */
+  flex-shrink: 0;
+}
+
+.teacher-profile-input,
+.teacher-profile-textarea {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.teacher-profile-input:focus,
+.teacher-profile-textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.teacher-profile-input[disabled],
+.teacher-profile-input[readonly] {
+  background-color: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.teacher-profile-edit-icon {
+  cursor: pointer;
+  color: #007bff;
+  font-size: 1.1em;
+  margin-left: 10px;
+  transition: color 0.2s ease;
+}
+
+.teacher-profile-edit-icon:hover {
+  color: #0056b3;
+}
+
+.teacher-profile-avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.teacher-profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.teacher-profile-file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.teacher-profile-file-input-wrapper:hover {
+  background-color: #0056b3;
+}
+
+.teacher-profile-file-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.teacher-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.teacher-profile-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.teacher-profile-button.save {
+  background-color: #28a745;
+  color: white;
+}
+
+.teacher-profile-button.save:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+.teacher-profile-button.change-password {
+  background-color: #007bff;
+  color: white;
+}
+
+.teacher-profile-button.change-password:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Modal for Change Password */
+.teacher-profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.teacher-profile-modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 450px;
+  animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.teacher-profile-modal-title {
+  font-size: 1.8em;
+  color: #333;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.teacher-profile-modal-form-group {
+  margin-bottom: 20px;
+}
+
+.teacher-profile-modal-label {
+  display: block;
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.teacher-profile-modal-input {
+  width: calc(100% - 22px); /* Adjust for padding and border */
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.teacher-profile-modal-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+.teacher-profile-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.teacher-profile-modal-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.teacher-profile-modal-button.cancel {
+  background-color: #6c757d;
+  color: white;
+}
+
+.teacher-profile-modal-button.cancel:hover {
+  background-color: #5a6268;
+}
+
+.teacher-profile-modal-button.submit {
+  background-color: #28a745;
+  color: white;
+}
+
+.teacher-profile-modal-button.submit:hover {
+  background-color: #218838;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-profile-container {
+    margin: 10px;
+    padding: 15px;
+  }
+  .teacher-profile-title {
+    font-size: 1.8em;
+  }
+  .teacher-profile-section-title {
+    font-size: 1.4em;
+  }
+  .teacher-profile-form-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .teacher-profile-label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  .teacher-profile-input,
+  .teacher-profile-textarea {
+    width: 100%;
+  }
+  .teacher-profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .teacher-profile-button {
+    width: 100%;
+  }
+  .teacher-profile-modal-content {
+    margin: 15px;
+    padding: 20px;
+  }
+}

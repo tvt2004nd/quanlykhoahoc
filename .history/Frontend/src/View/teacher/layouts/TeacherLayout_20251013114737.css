@@ -1,0 +1,50 @@
+/* TeacherLayout.css */
+
+html,
+body,
+#root,
+.teacher-layout {
+  height: 100%; /* Đảm bảo các thành phần gốc chiếm toàn bộ chiều cao */
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex; /* Sử dụng flexbox cho bố cục chính */
+  flex-direction: column; /* Xếp chồng header, main, footer theo chiều dọc */
+}
+
+.teacher-layout {
+  min-height: 100vh; /* Đảm bảo layout chiếm ít nhất 100% chiều cao viewport */
+}
+
+/* Phần nội dung chính (main) */
+.teacher-content {
+  flex-grow: 1; /* Cho phép phần main giãn nở để chiếm hết không gian còn lại */
+  overflow-y: auto; /* Cho phép cuộn dọc nếu nội dung dài hơn màn hình */
+  padding: 20px; /* Khoảng cách xung quanh nội dung chính */
+  background-color: #f8f9fa; /* Màu nền nhẹ cho nội dung */
+  box-sizing: border-box; /* Đảm bảo padding không làm tràn chiều rộng */
+}
+
+/* Điều chỉnh padding cho nội dung chính khi có header và footer */
+/* Các giá trị này nên khớp với chiều cao thực tế của header/footer */
+.teacher-content {
+  padding-top: 70px; /* Khoảng cách phía trên cho header */
+  padding-bottom: 70px; /* Khoảng cách phía dưới cho footer */
+  /* Nếu bạn có sidebar, có thể thêm padding-left/right */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .teacher-content {
+    padding: 15px; /* Giảm padding trên thiết bị nhỏ */
+    padding-top: 60px; /* Điều chỉnh lại padding-top nếu header nhỏ hơn */
+    padding-bottom: 60px; /* Điều chỉnh lại padding-bottom nếu footer nhỏ hơn */
+  }
+}
+
+@media (max-width: 576px) {
+  .teacher-content {
+    padding: 10px; /* Giảm padding nhiều hơn trên điện thoại */
+    padding-top: 55px; /* Điều chỉnh lại padding-top */
+    padding-bottom: 55px; /* Điều chỉnh lại padding-bottom */
+  }
+}

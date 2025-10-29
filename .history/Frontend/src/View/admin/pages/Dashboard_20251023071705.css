@@ -1,0 +1,388 @@
+/* General Admin Page Styling */
+.admin-dashboard-admin-page {
+  padding: 20px;
+  background-color: #f4f7f6; /* Nền tổng thể nhẹ nhàng, hiện đại */
+  min-height: 100vh;
+  color: #34495e; /* Màu chữ chính tối, dễ đọc */
+  font-family: "Poppins", sans-serif; /* Font hiện đại, sạch sẽ */
+}
+
+.admin-dashboard-dashboard-container {
+  width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 15px; /* Bo góc mềm mại hơn */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Đổ bóng sâu hơn một chút */
+  padding: 35px;
+}
+
+.admin-dashboard-admin-page h1 {
+  color: #2c3e50; /* Giữ màu xanh đậm cho tiêu đề chính */
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 2.8rem; /* Kích thước lớn hơn cho tiêu đề */
+  font-weight: 700;
+  letter-spacing: -0.5px; /* Giãn chữ nhẹ */
+}
+
+.admin-dashboard-admin-page p {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #7f8c8d; /* Màu xám than chì cho mô tả */
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.admin-dashboard-error-message {
+  color: #e74c3c;
+  font-weight: bold;
+  text-align: center;
+  padding: 20px;
+  background-color: #fdeded;
+  border-radius: 10px;
+  border: 1px solid #e74c3c;
+}
+
+/* Dashboard Sections */
+.admin-dashboard-dashboard-section {
+  margin-bottom: 50px; /* Tăng khoảng cách giữa các section */
+  border-bottom: 1px solid #ebf0f5; /* Border rất nhẹ */
+  padding-bottom: 35px;
+}
+
+.admin-dashboard-dashboard-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.admin-dashboard-dashboard-section h2 {
+  color: #34495e;
+  margin-bottom: 35px;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.admin-dashboard-dashboard-section h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background-color: #4caf50; /* Màu xanh lá cây làm điểm nhấn */
+  border-radius: 2px;
+}
+
+/* Overview Cards */
+.admin-dashboard-overview-cards .admin-dashboard-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px; /* Tăng khoảng cách */
+  margin-bottom: 30px;
+}
+
+.admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.admin-dashboard-dashboard-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid #e0e6ed; /* Border tinh tế */
+}
+
+.admin-dashboard-dashboard-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.admin-dashboard-dashboard-card h3 {
+  font-size: 1.3rem;
+  color: #3498db; /* Màu xanh nước biển cho tiêu đề card */
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.admin-dashboard-dashboard-card p {
+  font-size: 2.2rem; /* Số liệu lớn hơn, nổi bật hơn */
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Chart Section - Row Layout */
+.admin-dashboard-chart-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-dashboard-chart-wrapper {
+  flex: 1;
+  min-width: 400px;
+  max-width: 700px;
+  height: 450px; /* Chiều cao biểu đồ lớn hơn một chút */
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-dashboard-chart-wrapper canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Top Courses Table */
+.admin-dashboard-top-courses-section {
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.admin-dashboard-dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background-color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-dashboard-dashboard-table th,
+.admin-dashboard-dashboard-table td {
+  padding: 18px 25px; /* Tăng padding */
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1; /* Border nhẹ hơn */
+}
+
+.admin-dashboard-dashboard-table th {
+  background-color: #34495e; /* Màu xanh than cho header */
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  position: sticky; /* Giữ header khi cuộn */
+  top: 0;
+  z-index: 1;
+}
+
+.admin-dashboard-dashboard-table tbody tr:nth-child(even) {
+  background-color: #f8fbfd; /* Màu nền xen kẽ rất nhẹ */
+}
+
+.admin-dashboard-dashboard-table tbody tr:hover {
+  background-color: #eef7fc; /* Màu nền khi hover tinh tế */
+  cursor: pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-dashboard-course-thumbnail {
+  width: 80px; /* Thumbnail lớn hơn */
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px; /* Bo góc ảnh */
+  vertical-align: middle;
+  margin-right: 20px;
+  border: 1px solid #dcdcdc;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .admin-dashboard-dashboard-container {
+    width: 95%;
+  }
+  .admin-dashboard-chart-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .admin-dashboard-chart-wrapper {
+    min-width: unset;
+    width: 90%;
+    max-width: 650px;
+  }
+
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard-dashboard-container {
+    padding: 25px;
+  }
+
+  .admin-dashboard-admin-page h1 {
+    font-size: 2.2rem;
+  }
+
+  .admin-dashboard-dashboard-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid,
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .admin-dashboard-dashboard-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .admin-dashboard-dashboard-card p {
+    font-size: 1.8rem;
+  }
+
+  .admin-dashboard-dashboard-table th,
+  .admin-dashboard-dashboard-table td {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+
+  .admin-dashboard-course-thumbnail {
+    width: 60px;
+    height: 45px;
+  }
+
+  .admin-dashboard-chart-wrapper {
+    height: 380px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard-admin-page {
+    padding: 15px;
+  }
+
+  .admin-dashboard-dashboard-container {
+    padding: 15px;
+  }
+
+  .admin-dashboard-admin-page h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard-admin-page p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .admin-dashboard-dashboard-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid,
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .admin-dashboard-dashboard-card p {
+    font-size: 1.6rem;
+  }
+
+  .admin-dashboard-chart-wrapper {
+    width: 100%;
+    height: 320px;
+    padding: 15px;
+  }
+
+  .admin-dashboard-dashboard-table th,
+  .admin-dashboard-dashboard-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .admin-dashboard-course-thumbnail {
+    width: 50px;
+    height: 35px;
+    margin-right: 10px;
+  }
+}
+
+/* Specific styling for chartjs tooltips and legends for better font consistency */
+.chartjs-tooltip {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 13px !important;
+  background: rgba(44, 62, 80, 0.9) !important; /* Màu nền tooltip tối hơn */
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  color: #ecf0f1 !important;
+}
+
+.chartjs-legend li span {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 14px !important;
+  color: #555 !important;
+}
+
+/* Điều chỉnh màu sắc cho biểu đồ trong JS nếu cần, ví dụ: */
+/* Line Chart */
+/*
+  const monthlyRevenueData = {
+    labels: Object.keys(monthlyRevenueChart),
+    datasets: [
+      {
+        label: "Tổng Doanh thu",
+        data: Object.values(monthlyRevenueChart),
+        borderColor: '#3498db', // Màu xanh dương hiện đại
+        backgroundColor: 'rgba(52, 152, 219, 0.3)', // Đổ bóng nhẹ nhàng
+        tension: 0.4,
+        fill: true,
+      },
+    ],
+  };
+*/
+
+/* Pie Chart */
+/*
+  const userRoleData = {
+    labels: Object.keys(userRoleChart).map((role) => {
+      if (role === "STUDENT") return "Học viên";
+      if (role === "TEACHER") return "Giáo viên";
+      if (role === "ADMIN") return "Quản trị viên";
+      return role;
+    }),
+    datasets: [
+      {
+        data: Object.values(userRoleChart),
+        backgroundColor: [
+          '#2ecc71', // Học viên (Emerald Green)
+          '#f39c12', // Giáo viên (Orange)
+          '#e74c3c', // Quản trị viên (Alizarin Red)
+        ],
+        hoverOffset: 8, // Tăng hiệu ứng hover
+      },
+    ],
+  };
+*/

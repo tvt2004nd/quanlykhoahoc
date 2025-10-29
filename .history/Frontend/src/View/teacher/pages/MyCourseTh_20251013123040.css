@@ -1,0 +1,332 @@
+/* MyCourseTh.css - Course grid full width, small card left aligned */
+
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary: #f7f9fa; /* Background for main content */
+  --card-bg: #fff;
+  --border-radius: 14px;
+  --box-shadow: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --hover-shadow: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --button-hover-bg: linear-gradient(90deg, var(--primary), var(--accent) 80%);
+}
+
+/* Overall container and typography */
+.my-course-container {
+  width: 100vw; /* Full viewport width */
+  max-width: none; /* Override any max-width from parent */
+  margin: 0;
+  padding: 0 32px 80px 32px; /* Add vertical padding */
+  background: var(--secondary);
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box; /* Include padding in element's total width and height */
+  animation: fadeIn 0.8s ease-out; /* Fade in effect for the whole page */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading */
+.my-course-container h1 {
+  font-size: 2.8rem; /* Larger, more impactful */
+  font-weight: 900;
+  margin: 40px 0 28px 0; /* More spacing */
+  padding-left: 4px;
+  letter-spacing: -1.8px; /* Tighter letter spacing for a modern look */
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--accent) 70%
+  ); /* Gradient text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideInLeft 0.7s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Add button */
+.add-course-btn {
+  margin-left: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  color: #fff;
+  border: none;
+  border-radius: 10px; /* Slightly more rounded */
+  padding: 15px 35px; /* More padding */
+  font-size: 1.15rem; /* Larger font */
+  font-weight: 700; /* Bolder */
+  box-shadow: 0 4px 15px 0 rgba(160, 53, 240, 0.2); /* Stronger shadow */
+  cursor: pointer;
+  margin-bottom: 30px;
+  margin-top: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
+  display: inline-flex; /* For icon if you add one */
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden; /* For hover effect */
+  z-index: 1;
+}
+.add-course-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.add-course-btn:hover {
+  box-shadow: 0 8px 40px 0 rgba(86, 36, 208, 0.2);
+  transform: translateY(-4px) scale(1.03); /* More pronounced lift */
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--primary) 70%
+  ); /* Swap gradient on hover */
+}
+.add-course-btn:hover::before {
+  left: 100%;
+}
+
+/* Course list as grid, left aligned, wrap, small cards */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(260px, 1fr)
+  ); /* Slightly larger min-width */
+  gap: 30px; /* More spacing between cards */
+  margin-top: 30px;
+  width: 100%;
+  justify-items: start;
+  align-items: start;
+}
+
+/* Small Card */
+.course-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 1px solid #ececec;
+  width: 100%; /* Allow cards to fill grid column */
+  max-width: 320px; /* Max width for individual cards */
+  margin: 0;
+  position: relative;
+}
+
+.course-card:hover {
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-8px) scale(1.02); /* More lift and slight scale */
+  border-color: var(--primary);
+}
+
+.course-card-image {
+  width: 100%;
+  height: 150px; /* Taller image */
+  object-fit: cover;
+  background: #f6f6fd;
+  transition: all 0.25s ease-in-out;
+}
+.course-card:hover .course-card-image {
+  transform: scale(1.05); /* Slight zoom on image hover */
+  filter: brightness(0.9);
+}
+
+/* Card content */
+.course-card-content {
+  padding: 18px 15px 15px 15px; /* More internal padding */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  color: #22223b;
+}
+.course-card-content h3 {
+  font-size: 1.25rem; /* Larger title */
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px; /* More spacing */
+  line-height: 1.3;
+  word-break: break-word; /* Ensure long titles wrap */
+}
+.course-card-content p {
+  font-size: 1rem; /* Slightly larger paragraph */
+  margin: 4px 0;
+  color: #636376;
+  flex-grow: 1; /* Make description take available space */
+}
+
+/* Card actions */
+.course-card-actions {
+  display: flex;
+  margin-top: 15px; /* More spacing */
+  gap: 10px; /* More space between buttons */
+  justify-content: flex-end;
+  padding: 0 15px 15px; /* Padding for buttons */
+}
+.course-card-actions button {
+  border: none;
+  background: #f0f6fb;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 9px 15px; /* More padding */
+  border-radius: 8px; /* Slightly more rounded */
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 0.95rem; /* Consistent font size */
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.course-card-actions button:hover:not(.delete-btn) {
+  background: var(--button-hover-bg);
+  color: #fff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(86, 36, 208, 0.15);
+}
+.course-card-actions .delete-btn {
+  background: var(--delete-color);
+  color: #fff;
+  font-weight: 700;
+}
+.course-card-actions .delete-btn:hover {
+  background: var(--delete-hover-color);
+  color: #fff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(230, 55, 87, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .my-course-container {
+    padding: 0 20px 60px 20px;
+  }
+  .my-course-container h1 {
+    font-size: 2.2rem;
+    margin: 30px 0 20px 0;
+    letter-spacing: -1.5px;
+  }
+  .add-course-btn {
+    padding: 12px 28px;
+    font-size: 1.05rem;
+  }
+  .course-list {
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .course-card-image {
+    height: 120px;
+  }
+  .course-card-content {
+    padding: 15px 12px 12px 12px;
+  }
+  .course-card-content h3 {
+    font-size: 1.1rem;
+  }
+  .course-card-content p {
+    font-size: 0.9rem;
+  }
+  .course-card-actions {
+    padding: 0 12px 12px;
+  }
+  .course-card-actions button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 700px) {
+  .my-course-container {
+    padding: 0 15px 40px 15px;
+  }
+  .my-course-container h1 {
+    font-size: 1.8rem;
+    margin: 25px 0 18px 0;
+    letter-spacing: -1px;
+  }
+  .add-course-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .course-list {
+    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .course-card-image {
+    height: 90px;
+  }
+  .course-card-content {
+    padding: 10px 8px 8px 8px;
+  }
+  .course-card-content h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+  .course-card-content p {
+    font-size: 0.85rem;
+  }
+  .course-card-actions {
+    flex-direction: column; /* Stack buttons on small screens */
+    gap: 5px;
+    padding: 0 8px 10px;
+  }
+  .course-card-actions button {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 480px) {
+  .course-list {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .course-card-image {
+    height: 70px;
+  }
+  .course-card-content h3 {
+    font-size: 0.9rem;
+  }
+  .course-card-content p {
+    font-size: 0.75rem;
+  }
+  .add-course-btn {
+    font-size: 0.9rem;
+  }
+}

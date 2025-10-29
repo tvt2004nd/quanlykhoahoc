@@ -1,0 +1,155 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG MỚI
+   ==================================== */
+:root {
+  --primary-color: #5879fd; /* Xanh Tím Hiện đại (StarAdmin style) */
+  --secondary-color: #888;
+  --accent-color: #00d27a; /* Xanh Lá Cây Nổi bật */
+  --text-color: #333;
+  --text-light: #555;
+  --bg-light: #f8f9fd; /* Nền trắng ngà rất nhẹ */
+  --bg-sidebar: #ffffff;
+  --bg-header: #ffffff; /* Header trắng hoặc trong suốt */
+  --shadow-light: 0 0.5rem 1rem rgba(0, 0, 0, 0.05); /* Đổ bóng sidebar */
+  --border-color: #e0e6ed;
+  --sidebar-width: 200px; /* Thu nhỏ sidebar */
+  --font-family-base: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ... (Phần RESET VÀ STYLE CƠ BẢN giữ nguyên) ... */
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width);
+  transition: padding-left 0.3s ease-in-out;
+}
+
+/* ====================================
+   SIDEBAR STYLES (Thu nhỏ và Cải thiện)
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: var(--shadow-light);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: none; /* Bỏ viền phải */
+}
+
+.sidebar-title {
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 2rem 1.5rem 0.8rem; /* Tăng padding trên */
+  margin-bottom: 0.5rem;
+  border-bottom: none;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  /* ... (Giữ nguyên style cơ bản) ... */
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+  margin: 0.2rem 0; /* Khoảng cách giữa các menu */
+  border-radius: 0 5px 5px 0; /* Bo góc phải */
+}
+
+.sidebar-link:hover {
+  background-color: rgba(88, 121, 253, 0.1);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  transform: none; /* Bỏ hiệu ứng nhích */
+}
+
+.sidebar-link.active {
+  background-color: rgba(88, 121, 253, 0.2); /* Nền nổi bật */
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  color: var(--secondary-color);
+}
+
+.sidebar-link.active .link-icon {
+  color: var(--primary-color);
+}
+
+/* STYLE CHO NÚT ĐĂNG XUẤT TRONG SIDEBAR */
+.sidebar-footer {
+  padding: 1rem 1.5rem 2rem;
+  margin-top: auto; /* Đẩy xuống cuối */
+  border-top: 1px solid var(--border-color);
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  background-color: #f05050; /* Màu đỏ nổi bật */
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 0;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #d84343;
+  box-shadow: 0 3px 6px rgba(240, 80, 80, 0.3);
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 0.5rem;
+}
+
+/* ====================================
+   NỘI DUNG TRANG (FULL CONTENT)
+   ==================================== */
+.admin-page-content {
+  padding: 1.5rem; /* Giảm padding tổng thể */
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: #ffffff;
+  padding: 2rem; /* Giảm padding nội dung */
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.04); /* Đổ bóng tinh tế hơn */
+  min-height: calc(
+    100vh - 80px - 3rem
+  ); /* Điều chỉnh chiều cao cho layout mới */
+}

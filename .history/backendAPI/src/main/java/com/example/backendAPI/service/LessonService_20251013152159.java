@@ -1,0 +1,28 @@
+package com.example.backendAPI.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.example.backendAPI.domain.Lessons;
+import com.example.backendAPI.repository.LessonRepository;
+
+@Service
+public class LessonService {
+    @Value
+    private final LessonRepository lessonRepository;
+    public LessonService(LessonRepository lessonRepository){
+        this.lessonRepository=lessonRepository;
+
+    }
+    public List<Lessons> getAllLessonByCourseId(Integer id){
+        List<Lessons> lessons=lessonRepository.findByCourse_Id(id);
+        return  lessons;
+    }
+    public void createLesson(Lessons lesson , MultipartFile videoFile){
+
+
+    }
+}

@@ -1,0 +1,283 @@
+/* TeacherHeader.css */
+/* Inherit primary and accent colors from global :root or define here if not.
+   Assuming they are globally available from MyCourseTh.css or a global style file. */
+:root {
+  --header-bg: #ffffff;
+  --header-shadow: rgba(0, 0, 0, 0.08);
+  --nav-link-color: #555;
+  --nav-link-hover: var(--primary); /* From MyCourseTh.css */
+  --dropdown-bg: #ffffff;
+  --dropdown-shadow: rgba(0, 0, 0, 0.1);
+}
+
+.teacher-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--header-bg);
+  box-shadow: 0 2px 10px var(--header-shadow);
+
+  /* Fix Header Position - REVERTED TO FIXED */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-desktop-height); /* Use desktop height as base */
+  box-sizing: border-box;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.teacher-logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  margin-right: 30px;
+  letter-spacing: -0.8px;
+  transition: all 0.3s ease;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.teacher-logo:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.teacher-logo svg {
+  margin-right: 8px;
+  color: var(--primary);
+}
+
+.teacher-nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--nav-link-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 8px 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-item svg {
+  margin-right: 7px;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+.nav-item:hover {
+  color: var(--nav-link-hover);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+/* Right section: Profile dropdown */
+.teacher-navbar-right {
+  position: relative;
+}
+
+.profile-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.profile-toggle:hover {
+  background-color: #f0f2f5;
+}
+
+.teacher-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.profile-toggle:hover .teacher-avatar {
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.teacher-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-right: 8px;
+}
+
+.chevron-down {
+  transition: transform 0.3s ease;
+}
+
+.chevron-down.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--dropdown-bg);
+  border-radius: 8px;
+  box-shadow: 0 5px 25px var(--dropdown-shadow);
+  min-width: 200px;
+  overflow: hidden;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.profile-dropdown.open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-item svg {
+  margin-right: 10px;
+  color: var(--text-light);
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: var(--primary);
+}
+
+.dropdown-item:hover svg {
+  color: var(--primary);
+}
+
+.logout-button-dropdown {
+  border-top: 1px solid var(--border-color);
+  color: #e63757;
+}
+
+.logout-button-dropdown svg {
+  color: #e63757;
+}
+
+.logout-button-dropdown:hover {
+  background-color: #ffe0e6;
+  color: #c70039;
+}
+
+.logout-button-dropdown:hover svg {
+  color: #c70039;
+}
+
+/* Responsive adjustments for header */
+@media (max-width: 900px) {
+  .teacher-navbar {
+    height: var(--header-tablet-height); /* Adjust height for tablet */
+    padding: 15px 25px; /* Adjust padding for tablet */
+    flex-direction: column; /* Stack items vertically */
+    align-items: flex-start;
+  }
+  .teacher-navbar-left {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  .teacher-nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+  }
+  .nav-item {
+    font-size: 0.95rem;
+  }
+  .teacher-navbar-right {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: -50px; /* Position profile dropdown better */
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-navbar {
+    height: var(--header-mobile-height); /* Adjust height for mobile */
+    padding: 10px 15px;
+  }
+  .teacher-logo {
+    font-size: 1.4rem;
+    margin-right: 15px;
+  }
+  .teacher-name {
+    display: none; /* Hide name on very small screens */
+  }
+  .teacher-avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .profile-toggle {
+    padding: 5px 8px;
+  }
+}

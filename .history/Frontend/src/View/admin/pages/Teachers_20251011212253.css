@@ -1,0 +1,195 @@
+/* General Styling & Page Layout */
+.teachers-page {
+  padding: 30px;
+  background-color: #f8f9fa; /* Nền nhẹ nhàng cho trang */
+  min-height: calc(100vh - 60px); /* Đảm bảo trang có đủ chiều cao */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.teachers-page h2 {
+  color: #343a40;
+  margin-bottom: 25px;
+  font-size: 2.2em;
+  font-weight: 600;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 10px;
+}
+
+/* Button Styling */
+.btn {
+  margin: 5px 8px 5px 0; /* Khoảng cách giữa các nút */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px; /* Bo tròn hơn */
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out; /* Hiệu ứng chuyển động mượt mà */
+  text-decoration: none; /* Đảm bảo không có gạch chân cho các nút là link */
+  display: inline-flex; /* Để icon và text canh giữa */
+  align-items: center;
+  gap: 5px; /* Khoảng cách giữa icon và text */
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ lên khi hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Thêm bóng nhẹ */
+}
+
+.btn-primary {
+  background-color: #007bff; /* Màu xanh dương hiện đại */
+  color: white;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d; /* Xám đậm hơn */
+  color: white;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #333; /* Chữ đen cho nền vàng */
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Table Styling */
+.teacher-table {
+  width: 100%;
+  border-collapse: separate; /* Để dùng border-radius cho các ô */
+  border-spacing: 0; /* Loại bỏ khoảng cách giữa các ô */
+  margin-top: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Bóng đổ đẹp mắt */
+  border-radius: 10px; /* Bo tròn góc bảng */
+  overflow: hidden; /* Quan trọng để border-radius hoạt động với border-collapse: separate */
+  background-color: #fff;
+}
+
+.teacher-table th,
+.teacher-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef; /* Chỉ có border dưới */
+}
+
+.teacher-table th {
+  background-color: #e2e6ea; /* Nền cho header */
+  color: #495057;
+  font-weight: 600;
+  font-size: 0.95em;
+  text-transform: uppercase; /* Chữ hoa đầu dòng */
+}
+
+.teacher-table tbody tr:hover {
+  background-color: #f2f2f2; /* Hiệu ứng hover cho hàng */
+}
+
+.teacher-table tbody tr:last-child td {
+  border-bottom: none; /* Loại bỏ border dưới cho hàng cuối cùng */
+}
+
+/* Avatar Styling */
+.teacher-table .teacher-avatar {
+  width: 60px; /* Kích thước vuông */
+  height: 60px; /* Kích thước vuông */
+  object-fit: cover; /* Đảm bảo ảnh không bị méo */
+  border-radius: 8px; /* Bo tròn nhẹ góc ảnh, không hoàn toàn tròn */
+  border: 1px solid #ddd; /* Viền nhẹ */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Bóng nhẹ cho ảnh */
+}
+
+/* Alert Modal Styling */
+.alert-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Nền tối hơn */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Đảm bảo modal nằm trên cùng */
+}
+
+.alert-form {
+  background: #fff;
+  padding: 35px; /* Tăng padding */
+  border-radius: 12px; /* Bo tròn hơn */
+  width: 450px; /* Rộng hơn một chút */
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Khoảng cách giữa các phần tử */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Bóng đổ mạnh hơn */
+}
+
+.alert-form h3 {
+  color: #343a40;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.alert-form input,
+.alert-form textarea {
+  width: 100%;
+  padding: 12px 15px; /* Tăng padding */
+  border-radius: 8px; /* Bo tròn hơn */
+  border: 1px solid #ced4da; /* Viền nhẹ nhàng hơn */
+  font-size: 1em;
+  box-sizing: border-box; /* Đảm bảo padding không làm tăng chiều rộng */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.alert-form input:focus,
+.alert-form textarea:focus {
+  border-color: #80bdff; /* Viền xanh khi focus */
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Bóng mờ khi focus */
+}
+
+.alert-form textarea {
+  resize: vertical; /* Cho phép thay đổi kích thước chiều dọc */
+  min-height: 80px;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end; /* Nút về bên phải */
+  gap: 10px; /* Khoảng cách giữa các nút */
+  margin-top: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teachers-page {
+    padding: 15px;
+  }
+  .teacher-table th,
+  .teacher-table td {
+    padding: 8px 10px;
+  }
+  .teacher-table .teacher-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .alert-form {
+    padding: 20px;
+    gap: 10px;
+  }
+  .alert-form h3 {
+    font-size: 1.5em;
+  }
+}

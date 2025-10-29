@@ -1,0 +1,40 @@
+/* TeacherFooter.css - Modern, full-width, responsive footer, prevent overflow */
+
+.teacher-footer {
+  width: 100%;
+  background: #fff;
+  border-top: 1.5px solid #ececec;
+  color: #401b9c;
+  text-align: center;
+  padding: 32px 12px 22px 12px;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  position: relative;
+  left: 0;
+  box-shadow: 0 -1px 12px 0 rgba(86, 36, 208, 0.05);
+  z-index: 10;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+.teacher-footer .brand {
+  font-weight: 700;
+  color: #5624d0;
+  letter-spacing: 0.06em;
+}
+.teacher-footer a {
+  color: #a435f0;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.14s;
+}
+.teacher-footer a:hover {
+  color: #401b9c;
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .teacher-footer {
+    font-size: 1rem;
+    padding: 18px 4px 14px 4px;
+  }
+}

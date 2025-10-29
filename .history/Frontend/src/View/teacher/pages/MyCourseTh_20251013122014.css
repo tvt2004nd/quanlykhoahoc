@@ -1,0 +1,199 @@
+/* MyCourseTh.css - Course grid full width, small card left aligned */
+
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary: #f7f9fa;
+  --card-bg: #fff;
+  --border-radius: 14px;
+  --box-shadow: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+}
+
+/* Container full width, no max-width, no centering */
+.my-course-container {
+  width: 100vw;
+  margin: 0;
+  padding: 0 32px 80px 32px;
+  background: var(--secondary);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Heading */
+.my-course-container h1 {
+  color: var(--primary);
+  font-size: 2.1rem;
+  font-weight: 900;
+  margin: 32px 0 24px 0;
+  padding-left: 4px;
+  letter-spacing: -1.2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Add button */
+.add-course-btn {
+  margin-left: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 32px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px 0 rgba(160, 53, 240, 0.1);
+  cursor: pointer;
+  margin-bottom: 26px;
+  margin-top: 10px;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.add-course-btn:hover {
+  box-shadow: 0 4px 32px 0 rgba(86, 36, 208, 0.12);
+  background: linear-gradient(90deg, var(--accent), var(--primary) 70%);
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Course list as grid, left aligned, wrap, small cards */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+  width: 100%;
+  justify-items: start;
+  align-items: start;
+}
+
+/* Small Card */
+.course-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 1px solid #ececec;
+  width: 215px;
+  min-width: 190px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.course-card:hover {
+  box-shadow: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  transform: translateY(-6px) scale(1.04);
+  border-color: var(--primary);
+}
+
+.course-card-image {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  background: #f6f6fd;
+  transition: all 0.18s;
+}
+
+/* Card content */
+.course-card-content {
+  padding: 13px 10px 11px 10px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  color: #22223b;
+}
+.course-card-content h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.course-card-content p {
+  font-size: 0.97rem;
+  margin: 2px 0;
+  color: #636376;
+}
+
+/* Card actions */
+.course-card-actions {
+  display: flex;
+  margin-top: 10px;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.course-card-actions button {
+  border: none;
+  background: #f0f6fb;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-size: 0.98rem;
+  outline: none;
+}
+.course-card-actions button:hover:not(.delete-btn) {
+  background: linear-gradient(90deg, var(--primary), var(--accent) 80%);
+  color: #fff;
+  transform: scale(1.07);
+}
+.course-card-actions .delete-btn {
+  background: #e63757;
+  color: #fff;
+  font-weight: 700;
+}
+.course-card-actions .delete-btn:hover {
+  background: #c70039;
+  color: #fff;
+}
+
+/* Modal Form, SweetAlert, etc. giữ nguyên hoặc bổ sung nếu cần */
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .my-course-container {
+    padding: 0 10px 64px 10px;
+  }
+  .course-list {
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  }
+  .course-card {
+    width: 170px;
+    min-width: 120px;
+  }
+  .course-card-image {
+    height: 78px;
+  }
+  .course-card-content {
+    padding: 9px 5px 8px 5px;
+  }
+}
+@media (max-width: 700px) {
+  .my-course-container {
+    padding: 0 2px 40px 2px;
+  }
+  .course-list {
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  }
+  .course-card {
+    width: 120px;
+    min-width: 90px;
+  }
+  .course-card-image {
+    height: 48px;
+  }
+  .course-card-content h3 {
+    font-size: 0.89rem;
+  }
+  .course-card-content p {
+    font-size: 0.81rem;
+  }
+}

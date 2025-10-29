@@ -1,0 +1,673 @@
+/* MyCourseTh.css - Modern, Responsive Design (Matching TeacherPromotions.css) */
+
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary-bg: #f7f9fa; /* Light background for main content */
+  --card-bg: #fff;
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 8px;
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --text-dark: #333;
+  --text-medium: #636376;
+  --text-light: #888;
+  --input-border: #d1d7dc;
+  --input-focus-border: var(--primary);
+  --input-bg: #fdfdfd;
+
+  /* Status Colors (for course status, if applicable) */
+  --status-active: #28a745;
+  --status-upcoming: #ffc107;
+  --status-inactive: #6c757d;
+
+  /* Specific to course cards (for promotion indication) */
+  --promo-badge-bg: #ff5e5e;
+  --promo-badge-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+  --discount-text-color: var(
+    --delete-color
+  ); /* To highlight discounted price */
+}
+
+/* Base Styles */
+.my-course-container {
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 0 32px 80px 32px; /* Matching promotion padding */
+  background: var(--secondary-bg);
+  min-height: calc(
+    100vh - var(--current-header-height, 0px) -
+      var(--current-footer-height, 0px)
+  );
+  box-sizing: border-box;
+  animation: fadeIn 0.8s ease-out;
+  margin-top: 300px; /* Keep existing margin-top if needed for layout */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Headings */
+.my-course-container h1 {
+  font-size: 2.8rem; /* Matching promotion h1 */
+  font-weight: 900;
+  margin: 40px 0 28px 0; /* Matching promotion h1 margin */
+  padding-left: 4px;
+  letter-spacing: -1.8px;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInLeft 0.7s ease-out;
+}
+
+.my-course-container h1 svg {
+  color: var(--primary);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Add Course Button (Matching add promotion button) */
+.add-course-btn {
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 15px 35px; /* Matching promotion button padding */
+  font-size: 1.15rem; /* Matching promotion button font size */
+  font-weight: 700;
+  box-shadow: 0 4px 15px 0 rgba(160, 53, 240, 0.2);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Matching promotion button gap */
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  margin-left: 0; /* Align left */
+  margin-bottom: 30px; /* Standardized margin */
+  margin-top: 15px; /* Standardized margin */
+}
+
+.add-course-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.add-course-btn:hover {
+  box-shadow: 0 8px 40px 0 rgba(86, 36, 208, 0.2);
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(90deg, var(--accent), var(--primary) 70%);
+}
+.add-course-btn:hover::before {
+  left: 100%;
+}
+
+/* No courses message */
+.no-courses-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  margin-top: 40px;
+  padding: 25px; /* More padding */
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg); /* Larger border radius */
+  box-shadow: var(--box-shadow-light);
+}
+
+/* Course list as grid */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(320px, 1fr)
+  ); /* Matching promotion grid */
+  gap: 25px; /* Matching promotion gap */
+  margin-top: 25px; /* Standardized margin */
+  width: 100%;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/* Course Card (Matching promotion item) */
+.course-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg); /* Larger border radius */
+  box-shadow: var(--box-shadow-light);
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 1px solid #ececec;
+  max-width: none; /* Allow cards to take full grid space */
+  position: relative;
+}
+
+.course-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: var(--box-shadow-hover);
+  border-color: var(--primary);
+}
+
+.course-card-image {
+  width: 100%;
+  height: 180px; /* Slightly taller image for better visual */
+  object-fit: cover;
+  background: #f6f6fd;
+  transition: all 0.25s ease-in-out;
+}
+.course-card:hover .course-card-image {
+  transform: scale(1.03);
+  filter: brightness(0.95);
+}
+
+/* Discount Badge */
+.discount-badge {
+  position: absolute;
+  top: 15px; /* Adjusted position */
+  left: 0;
+  background: var(--promo-badge-bg);
+  color: #fff;
+  padding: 6px 15px; /* More padding */
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; /* Consistent border radius */
+  font-size: 0.9rem; /* Slightly larger font */
+  font-weight: 700;
+  z-index: 10;
+  box-shadow: var(--promo-badge-shadow);
+  transform: translateX(-4px);
+}
+
+/* Card content */
+.course-card-content {
+  padding: 25px; /* More internal padding */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-dark);
+}
+.course-card-content h3 {
+  font-size: 1.4rem; /* Matching promotion item title */
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.course-card-content p {
+  font-size: 1rem; /* Matching promotion item text */
+  margin: 8px 0; /* Matching promotion item text spacing */
+  color: var(--text-medium);
+  display: flex;
+  align-items: center;
+  gap: 8px; /* For icons, if any */
+}
+.course-card-content p strong {
+  color: var(--text-dark); /* Consistent with promotion */
+  font-weight: 600;
+}
+
+/* Price information */
+.course-price-info {
+  margin-top: 15px; /* More space */
+  margin-bottom: 15px; /* More space */
+  flex-grow: 1;
+}
+.original-price-label del {
+  color: var(--text-light);
+  font-size: 0.95rem; /* Consistent font size */
+  margin-left: 4px;
+}
+.discounted-price-label strong {
+  color: var(--discount-text-color); /* Highlight discount */
+  font-size: 1.15rem; /* More prominent */
+}
+.full-price-label strong {
+  color: var(--primary-dark);
+  font-size: 1.15rem; /* More prominent */
+}
+.promotion-end-date {
+  font-size: 0.9rem; /* Consistent font size */
+  color: #999;
+  margin-top: 6px; /* More spacing */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Course Status */
+.course-status {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.course-status strong {
+  color: var(--primary-dark);
+}
+
+/* Card actions (Matching promotion item actions) */
+.course-card-actions {
+  display: flex;
+  justify-content: flex-end; /* Align buttons to the right */
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  padding-left: 0; /* Remove horizontal padding from here */
+  padding-right: 0;
+  padding-bottom: 0;
+}
+.course-card-actions button {
+  padding: 10px 18px; /* Matching promotion button padding */
+  border-radius: var(--border-radius-sm); /* Consistent border radius */
+  font-size: 0.95rem; /* Consistent font size */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent; /* Consistent border */
+  flex: 1; /* Allow buttons to expand */
+  justify-content: center;
+}
+.course-card-actions button i {
+  font-size: 1rem; /* Consistent icon size */
+}
+
+.course-card-actions button:not(.delete-btn) {
+  background-color: #e0f7fa; /* Light blue */
+  color: #007bff; /* Blue */
+}
+.course-card-actions button:hover:not(.delete-btn) {
+  background-color: #b3e5fc; /* Darker light blue */
+  color: #0056b3; /* Darker blue */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.15);
+}
+.course-card-actions .delete-btn {
+  background-color: #fce2e6; /* Light red */
+  color: var(--delete-color);
+}
+.course-card-actions .delete-btn:hover {
+  background-color: #f7baba; /* Darker light red */
+  color: var(--delete-hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(230, 55, 87, 0.15);
+}
+
+/* --- MODAL FORM STYLES (Matching promotion modal) --- */
+.course-form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  opacity: 0;
+  animation: fadeInOverlay 0.3s forwards;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.course-form-modal-content {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 650px; /* Matching promotion modal width */
+  padding: 30px 40px; /* Matching promotion modal padding */
+  position: relative;
+  animation: slideInModal 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+  transform: scale(0.8);
+  opacity: 0;
+}
+
+@keyframes slideInModal {
+  from {
+    transform: scale(0.8) translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.course-form-modal-content h2 {
+  color: var(--primary-dark);
+  font-size: 2.2rem; /* Matching promotion modal title */
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 30px 0; /* Margin adjusted for new design */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Remove the ::after line, as promotion modal doesn't have it */
+/* .course-form-modal-content h2::after { ... } */
+
+/* Close button for modal (Matching promotion modal close button) */
+.modal-close-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: #f0f2f5;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close-btn:hover {
+  color: var(--delete-color);
+  background-color: #e9ecef;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* Form groups (Matching promotion form groups) */
+.form-group {
+  margin-bottom: 22px; /* Matching spacing */
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem; /* Matching label font size */
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px; /* Matching spacing for label */
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"], /* Included if date input is used in course form */
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px; /* Matching padding */
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-sm); /* Matching border radius */
+  font-size: 1rem; /* Matching font size */
+  color: var(--text-dark);
+  background-color: var(--input-bg);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(86, 36, 208, 0.15); /* Matching focus ring */
+}
+
+.form-group textarea {
+  min-height: 100px; /* Adjusted height */
+  resize: vertical;
+}
+
+.form-group input[type="file"] {
+  padding: 6px 0;
+  font-size: 0.95rem; /* Consistent font size */
+}
+
+.image-preview {
+  max-width: 150px; /* Larger preview size */
+  height: auto;
+  margin-top: 15px; /* More spacing */
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--box-shadow-light);
+  border: 1px solid var(--input-border);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px; /* Matching space between buttons */
+  margin-top: 35px; /* Matching top margin */
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.form-actions button {
+  padding: 12px 28px; /* Matching padding */
+  border-radius: var(--border-radius-md); /* Matching border radius */
+  font-size: 1.05rem; /* Matching font size */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 130px; /* Matching width */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-actions button[type="submit"] {
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(86, 36, 208, 0.2);
+}
+
+.form-actions button[type="submit"]:hover {
+  background: linear-gradient(90deg, var(--accent), var(--primary) 70%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(86, 36, 208, 0.3);
+}
+
+.form-actions button[type="button"] {
+  background-color: #f0f2f5;
+  color: var(--text-dark);
+  border: 1px solid var(--input-border);
+}
+
+.form-actions button[type="button"]:hover {
+  background-color: #e0e2e5;
+  color: #222;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS (Matching promotion responsive) --- */
+@media (max-width: 1100px) {
+  .my-course-container {
+    padding: 0 20px 60px 20px;
+  }
+  .my-course-container h1 {
+    font-size: 2.2rem;
+    margin: 30px 0 20px 0;
+    letter-spacing: -1.5px;
+  }
+  .add-course-btn {
+    padding: 12px 28px;
+    font-size: 1.05rem;
+  }
+  .course-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .course-card {
+    padding: 0; /* Padding is inside content */
+  }
+  .course-card-image {
+    height: 160px;
+  }
+  .course-card-content {
+    padding: 20px;
+  }
+  .course-card-content h3 {
+    font-size: 1.25rem;
+  }
+  .course-card-content p {
+    font-size: 0.95rem;
+  }
+  .course-card-actions button {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+  .course-form-modal-content {
+    padding: 30px;
+    max-width: 550px;
+  }
+  .course-form-modal-content h2 {
+    font-size: 1.8rem;
+  }
+  .form-actions button {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-course-container {
+    padding: 0 15px 40px 15px;
+  }
+  .my-course-container h1 {
+    font-size: 2rem;
+    margin: 25px 0 18px 0;
+    letter-spacing: -1px;
+  }
+  .add-course-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+  .course-list {
+    grid-template-columns: 1fr; /* Stack items on very small screens */
+    gap: 15px;
+  }
+  .course-card {
+    max-width: 100%; /* Ensure full width on single column */
+    margin: 0 auto; /* Center individual cards */
+  }
+  .course-card-image {
+    height: 140px;
+  }
+  .course-card-content {
+    padding: 18px;
+  }
+  .course-card-content h3 {
+    font-size: 1.1rem;
+  }
+  .course-card-content p {
+    font-size: 0.85rem;
+  }
+  .course-card-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .course-card-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+  .course-form-modal-content {
+    padding: 25px;
+    width: 95%;
+  }
+  .course-form-modal-content h2 {
+    font-size: 1.6rem;
+  }
+  .form-group label {
+    font-size: 0.95rem;
+  }
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .form-actions button {
+    width: 100%;
+    padding: 10px 15px;
+  }
+  .modal-close-btn {
+    top: -10px;
+    right: -10px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-course-container h1 {
+    font-size: 1.6rem;
+    gap: 8px;
+  }
+  .add-course-btn {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+  }
+  .course-card-image {
+    height: 120px;
+  }
+  .course-card-content h3 {
+    font-size: 1rem;
+  }
+  .course-form-modal-content h2 {
+    font-size: 1.4rem;
+  }
+}

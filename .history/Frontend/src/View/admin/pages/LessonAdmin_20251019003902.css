@@ -1,0 +1,376 @@
+/* LessonAdmin.css */
+
+.admin-lessons-container.admin-view {
+  max-width: 1600px;
+
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 20px;
+}
+
+.admin-lessons-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 20px;
+  margin-top: 140px;
+}
+
+.admin-lessons-header h1 {
+  color: #333;
+  font-size: 2.5em;
+  margin: 0;
+}
+
+.admin-course-title-highlight {
+  color: #5624d0; /* Màu tím đặc trưng */
+  font-weight: 700;
+}
+
+/* Grid Layout for Main Content */
+.admin-lessons-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Sidebar 1 phần, Main Content 2.5 phần */
+  gap: 30px; /* Khoảng cách giữa các cột */
+  align-items: start; /* Căn chỉnh nội dung ở trên cùng */
+  margin-top: 20px;
+}
+
+/* Sidebar (Left Panel) */
+.admin-lessons-sidebar {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-course-info-card {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.admin-course-info-card h3 {
+  color: #5624d0;
+  font-size: 1.6em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.admin-course-sidebar-description {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.6;
+  max-height: 150px; /* Giới hạn chiều cao của mô tả */
+  overflow-y: auto; /* Cho phép cuộn nếu mô tả dài */
+  text-align: justify;
+}
+
+.admin-lesson-list-card {
+  flex-grow: 1; /* Cho phép danh sách bài học chiếm phần còn lại của sidebar */
+}
+
+.admin-lesson-list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.admin-lesson-list-card h4 {
+  color: #333;
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.admin-no-lessons-message {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  font-style: italic;
+}
+
+.admin-lesson-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px; /* Giới hạn chiều cao của danh sách bài học */
+  overflow-y: auto; /* Cho phép cuộn nếu danh sách dài */
+}
+
+.admin-lesson-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background-color: #f0f4f8;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+}
+
+.admin-lesson-item:hover {
+  background-color: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.admin-lesson-item.active {
+  background-color: #dbe9f5;
+  border-left-color: #5624d0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-lesson-title-clickable {
+  font-weight: 600;
+  color: #333;
+  flex-grow: 1;
+  white-space: nowrap; /* Ngăn tiêu đề bài học bị xuống dòng */
+  overflow: hidden; /* Ẩn phần bị tràn */
+  text-overflow: ellipsis; /* Hiển thị dấu ba chấm */
+  font-size: 1.05em;
+}
+
+/* Main Content (Right Panel) */
+.admin-lessons-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 580px;
+}
+
+.admin-video-player-section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  text-align: center;
+}
+
+.admin-video-player-section h2 {
+  color: #333;
+  font-size: 2em;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.admin-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: 8px;
+}
+
+.admin-lesson-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.admin-no-video-message {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  border-radius: 8px;
+  color: #777;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.admin-no-video-message img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.admin-no-lesson-selected {
+  padding: 50px 20px;
+  background-color: #f5fafd;
+  border: 1px dashed #c0d8ed;
+  border-radius: 8px;
+  color: #555;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.admin-no-lesson-selected img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* Comments Section */
+.admin-comments-section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+}
+
+.admin-comments-section h3 {
+  color: #333;
+  font-size: 1.8em;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.admin-comment-input.admin-disabled-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-comment-input.admin-disabled-input textarea {
+  flex-grow: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  min-height: 80px;
+  font-size: 1em;
+  background-color: #f0f0f0; /* Màu nền xám để chỉ ra bị disabled */
+  cursor: not-allowed;
+  color: #777;
+}
+
+.admin-comment-input.admin-disabled-input button {
+  padding: 10px 20px;
+  background-color: #a0a0a0; /* Màu xám cho nút disabled */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: not-allowed;
+  font-size: 1em;
+}
+
+.admin-comment-list {
+  max-height: 300px; /* Giới hạn chiều cao danh sách bình luận */
+  overflow-y: auto; /* Cho phép cuộn */
+  padding-right: 10px; /* Tạo không gian cho scrollbar */
+}
+
+.admin-comment-item {
+  background-color: #fefefe;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.03);
+}
+
+.admin-comment-item strong {
+  color: #5624d0;
+  margin-right: 5px;
+}
+
+.admin-comment-item p {
+  margin: 0 0 8px 0;
+  color: #444;
+  line-height: 1.5;
+}
+
+.admin-comment-date {
+  font-size: 0.85em;
+  color: #999;
+  text-align: right;
+  display: block;
+}
+
+/* Loading and Error States (re-using from CoursesAdmin or define unique) */
+.admin-lessons-container.admin-loading-state,
+.admin-lessons-container.admin-error-state,
+.admin-lessons-container.admin-no-data-state {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #555;
+  background-color: #fff;
+  border-radius: 10px;
+  max-width: 800px;
+  margin: 50px auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.admin-lessons-container.admin-no-data-state {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .admin-lessons-content-grid {
+    grid-template-columns: 1fr; /* Chuyển sang bố cục một cột trên màn hình vừa */
+    gap: 25px;
+  }
+  .admin-lessons-sidebar {
+    order: 2; /* Đặt sidebar xuống dưới trên di động */
+  }
+  .admin-lessons-main-content {
+    order: 1; /* Đặt nội dung chính lên trên */
+  }
+  .admin-lessons-container.admin-view {
+    padding: 15px;
+    margin: 15px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-lessons-header h1 {
+    font-size: 2em;
+  }
+  .admin-course-info-card h3 {
+    font-size: 1.4em;
+  }
+  .admin-lesson-list-card h4 {
+    font-size: 1.1em;
+  }
+  .admin-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .admin-comments-section h3 {
+    font-size: 1.4em;
+  }
+  .admin-lesson-item {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-lessons-header h1 {
+    font-size: 1.5em;
+  }
+  .admin-course-info-card h3 {
+    font-size: 1.4em;
+  }
+  .admin-lesson-list-card h4 {
+    font-size: 1.1em;
+  }
+  .admin-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .admin-comments-section h3 {
+    font-size: 1.4em;
+  }
+  .admin-lesson-item {
+    padding: 10px;
+  }
+}

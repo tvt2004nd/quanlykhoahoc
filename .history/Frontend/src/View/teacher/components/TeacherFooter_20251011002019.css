@@ -1,0 +1,22 @@
+.teacher-footer {
+  text-align: center;
+  padding: 20px 0;
+  background: #f8fafc;
+  color: #555;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.teacher-footer .brand {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.teacher-footer a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.teacher-footer a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,20 @@
+/* StudentLayout.css */
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8faff; /* Màu nền nhẹ nhàng, tươi sáng */
+  font-family: "Poppins", sans-serif; /* Font hiện đại, dễ đọc */
+  color: #333;
+}
+
+.student-main-content {
+  flex-grow: 1;
+  padding: 30px;
+  max-width: 1300px; /* Rộng hơn một chút so với Teacher */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Import Google Fonts (ví dụ) */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");

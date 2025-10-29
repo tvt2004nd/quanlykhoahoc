@@ -1,0 +1,167 @@
+/* TeacherHeader.css - Modern Udemy style for header, dropdown, navigation */
+
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --navbar-bg: #fff;
+  --navbar-shadow: 0 2px 12px 0 rgba(86, 36, 208, 0.04);
+  --border-radius: 14px;
+}
+
+.teacher-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navbar-bg);
+  padding: 0 38px;
+  box-shadow: var(--navbar-shadow);
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.teacher-logo {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.45rem;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.15s;
+}
+.teacher-logo:hover {
+  opacity: 0.8;
+}
+
+.teacher-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.teacher-nav-links .nav-item {
+  color: #24223c;
+  font-weight: 600;
+  font-size: 1.08rem;
+  padding: 7px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.13s;
+}
+.teacher-nav-links .nav-item.active,
+.teacher-nav-links .nav-item:hover {
+  background: #f3f0fd;
+  color: var(--primary);
+}
+
+.teacher-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+.profile-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+}
+.teacher-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+  object-fit: cover;
+  background: #f3f0fd;
+}
+.teacher-name {
+  font-weight: 600;
+  color: var(--primary-dark);
+  font-size: 1.04rem;
+}
+.profile-toggle .rotate {
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #dedcf7;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px 0 rgba(86, 36, 208, 0.13);
+  min-width: 170px;
+  z-index: 100;
+  animation: dropdownSlideDown 0.18s;
+}
+@keyframes dropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dropdown-item {
+  padding: 13px 20px;
+  color: #401b9c;
+  font-weight: 600;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.03rem;
+}
+.dropdown-item:hover,
+.dropdown-item.logout-button-dropdown:hover {
+  background: #f3f0fd;
+  color: var(--danger, #e63757);
+}
+.logout-button-dropdown {
+  color: #e63757;
+}
+
+@media (max-width: 600px) {
+  .teacher-navbar {
+    padding: 0 9px;
+    flex-direction: column;
+    height: auto;
+    gap: 4px;
+  }
+  .teacher-navbar-left {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .teacher-nav-links {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,22 @@
+/* TeacherHeader.css - Full width header */
+
+.teacher-navbar {
+  width: 100vw;
+  left: 0;
+  top: 0;
+  position: sticky;
+  z-index: 10;
+  background: #fff;
+  box-shadow: 0 2px 12px 0 rgba(86, 36, 208, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 70px;
+}
+
+@media (max-width: 800px) {
+  .teacher-navbar {
+    padding: 0 8px;
+  }
+}

@@ -1,0 +1,848 @@
+/* HomePage.css - Modern, Responsive Design (Aligned with MyCourseTh.css) */
+
+/* Define CSS Variables for Consistency (if not already global) */
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary-bg: #f7f9fa; /* Light background for main content */
+  --card-bg: #fff;
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 8px;
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --text-dark: #333;
+  --text-medium: #636376;
+  --text-light: #888;
+  --input-border: #d1d7dc;
+  --input-focus-border: var(--primary);
+  --input-bg: #fdfdfd;
+
+  /* Specific to course cards (for promotion indication) */
+  --promo-badge-bg: #ff5e5e;
+  --promo-badge-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+  --discount-text-color: var(--delete-color);
+}
+
+/* General Body & Container */
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-bg); /* Use variable */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark); /* Use variable */
+}
+
+.homepage-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-x: hidden;
+  width: 100vw; /* Full viewport width */
+  max-width: none; /* Override max-width */
+  margin: 0; /* Remove default margin */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--accent) 100%
+  ); /* Use variables */
+  color: white;
+  padding: 100px 32px; /* Increased padding, aligned with MyCourseTh */
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1.5s ease-out;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.1;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px; /* Increased max-width */
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 3.8em; /* Increased font size */
+  margin-bottom: 25px; /* Increased margin */
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: slideInUp 1s ease-out;
+  font-weight: 900; /* Bolder font */
+}
+
+.hero-subtitle {
+  font-size: 1.8em; /* Increased font size */
+  opacity: 0.9;
+  margin-bottom: 50px; /* Increased margin */
+  animation: fadeIn 2s ease-out 0.5s forwards;
+  opacity: 0;
+  font-weight: 300; /* Lighter font weight */
+}
+
+/* Search Bar */
+.search-bar {
+  position: relative;
+  width: 90%; /* Wider search bar */
+  max-width: 800px; /* Increased max-width */
+  margin: 0 auto;
+  animation: scaleIn 1s ease-out 0.7s forwards;
+  opacity: 0;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 18px 60px 18px 25px; /* Increased padding */
+  border: none;
+  border-radius: 35px; /* More rounded */
+  font-size: 1.2em; /* Increased font size */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.98); /* Slightly less transparent */
+  color: var(--text-dark); /* Use variable */
+}
+
+.search-bar input::placeholder {
+  color: var(--text-light); /* Use variable */
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(86, 36, 208, 0.4); /* Stronger focus ring */
+  border-color: var(--primary);
+}
+
+.search-bar .search-icon {
+  position: absolute;
+  right: 25px; /* Adjusted position */
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary); /* Use variable */
+  font-size: 1.5em; /* Increased icon size */
+}
+
+/* Main Content Layout */
+.main-content {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 50px 32px; /* Increased padding, aligned with MyCourseTh */
+  gap: 35px; /* Increased gap */
+  max-width: 100%; /* Take full width */
+  margin: 0 auto;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+/* Sidebar for Filters */
+.sidebar {
+  flex: 0 0 320px; /* Wider sidebar */
+  background-color: var(--card-bg); /* Use variable */
+  padding: 30px; /* Increased padding */
+  border-radius: var(--border-radius-lg); /* Use variable */
+  box-shadow: var(--box-shadow-light); /* Use variable */
+  align-self: flex-start;
+  position: sticky;
+  top: 30px; /* Adjusted sticky position */
+  animation: slideInLeft 1s ease-out;
+}
+
+.sidebar h2 {
+  font-size: 2.2em; /* Increased font size */
+  color: var(--primary-dark); /* Use variable */
+  margin-bottom: 35px; /* Increased margin */
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 18px; /* Increased padding */
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar h2 i {
+  color: var(--primary);
+  font-size: 1.1em;
+}
+
+.filter-group {
+  margin-bottom: 30px; /* Increased margin */
+}
+
+.filter-group h3 {
+  font-size: 1.3em; /* Increased font size */
+  color: var(--primary); /* Use variable */
+  margin-bottom: 15px; /* Increased margin */
+  font-weight: 700;
+}
+
+.sidebar select,
+.sidebar input[type="number"] {
+  width: 100%;
+  padding: 12px 18px; /* Increased padding */
+  border: 1px solid var(--input-border); /* Use variable */
+  border-radius: var(--border-radius-md); /* Use variable */
+  font-size: 1.05em; /* Increased font size */
+  transition: all 0.3s ease;
+  background-color: var(--input-bg); /* Use variable */
+  color: var(--text-dark);
+}
+
+.sidebar select:focus,
+.sidebar input[type="number"]:focus {
+  outline: none;
+  border-color: var(--input-focus-border); /* Use variable */
+  box-shadow: 0 0 0 3px rgba(86, 36, 208, 0.25); /* Stronger focus ring */
+}
+
+.price-range-inputs {
+  display: flex;
+  gap: 12px; /* Increased gap */
+  align-items: center;
+}
+
+.price-range-inputs span {
+  font-weight: bold;
+  color: var(--primary); /* Use variable */
+  font-size: 1.1em;
+}
+
+.reset-filters-btn {
+  width: 100%;
+  padding: 14px; /* Increased padding */
+  background-color: var(--delete-color); /* Use variable */
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md); /* Use variable */
+  font-size: 1.05em; /* Increased font size */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  margin-top: 25px; /* Increased margin */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reset-filters-btn:hover {
+  background-color: var(--delete-hover-color); /* Use variable */
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 6px 15px rgba(230, 55, 87, 0.25);
+}
+
+.reset-filters-btn i {
+  margin-right: 0; /* Align icon better */
+  font-size: 1.1em;
+}
+
+/* Course Listing */
+.course-listing {
+  flex: 1;
+  min-width: 0;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(320px, 1fr)
+  ); /* Matched MyCourseTh grid */
+  gap: 30px; /* Increased gap */
+}
+
+.course-card {
+  background-color: var(--card-bg); /* Use variable */
+  border-radius: var(--border-radius-lg); /* Use variable */
+  box-shadow: var(--box-shadow-light); /* Use variable */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 1px solid #eee;
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.course-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--box-shadow-hover); /* Use variable */
+  border-color: var(--primary);
+}
+
+.course-image-wrapper {
+  width: 100%;
+  height: 200px; /* Consistent height */
+  overflow: hidden;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.course-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.course-card:hover .course-card-image {
+  transform: scale(1.05);
+}
+
+.no-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ccc;
+  font-size: 1.2em;
+}
+
+.no-image-placeholder i {
+  font-size: 3.5em; /* Slightly larger icon */
+  margin-bottom: 15px; /* Increased margin */
+}
+
+.course-card-content {
+  padding: 25px; /* Increased padding */
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  color: var(--text-dark);
+}
+
+.course-title {
+  font-size: 1.6em; /* Increased font size */
+  color: var(--primary-dark); /* Use variable */
+  margin-bottom: 12px; /* Adjusted margin */
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.course-teacher {
+  font-size: 1em; /* Adjusted font size */
+  color: var(--text-medium); /* Use variable */
+  margin-bottom: 8px; /* Adjusted margin */
+}
+
+.course-teacher strong {
+  color: var(--primary); /* Use variable */
+}
+
+.course-category {
+  font-size: 0.95em; /* Adjusted font size */
+  color: var(--text-medium); /* Use variable */
+  margin-bottom: 18px; /* Adjusted margin */
+}
+
+.course-category span {
+  background-color: #e0f2f7;
+  color: #0288d1;
+  padding: 5px 10px; /* Adjusted padding */
+  border-radius: 6px; /* Adjusted border-radius */
+  font-weight: 600;
+}
+
+.course-price-info {
+  margin-top: auto;
+  padding-top: 18px; /* Increased padding */
+  border-top: 1px dashed #eee;
+  margin-bottom: 18px; /* Increased margin */
+}
+
+.original-price {
+  color: var(--text-light); /* Use variable */
+  font-size: 0.95em; /* Adjusted font size */
+  margin-bottom: 6px; /* Adjusted margin */
+}
+
+.original-price del {
+  text-decoration-color: var(--delete-color); /* Use variable */
+}
+
+.discounted-price {
+  color: var(--discount-text-color); /* Use variable */
+  font-size: 1.3em; /* Increased font size */
+  font-weight: bold;
+}
+
+.full-price {
+  color: var(--primary-dark); /* Use variable */
+  font-size: 1.3em; /* Increased font size */
+  font-weight: bold;
+}
+
+.promotion-end-date {
+  font-size: 0.85em; /* Adjusted font size */
+  color: #00796b;
+  margin-top: 8px; /* Increased margin */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.promotion-end-date i {
+  margin-right: 0;
+  font-size: 1.05em;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 15px;
+  right: 0; /* Align right */
+  background-color: var(--promo-badge-bg); /* Use variable */
+  color: white;
+  padding: 8px 15px; /* Increased padding */
+  border-radius: var(--border-radius-md) 0 0 var(--border-radius-md); /* Consistent border radius */
+  font-weight: bold;
+  font-size: 0.95em; /* Adjusted font size */
+  z-index: 10;
+  box-shadow: var(--promo-badge-shadow); /* Use variable */
+  transform: translateX(4px); /* Slight offset */
+}
+
+.course-actions {
+  display: flex;
+  gap: 12px; /* Increased gap */
+  flex-wrap: wrap;
+  margin-top: 18px; /* Increased margin */
+  border-top: 1px solid #f0f0f0;
+  padding-top: 18px; /* Increased padding */
+}
+
+.course-actions button {
+  flex: 1 1 auto;
+  padding: 12px 18px; /* Increased padding */
+  border: none;
+  border-radius: var(--border-radius-sm); /* Use variable */
+  cursor: pointer;
+  font-size: 0.95em; /* Adjusted font size */
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+
+.course-actions button i {
+  margin-right: 0; /* Align icon better */
+  font-size: 1.05em;
+}
+
+.btn-view-details {
+  background-color: #e0e7ff;
+  color: #2575fc;
+}
+.btn-view-details:hover {
+  background-color: #c9d6ff;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(37, 117, 252, 0.2);
+}
+
+.btn-add-cart {
+  background-color: #dcedc8;
+  color: #5cb85c;
+}
+.btn-add-cart:hover {
+  background-color: #c0e0b4;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(92, 184, 92, 0.2);
+}
+
+.btn-buy-now {
+  background-color: #ffe0b2;
+  color: #fb8c00;
+}
+.btn-buy-now:hover {
+  background-color: #ffd580;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(251, 140, 0, 0.2);
+}
+
+/* No Results Message */
+.no-results {
+  text-align: center;
+  padding: 60px; /* Increased padding */
+  background-color: var(--card-bg); /* Use variable */
+  border-radius: var(--border-radius-lg); /* Use variable */
+  box-shadow: var(--box-shadow-light); /* Use variable */
+  color: var(--primary); /* Use variable */
+  font-size: 1.3em; /* Increased font size */
+  margin-top: 50px;
+  animation: fadeIn 1s ease-out;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.no-results i {
+  color: var(--delete-color); /* Use variable */
+  margin-bottom: 25px; /* Increased margin */
+  font-size: 4.5em; /* Increased icon size */
+}
+
+/* Loading and Error States */
+.loading-container,
+.error-message {
+  text-align: center;
+  padding: 60px; /* Increased padding */
+  font-size: 1.6em; /* Increased font size */
+  color: var(--primary-dark); /* Use variable */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-container i {
+  color: var(--primary); /* Use variable */
+  margin-bottom: 25px; /* Increased margin */
+  font-size: 3.5em; /* Increased icon size */
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .hero-content {
+    max-width: 1000px;
+  }
+  .main-content {
+    max-width: 1300px; /* Still allow wider content */
+  }
+  .sidebar {
+    flex: 0 0 280px;
+  }
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 3em;
+  }
+  .hero-subtitle {
+    font-size: 1.5em;
+  }
+  .search-bar {
+    max-width: 700px;
+  }
+  .main-content {
+    padding: 40px 25px;
+    gap: 30px;
+  }
+  .sidebar {
+    flex: 0 0 250px;
+    padding: 25px;
+  }
+  .sidebar h2 {
+    font-size: 2em;
+  }
+  .filter-group h3 {
+    font-size: 1.2em;
+  }
+  .sidebar select,
+  .sidebar input[type="number"] {
+    padding: 10px 15px;
+  }
+  .reset-filters-btn {
+    padding: 12px;
+  }
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+  }
+  .course-card-content {
+    padding: 20px;
+  }
+  .course-title {
+    font-size: 1.4em;
+  }
+  .discounted-price,
+  .full-price {
+    font-size: 1.2em;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-section {
+    padding: 80px 20px;
+  }
+  .hero-title {
+    font-size: 2.5em;
+  }
+  .hero-subtitle {
+    font-size: 1.3em;
+  }
+  .search-bar {
+    width: 90%;
+    max-width: 600px;
+  }
+  .search-bar input {
+    padding: 15px 50px 15px 20px;
+    font-size: 1.1em;
+  }
+  .main-content {
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 25px;
+  }
+  .sidebar {
+    width: 100%;
+    margin-bottom: 25px;
+    position: static;
+    flex: none;
+    padding: 20px;
+  }
+  .sidebar h2 {
+    font-size: 1.8em;
+  }
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .course-image-wrapper {
+    height: 180px;
+  }
+  .course-card-content {
+    padding: 18px;
+  }
+  .course-title {
+    font-size: 1.3em;
+  }
+  .course-actions button {
+    font-size: 0.9em;
+    padding: 10px 15px;
+    gap: 6px;
+  }
+  .no-results {
+    padding: 50px;
+    font-size: 1.2em;
+  }
+  .no-results i {
+    font-size: 4em;
+  }
+  .loading-container,
+  .error-message {
+    font-size: 1.4em;
+    padding: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 15px;
+  }
+  .hero-title {
+    font-size: 2em;
+  }
+  .hero-subtitle {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+  }
+  .search-bar input {
+    padding: 12px 45px 12px 18px;
+    font-size: 1em;
+  }
+  .search-bar .search-icon {
+    right: 18px;
+    font-size: 1.3em;
+  }
+  .main-content {
+    padding: 25px 15px;
+    gap: 20px;
+  }
+  .sidebar {
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1.6em;
+  }
+  .filter-group h3 {
+    font-size: 1.1em;
+  }
+  .reset-filters-btn {
+    font-size: 0.95em;
+    padding: 10px;
+  }
+  .course-grid {
+    grid-template-columns: 1fr; /* Single column on small screens */
+    gap: 15px;
+  }
+  .course-card {
+    margin: 0 auto; /* Center individual cards */
+  }
+  .course-image-wrapper {
+    height: 160px;
+  }
+  .course-card-content {
+    padding: 15px;
+  }
+  .course-title {
+    font-size: 1.2em;
+  }
+  .course-teacher,
+  .course-category,
+  .original-price,
+  .promotion-end-date {
+    font-size: 0.9em;
+  }
+  .discounted-price,
+  .full-price {
+    font-size: 1.1em;
+  }
+  .course-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .course-actions button {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85em;
+    padding: 8px 10px;
+  }
+  .no-results {
+    padding: 40px;
+    font-size: 1.1em;
+  }
+  .no-results i {
+    font-size: 3.5em;
+  }
+  .loading-container,
+  .error-message {
+    font-size: 1.2em;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8em;
+  }
+  .hero-subtitle {
+    font-size: 1em;
+  }
+  .search-bar input {
+    font-size: 0.9em;
+    padding: 10px 40px 10px 15px;
+    border-radius: 30px;
+  }
+  .search-bar .search-icon {
+    right: 15px;
+    font-size: 1.2em;
+  }
+  .main-content {
+    padding: 20px 10px;
+  }
+  .sidebar {
+    padding: 15px;
+  }
+  .sidebar h2 {
+    font-size: 1.4em;
+  }
+  .course-image-wrapper {
+    height: 140px;
+  }
+  .course-card-content {
+    padding: 12px;
+  }
+  .course-title {
+    font-size: 1.1em;
+  }
+  .no-image-placeholder i {
+    font-size: 3em;
+  }
+}

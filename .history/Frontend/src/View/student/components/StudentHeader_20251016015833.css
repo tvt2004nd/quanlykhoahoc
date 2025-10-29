@@ -1,0 +1,360 @@
+/* src/View/student/components/StudentHeader.css */
+
+.student-header {
+  background-color: #ffffff;
+  padding: 15px 0; /* Loại bỏ hoàn toàn padding ngang trên header */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  color: #333333;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-grow: 1; /* Cho phép header-left giãn nở */
+  gap: 30px;
+  padding-left: 40px; /* Thêm padding vào container bên trong để nội dung không dính mép */
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 700;
+  font-size: 24px;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* Ngăn không cho logo bị xuống dòng */
+}
+
+.header-logo:hover {
+  color: #0056b3;
+}
+
+.logo-icon {
+  margin-right: 8px;
+  color: #28a745;
+}
+
+/* Search Bar - Quan trọng để nó giãn nở */
+.header-search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ced4da;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  flex-grow: 1; /* Cho phép search bar giãn nở để chiếm không gian */
+  max-width: 600px; /* Giới hạn chiều rộng tối đa của search bar */
+  transition: all 0.3s ease;
+}
+
+.header-search-bar:focus-within {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.header-search-bar input {
+  border: none;
+  padding: 8px 15px;
+  flex-grow: 1;
+  outline: none;
+  background-color: transparent;
+  font-size: 15px;
+  color: #495057;
+}
+
+.header-search-bar input::placeholder {
+  color: #6c757d;
+}
+
+.search-button {
+  background-color: #e9ecef;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #495057;
+  transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+  background-color: #dee2e6;
+}
+
+/* Nav Links */
+.header-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-right: 40px; /* Thêm padding vào container bên trong để nội dung không dính mép */
+  flex-shrink: 0; /* Ngăn nav links bị co lại quá mức */
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #495057;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 5px 0;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* Ngăn không cho nav item bị xuống dòng */
+}
+
+.nav-item:hover {
+  color: #007bff;
+}
+
+.nav-item.active {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #007bff;
+  border-radius: 2px;
+}
+
+.cart-link {
+  position: relative;
+}
+
+/* User Menu Dropdown */
+.user-menu-dropdown-wrapper {
+  /* Đổi tên class để tránh xung đột, đảm bảo nó là phần tử con */
+  position: relative;
+  margin-left: 20px; /* Khoảng cách với nav links */
+  flex-shrink: 0;
+}
+
+.user-menu-toggle {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease;
+}
+
+.user-menu-toggle:hover,
+.user-menu-dropdown-wrapper.open .user-menu-toggle {
+  background-color: #e9ecef;
+}
+
+.header-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid #007bff;
+}
+
+.student-name {
+  font-weight: 600;
+  color: #343a40;
+  margin-right: 8px;
+  white-space: nowrap; /* Ngăn tên bị xuống dòng */
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 1001;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #495057;
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f8ff;
+  color: #007bff;
+}
+
+.dropdown-item .lucide {
+  color: #6c757d;
+}
+
+.dropdown-item:hover .lucide {
+  color: #007bff;
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: #dc3545;
+  font-weight: 500;
+  border-top: 1px solid #eee;
+  margin-top: 5px;
+  padding-top: 15px;
+}
+
+.logout-button:hover {
+  background-color: #ffebeb;
+  color: #c82333;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 1200px) {
+  .header-left {
+    padding-left: 20px;
+    gap: 15px;
+  }
+  .header-nav-links {
+    padding-right: 20px;
+    gap: 15px;
+  }
+  .header-search-bar {
+    max-width: 400px; /* Giảm max-width */
+  }
+}
+
+@media (max-width: 992px) {
+  .student-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0;
+  }
+
+  .header-left {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-right: 20px; /* Đảm bảo header-left cũng có padding phải */
+  }
+
+  .header-search-bar {
+    width: calc(100% - 40px); /* Lại tính toán chiều rộng dựa trên padding */
+    margin: 0 20px 15px 20px; /* Căn giữa và thêm margin dưới */
+    max-width: unset; /* Bỏ giới hạn max-width trên mobile */
+  }
+
+  .header-nav-links {
+    width: 100%;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nav-item {
+    font-size: 14px;
+    padding: 3px 0;
+  }
+
+  .user-menu-dropdown-wrapper {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 15px; /* Thêm khoảng cách */
+    order: 3; /* Đặt dropdown xuống dưới cùng */
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .user-menu-toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+  }
+
+  .dropdown-content {
+    width: calc(100% - 40px); /* Lại tính toán chiều rộng dựa trên padding */
+    left: 20px; /* Đặt lại vị trí */
+    right: 20px; /* Đặt lại vị trí */
+  }
+}
+
+@media (max-width: 576px) {
+  .header-logo {
+    font-size: 20px;
+  }
+
+  .header-avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .student-name {
+    display: none;
+  }
+
+  .nav-item {
+    padding: 5px 8px;
+    text-align: center;
+    border-radius: 5px;
+  }
+
+  .header-nav-links {
+    justify-content: center;
+    gap: 8px 10px;
+  }
+
+  .header-left {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .header-search-bar {
+    width: calc(100% - 30px);
+    margin: 0 15px 15px 15px;
+  }
+  .user-menu-dropdown-wrapper {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .dropdown-content {
+    width: calc(100% - 30px);
+    left: 15px;
+    right: 15px;
+  }
+}

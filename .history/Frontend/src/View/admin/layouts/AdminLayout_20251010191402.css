@@ -1,0 +1,442 @@
+/* AdminLayout.css */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"); /* Changed font to Roboto for a cleaner look */
+
+:root {
+  --primary-color: #007bff; /* Vibrant Blue for main actions/highlights */
+  --secondary-color: #6c757d; /* Muted grey for secondary text */
+  --accent-color: #ffc107; /* Bright Yellow/Orange for subtle accents */
+
+  --text-color-dark: #343a40; /* Darker text for readability */
+  --text-color-light: #f8f9fa; /* Lighter text for dark backgrounds */
+  --background-light: #e9ecef; /* Very light grey background for content */
+  --card-background: #ffffff;
+  --border-color: #dee2e6;
+
+  /* Sidebar Specific Colors */
+  --sidebar-bg-dark: #212529; /* Deep charcoal grey */
+  --sidebar-bg-gradient-start: #212529;
+  --sidebar-bg-gradient-end: #343a40; /* Slightly lighter charcoal for gradient */
+  --sidebar-link-color: #adb5bd; /* Muted light grey for inactive links */
+  --sidebar-link-hover-bg: rgba(255, 255, 255, 0.1);
+  --sidebar-link-active-bg: var(--primary-color);
+  --sidebar-link-active-indicator: var(
+    --accent-color
+  ); /* Yellow/Orange indicator */
+
+  --sidebar-width: 260px; /* Slightly wider sidebar */
+  --sidebar-collapsed-width: 75px; /* Adjust collapsed width */
+  --header-height: 65px; /* Slightly taller header */
+  --footer-height: 60px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: "Roboto", sans-serif; /* Applied Roboto font */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+  color: var(--text-color-dark);
+  overflow-x: hidden;
+}
+
+.admin-layout-root {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--background-light);
+  box-sizing: border-box;
+}
+
+/* AdminSidebar.js */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: linear-gradient(
+    180deg,
+    var(--sidebar-bg-gradient-start) 0%,
+    var(--sidebar-bg-gradient-end) 100%
+  );
+  color: var(--text-color-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px 0; /* More top/bottom padding */
+  box-shadow: 6px 0 15px rgba(0, 0, 0, 0.3); /* Deeper shadow */
+  transition: width 0.3s ease, min-width 0.3s ease, transform 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1001;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.sidebar-title {
+  font-size: 1.25rem; /* Larger title */
+  font-weight: 700;
+  padding: 0 30px 20px; /* More padding */
+  color: #ffffff; /* White title for contrast */
+  text-transform: uppercase;
+  letter-spacing: 1.2px; /* More spacing */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Stronger, clearer border */
+  margin-bottom: 30px; /* More space below title */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); /* More pronounced text shadow */
+  display: flex; /* To align title and potential logo */
+  align-items: center;
+  gap: 10px;
+}
+/* For AdminHeader, you might want to match this style, 
+   or integrate the brand directly into the sidebar title for consistency */
+.sidebar-title .brand-icon {
+  font-size: 1.8rem;
+  color: var(--accent-color); /* Icon color */
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px; /* More padding */
+  color: var(--sidebar-link-color); /* Muted light grey */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem; /* Slightly larger text */
+  transition: all 0.3s ease-in-out; /* Smooth transition for all properties */
+  margin-bottom: 6px;
+  border-radius: 0 30px 30px 0; /* More rounded right edge */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect */
+.sidebar-link:hover {
+  background-color: var(--sidebar-link-hover-bg);
+  color: #ffffff; /* Pure white on hover */
+  transform: translateX(8px) scale(1.02); /* More noticeable movement and slight scale */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Stronger shadow on hover */
+}
+
+/* Active link */
+.sidebar-link.active {
+  background-color: var(--sidebar-link-active-bg);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); /* Deeper shadow for active */
+  transform: translateX(0); /* Reset transform */
+}
+
+/* Active indicator (vertical bar) - more vibrant */
+.sidebar-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 6px; /* Wider indicator */
+  background-color: var(
+    --sidebar-link-active-indicator
+  ); /* Bright yellow/orange */
+  border-radius: 0 4px 4px 0;
+}
+
+.link-icon {
+  font-size: 1.4rem; /* Larger icons */
+  margin-right: 20px; /* More space */
+  width: 30px;
+  text-align: center;
+  color: var(--secondary-color); /* Muted grey icon color */
+  transition: color 0.3s ease;
+}
+
+.sidebar-link:hover .link-icon {
+  color: var(--accent-color); /* Accent color icon on hover */
+}
+
+.sidebar-link.active .link-icon {
+  color: #ffffff; /* White icon for active */
+}
+
+.link-text {
+  flex-grow: 1;
+  white-space: nowrap;
+}
+
+.sidebar-footer {
+  padding: 30px 30px 0; /* More padding */
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 30px;
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  padding: 14px 25px; /* More padding */
+  background: linear-gradient(
+    90deg,
+    #dc3545 0%,
+    #c82333 100%
+  ); /* Stronger red gradient for logout */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px; /* More rounded */
+  cursor: pointer;
+  font-size: 1.05rem; /* Slightly larger text */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logout-btn-sidebar:hover {
+  background: linear-gradient(90deg, #c82333 0%, #bd2130 100%);
+  transform: translateY(-3px) scale(1.01); /* More pronounced lift and slight scale */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 12px;
+  font-size: 1.3rem; /* Larger icon */
+}
+
+/* AdminLayout.js */
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-light);
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  box-sizing: border-box;
+  position: relative; /* Needed for any absolute/fixed elements within content */
+}
+
+.header-container {
+  width: 100%;
+  background-color: var(--card-background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Stronger header shadow */
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-sizing: border-box;
+  padding: 15px 30px; /* Apply padding here to control header height directly */
+}
+.admin-header .header-brand .brand-title {
+  font-size: 24px; /* Slightly larger header title */
+  font-weight: 700;
+  color: var(--text-color-dark);
+}
+.admin-header .header-brand .brand-icon {
+  font-size: 30px;
+  color: var(--primary-color);
+}
+
+.admin-page-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: var(--background-light);
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  box-sizing: border-box;
+}
+
+.footer-container {
+  width: 100%;
+  background-color: var(--card-background);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1); /* Stronger footer shadow */
+  position: sticky;
+  bottom: 0;
+  z-index: 999;
+  box-sizing: border-box;
+  padding: 15px 30px; /* Apply padding here to control footer height directly */
+}
+
+/* General card styling for dashboard content */
+.card {
+  background-color: var(--card-background);
+  border-radius: 15px; /* Even more rounded cards */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Stronger, more elegant shadow */
+  padding: 30px; /* More padding inside cards */
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px) scale(1.005); /* More lift and slight scale on hover */
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+}
+
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-color-dark);
+  margin-bottom: 20px;
+  padding-bottom: 18px; /* More padding */
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Responsive Adjustments --- */
+
+/* Small screens (e.g., mobile phones) - Sidebar becomes overlay or toggled */
+@media (max-width: 992px) {
+  .admin-layout-root {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 15px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 15px 15px; /* More rounded bottom for mobile sidebar */
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px; /* More space between mobile nav items */
+  }
+
+  .sidebar-link {
+    padding: 12px 18px; /* Adjusted padding */
+    margin: 0 5px;
+    border-left: none;
+    border-radius: 10px; /* More rounded buttons for mobile nav */
+    transform: none;
+    box-shadow: none;
+  }
+  .sidebar-link::before {
+    display: none;
+  }
+
+  .sidebar-link.active {
+    border-left: none;
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .link-text {
+    display: none;
+  }
+
+  .link-icon {
+    margin-right: 0;
+  }
+
+  .sidebar-footer {
+    border-top: none;
+    padding-top: 15px;
+    margin-top: 15px;
+  }
+
+  .logout-btn-sidebar {
+    width: auto;
+    margin: 0 auto;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .admin-main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .admin-page-content {
+    padding: 25px; /* Slightly more padding */
+  }
+
+  .admin-header,
+  .admin-footer {
+    padding: 12px 25px; /* Adjusted header/footer padding */
+  }
+
+  .brand-title {
+    font-size: 20px;
+  }
+}
+
+/* Medium screens (e.g., tablets) */
+@media (min-width: 768px) and (max-width: 992px) {
+  .admin-sidebar {
+    width: var(--sidebar-collapsed-width);
+    min-width: var(--sidebar-collapsed-width);
+    padding: 20px 0; /* Adjust padding */
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 15px 0; /* More vertical padding */
+    border-radius: 0;
+    transform: none;
+  }
+
+  .sidebar-link::before {
+    display: block;
+    width: 5px; /* Slightly wider indicator */
+  }
+
+  .link-text {
+    display: none;
+  }
+
+  .link-icon {
+    margin-right: 0;
+  }
+
+  .sidebar-link.active {
+    border-left: none;
+    background-color: rgba(
+      255,
+      255,
+      255,
+      0.15
+    ); /* Slightly stronger active background */
+  }
+
+  .logout-btn-sidebar {
+    width: auto;
+    padding: 12px;
+    margin: 0 auto;
+    transform: none;
+    border-radius: 8px;
+  }
+
+  .logout-btn-sidebar .icon {
+    margin-right: 0;
+  }
+
+  .logout-btn-sidebar .link-text {
+    display: none;
+  }
+
+  .admin-main-content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+  }
+}
+
+/* Large screens (desktop) */
+@media (min-width: 993px) {
+  .admin-main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+  }
+}

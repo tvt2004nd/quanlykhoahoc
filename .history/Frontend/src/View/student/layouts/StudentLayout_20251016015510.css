@@ -1,0 +1,35 @@
+/* src/View/student/layouts/StudentLayout.css */
+
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Đảm bảo wrapper chiếm toàn bộ chiều cao viewport */
+  background-color: #f8f9fa; /* Nền nhẹ nhàng */
+}
+
+.student-content-area {
+  display: flex;
+  flex: 1; /* Cho phép khu vực này chiếm hết không gian còn lại */
+  width: 100%; /* Đảm bảo chiều rộng full */
+  max-width: 1500px; /* Giới hạn chiều rộng tối đa cho nội dung chính */
+  margin: 0 auto; /* Căn giữa nội dung chính */
+  padding: 20px 0; /* Khoảng đệm trên dưới */
+  gap: 20px; /* Khoảng cách giữa sidebar và main content */
+}
+
+.student-main-content {
+  flex: 1; /* Main content chiếm phần lớn không gian */
+  padding: 20px;
+  background-color: #ffffff; /* Nền trắng cho nội dung */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bóng đổ nhẹ */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .student-content-area {
+    flex-direction: column; /* Sidebar và main content xếp chồng lên nhau */
+    padding: 15px;
+    gap: 15px;
+  }
+}

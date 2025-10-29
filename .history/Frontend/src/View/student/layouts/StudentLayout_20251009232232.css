@@ -1,0 +1,40 @@
+/* Biến CSS chung (Thường được đặt trong App.css) */
+:root {
+  --primary-color: #6a5acd; /* Xanh tím */
+  --secondary-color: #f0f0f5; /* Nền xám nhạt */
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --border-color: #dddddd;
+}
+
+.student-layout-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+}
+
+.student-main-content {
+  flex: 1; /* Đẩy footer xuống cuối */
+  padding: 20px 0; /* Khoảng đệm trên dưới cho nội dung */
+  width: 90%; /* Chiều rộng nội dung */
+  max-width: 1400px; /* Chiều rộng tối đa */
+  margin: 0 auto; /* Căn giữa */
+}
+
+/* Các tiêu đề chính */
+.page-title {
+  font-size: 28px;
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Container cho các trang con (VD: Profile) */
+.student-content-with-sidebar {
+  display: flex;
+  gap: 30px;
+}

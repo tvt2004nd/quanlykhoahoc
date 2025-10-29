@@ -1,0 +1,46 @@
+/* TeacherLayout.css */
+:root {
+  --primary-bg: #f0f2f5; /* Light gray background */
+  --content-bg: #ffffff; /* White content area */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+}
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.teacher-main-content {
+  flex-grow: 1;
+  padding: 20px;
+  max-width: 100%; /* Allow content to span full width if needed */
+  box-sizing: border-box;
+}
+
+/* Optional: If you want a centered, contained main content area */
+/*
+.teacher-main-content {
+  flex-grow: 1;
+  padding: 20px;
+  max-width: 1200px; 
+  margin: 0 auto; 
+  background-color: var(--content-bg);
+  box-shadow: 0 4px 15px var(--shadow-light);
+  border-radius: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+*/
+
+@media (max-width: 768px) {
+  .teacher-main-content {
+    padding: 10px;
+  }
+}

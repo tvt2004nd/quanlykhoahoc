@@ -1,0 +1,61 @@
+/* src/View/student/layouts/StudentLayout.css */
+
+/* Biến CSS chung (Đảm bảo các biến màu sắc đã được định nghĩa ở đâu đó) */
+:root {
+  --primary-color: #6a5acd; /* Xanh tím */
+  --secondary-color: #f0f0f5; /* Nền xám nhạt */
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --border-color: #dddddd;
+}
+
+.student-layout-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+}
+
+/* KHU VỰC NỘI DUNG CHÍNH */
+.student-main-content {
+  flex: 1; /* Rất quan trọng: Đẩy Footer xuống cuối */
+  padding: 40px 0; /* Khoảng đệm trên dưới lớn hơn */
+  width: 90%; /* Chiều rộng nội dung */
+  max-width: 1200px; /* Chiều rộng tối đa */
+  margin: 0 auto; /* Căn giữa nội dung */
+}
+
+/* Các tiêu đề chính */
+.page-title {
+  font-size: 32px;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 15px;
+  font-weight: 700;
+}
+
+/* Container cho các trang có Sidebar (ví dụ: Profile, MyCourses) */
+.student-content-with-sidebar {
+  display: flex;
+  gap: 30px;
+  /* Đảm bảo sidebar không bị dính vào nội dung khi scroll */
+}
+
+/* Định nghĩa Sidebar cho trang Profile/MyCourses */
+.student-sidebar {
+  width: 250px;
+  background-color: white; /* Nền trắng để nổi bật */
+  padding: 20px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  align-self: flex-start; /* Giữ sidebar ở đầu */
+}
+.main-content-area-profile {
+  flex: 1;
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}

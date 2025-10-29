@@ -1,0 +1,54 @@
+/* TeacherLayout.css */
+
+/* Định nghĩa biến CSS (nếu chưa có trong file khác) */
+:root {
+  --secondary-bg: #f7f9fa;
+}
+
+/* 1. Container chính của toàn bộ layout */
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  /* Đảm bảo layout chiếm tối thiểu 100% chiều cao viewport */
+  min-height: 100vh;
+  background-color: var(--secondary-bg);
+}
+
+/* 2. Nội dung chính (phần giữa Header và Footer) */
+.teacher-main-content {
+  /* Mấu chốt: Cho phép phần main mở rộng để đẩy Footer xuống cuối cùng */
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+  /* Không cần padding bù trừ ở đây, sẽ được xử lý ở trang con */
+}
+
+/* 3. Class Bù Trừ Chung cho mọi trang con */
+/* Class này phải được áp dụng cho container ngoài cùng của các trang như Lessons, Dashboard, etc. */
+.page-content-wrapper {
+  /* Đã chuyển logic bù trừ chiều cao Header từ Lessons.css sang đây */
+  /* Sử dụng các biến từ Global/TeacherHeader.css */
+  padding: 40px 20px; /* Padding mặc định */
+}
+
+/* Responsive - Cập nhật Padding Top để bù trừ Header Sticky */
+/* (Giả sử các biến --header-xxx-height được định nghĩa ở cấp cao hơn) */
+.page-content-wrapper {
+  /* Desktop: Chiều cao Header (80px) + Khoảng cách (40px) */
+  padding-top: calc(var(--header-desktop-height, 80px) + 40px);
+}
+@media (max-width: 992px) {
+  .page-content-wrapper {
+    /* Tablet: Chiều cao Header (120px) + Khoảng cách (25px) */
+    padding-top: calc(var(--header-tablet-height, 120px) + 25px);
+  }
+}
+@media (max-width: 768px) {
+  .page-content-wrapper {
+    /* Mobile: Chiều cao Header (55px) + Khoảng cách (20px) */
+    padding-top: calc(var(--header-mobile-height, 55px) + 20px);
+    padding-bottom: 20px;
+  }
+}
+
+/* KHÔNG THAY ĐỔI GÌ Ở TEACHERFOOTER.CSS VÌ NÓ LÀ STATIC */

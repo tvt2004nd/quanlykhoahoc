@@ -1,0 +1,766 @@
+/* MyCourseTh.module.css - Modern, Responsive Design (Matching TeacherPromotions.css) */
+
+:root {
+  --thc-primary: #5624d0;
+  --thc-primary-dark: #401b9c;
+  --thc-accent: #a435f0;
+  --thc-secondary-bg: #f7f9fa; /* Light background for main content */
+  --thc-card-bg: #fff;
+  --thc-border-radius-lg: 10px; /* Reduced from 14px */
+  --thc-border-radius-md: 7px; /* Reduced from 10px */
+  --thc-border-radius-sm: 5px; /* Reduced from 8px */
+  --thc-box-shadow-light: 0 3px 14px 0 rgba(34, 24, 122, 0.05),
+    0 1px 4px 0 rgba(80, 24, 122, 0.01); /* Reduced */
+  --thc-box-shadow-hover: 0 6px 22px 0 rgba(86, 36, 208, 0.1); /* Reduced */
+  --thc-delete-color: #e63757;
+  --thc-delete-hover-color: #c70039;
+  --thc-text-dark: #333;
+  --thc-text-medium: #636376;
+  --thc-text-light: #888;
+  --thc-input-border: #d1d7dc;
+  --thc-input-focus-border: var(--thc-primary);
+  --thc-input-bg: #fdfdfd;
+
+  /* Status Colors (for course status, if applicable) */
+  --thc-status-active: #28a745;
+  --thc-status-upcoming: #ffc107;
+  --thc-status-inactive: #6c757d;
+
+  /* Specific to course cards (for promotion indication) */
+  --thc-promo-badge-bg: #ff5e5e;
+  --thc-promo-badge-shadow: 0 1px 6px rgba(0, 0, 0, 0.1); /* Reduced */
+  --thc-discount-text-color: var(
+    --thc-delete-color
+  ); /* To highlight discounted price */
+}
+
+/* Base Styles */
+.thc-my-course-container {
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 0 22px 55px 22px; /* Reduced from 32px, 80px */
+  background: var(--thc-secondary-bg);
+  min-height: calc(
+    100vh - var(--current-header-height, 0px) -
+      var(--current-footer-height, 0px)
+  );
+  box-sizing: border-box;
+  animation: thcFadeIn 0.8s ease-out;
+  margin-top: 90px; /* Reduced from 100px */
+}
+
+@keyframes thcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px); /* Reduced */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Hero Section Styles --- */
+.thc-hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--thc-primary-dark) 0%,
+    var(--thc-primary) 100%
+  );
+  color: #fff;
+  padding: 40px 50px; /* Reduced from original, generous padding */
+
+  margin-bottom: 20px; /* Reduced from 60px */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  min-height: 180px; /* Adjusted height */
+}
+
+.thc-hero-content {
+  max-width: 60%; /* Adjusted width */
+}
+
+.thc-my-course-container h1 {
+  font-size: 2rem; /* Reduced from 2.8rem */
+  font-weight: 900;
+  margin: 0 0 18px 0; /* Adjusted margin */
+  padding-left: 0; /* No padding here as it's in hero */
+  letter-spacing: -1.2px; /* Reduced */
+  background: none; /* No gradient for hero title */
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  color: #fff; /* White color for hero title */
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Reduced */
+  animation: none; /* Removed animation from h1 in hero */
+}
+
+.thc-my-course-container h1 i {
+  color: #fff; /* White icon in hero */
+}
+
+.thc-hero-section p {
+  font-size: 1rem; /* Reduced from 1.1rem */
+  line-height: 1.5;
+  margin-bottom: 25px; /* Reduced */
+  opacity: 0.9;
+}
+
+.thc-hero-image {
+  flex-shrink: 0;
+  width: 150px; /* Adjusted size */
+  height: 150px; /* Adjusted size */
+  background: url("https://img.freepik.com/free-vector/online-learning-concept-illustration_114360-2262.jpg?w=740")
+    center center / cover no-repeat;
+  border-radius: var(--thc-border-radius-md); /* Added for image */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: none; /* Hide for now, can be enabled with a specific image */
+}
+
+@media (min-width: 768px) {
+  .thc-hero-image {
+    display: block; /* Show on larger screens */
+  }
+}
+
+/* Add Course Button (Now also used in Hero) */
+.thc-add-course-btn {
+  background: linear-gradient(
+    90deg,
+    var(--thc-accent),
+    var(--thc-primary) 70%
+  ); /* Flipped gradient for prominence */
+  color: #fff;
+  border: none;
+  border-radius: var(--thc-border-radius-md);
+  padding: 11px 24px; /* Reduced from 15px 35px */
+  font-size: 1rem; /* Reduced from 1.15rem */
+  font-weight: 600; /* Slightly less bold in hero */
+  box-shadow: 0 3px 10px 0 rgba(160, 53, 240, 0.2); /* Reduced */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* Reduced */
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  margin-left: 0;
+  margin-top: 0; /* No margin-top in hero */
+  margin-bottom: 0; /* No margin-bottom in hero */
+}
+
+.thc-add-course-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    /* Reduced opacity */ transparent
+  );
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Reduced transition time */
+  z-index: -1;
+}
+
+.thc-add-course-btn:hover {
+  box-shadow: 0 6px 25px 0 rgba(86, 36, 208, 0.2); /* Reduced */
+  transform: translateY(-3px) scale(1.02); /* Reduced */
+  background: linear-gradient(
+    90deg,
+    var(--thc-primary),
+    var(--thc-accent) 70%
+  ); /* Flipped back on hover */
+}
+.thc-add-course-btn:hover::before {
+  left: 100%;
+}
+
+/* Course List Section Title */
+.thc-course-list-section {
+  padding-top: 15px; /* Added padding to separate from hero */
+}
+
+.thc-section-title {
+  font-size: 1.8rem; /* Reduced from 2.8rem for h1 */
+  font-weight: 800;
+  margin: 30px 0 20px 0; /* Adjusted margins */
+  padding-left: 0;
+  letter-spacing: -1px;
+  color: var(--thc-primary-dark); /* Solid color for section title */
+  text-align: center;
+}
+
+/* No courses message */
+.thc-no-courses-message {
+  text-align: center;
+  font-size: 1rem; /* Reduced from 1.1rem */
+  color: var(--thc-text-medium);
+  margin-top: 28px; /* Reduced */
+  padding: 18px; /* Reduced */
+  background-color: var(--thc-card-bg);
+  border-radius: var(--thc-border-radius-md); /* Reduced */
+  box-shadow: var(--thc-box-shadow-light);
+}
+
+/* Course list as grid */
+.thc-course-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(250px, 1fr)
+  ); /* Reduced from 320px */
+  gap: 18px; /* Reduced from 25px */
+  margin-top: 18px; /* Reduced */
+  width: 100%;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/* Course Card (Matching promotion item) */
+.thc-course-card {
+  background: var(--thc-card-bg);
+  border-radius: var(--thc-border-radius-md); /* Reduced */
+  box-shadow: var(--thc-box-shadow-light);
+  overflow: hidden;
+  transition: all 0.25s ease-in-out; /* Reduced transition time */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 1px solid #ececec;
+  max-width: none;
+  position: relative;
+}
+
+.thc-course-card:hover {
+  transform: translateY(-3px) scale(1.005); /* Reduced */
+  box-shadow: var(--thc-box-shadow-hover);
+  border-color: var(--thc-primary);
+}
+
+.thc-course-card-image {
+  width: 100%;
+  height: 140px; /* Reduced from 180px */
+  object-fit: cover;
+  background: #f6f6fd;
+  transition: all 0.2s ease-in-out; /* Reduced transition time */
+}
+.thc-course-card:hover .thc-course-card-image {
+  transform: scale(1.02); /* Reduced */
+  filter: brightness(0.97); /* Slightly less brightness change */
+}
+
+/* Discount Badge */
+.thc-discount-badge {
+  position: absolute;
+  top: 10px; /* Reduced from 15px */
+  left: 0;
+  background: var(--thc-promo-badge-bg);
+  color: #fff;
+  padding: 4px 10px; /* Reduced from 6px 15px */
+  border-radius: 0 var(--thc-border-radius-sm) var(--thc-border-radius-sm) 0; /* Reduced */
+  font-size: 0.8rem; /* Reduced from 0.9rem */
+  font-weight: 600; /* Slightly less bold */
+  z-index: 10;
+  box-shadow: var(--thc-promo-badge-shadow);
+  transform: translateX(-3px); /* Reduced */
+}
+
+/* Card content */
+.thc-course-card-content {
+  padding: 18px; /* Reduced from 25px */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--thc-text-dark);
+}
+.thc-course-card-content h3 {
+  font-size: 1.2rem; /* Reduced from 1.4rem */
+  font-weight: 600; /* Reduced */
+  color: var(--thc-primary-dark);
+  margin-bottom: 8px; /* Reduced */
+  line-height: 1.3;
+  word-break: break-word;
+}
+.thc-course-card-content p {
+  font-size: 0.9rem; /* Reduced from 1rem */
+  margin: 6px 0; /* Reduced */
+  color: var(--thc-text-medium);
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduced */
+}
+.thc-course-card-content p strong {
+  color: var(--thc-text-dark);
+  font-weight: 500; /* Reduced */
+}
+
+/* Price information */
+.thc-course-price-info {
+  margin-top: 10px; /* Reduced */
+  margin-bottom: 10px; /* Reduced */
+  flex-grow: 1;
+}
+.thc-original-price-label del {
+  color: var(--thc-text-light);
+  font-size: 0.85rem; /* Reduced */
+  margin-left: 3px; /* Reduced */
+}
+.thc-discounted-price-label strong {
+  color: var(--thc-discount-text-color);
+  font-size: 1.05rem; /* Reduced */
+}
+.thc-full-price-label strong {
+  color: var(--thc-primary-dark);
+  font-size: 1.05rem; /* Reduced */
+}
+.thc-promotion-end-date {
+  font-size: 0.8rem; /* Reduced */
+  color: #999;
+  margin-top: 4px; /* Reduced */
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Reduced */
+}
+
+/* Course Status */
+.thc-course-status {
+  font-weight: 500; /* Reduced */
+  margin-bottom: 8px; /* Reduced */
+  color: var(--thc-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduced */
+}
+.thc-course-status strong {
+  color: var(--thc-primary-dark);
+}
+
+/* Card actions */
+.thc-course-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px; /* Reduced */
+  margin-top: 15px; /* Reduced */
+  padding-top: 10px; /* Reduced */
+  border-top: 1px solid #eee;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+}
+.thc-course-card-actions button {
+  padding: 8px 14px; /* Reduced from 10px 18px */
+  border-radius: var(--thc-border-radius-sm); /* Reduced */
+  font-size: 0.85rem; /* Reduced from 0.95rem */
+  font-weight: 500; /* Reduced */
+  cursor: pointer;
+  transition: all 0.2s ease; /* Reduced transition time */
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* Reduced */
+  border: 1px solid transparent;
+  flex: 1;
+  justify-content: center;
+}
+.thc-course-card-actions button i {
+  font-size: 0.9rem; /* Reduced from 1rem */
+}
+
+.thc-course-card-actions button:not(.thc-delete-btn) {
+  background-color: #e0f7fa;
+  color: #007bff;
+  width: 20px;
+}
+.thc-course-card-actions button:hover:not(.thc-delete-btn) {
+  background-color: #b3e5fc;
+  color: #0056b3;
+  transform: translateY(-1px); /* Reduced */
+  box-shadow: 0 3px 8px rgba(0, 123, 255, 0.1); /* Reduced */
+}
+.thc-course-card-actions .thc-delete-btn {
+  background-color: #fce2e6;
+  color: var(--thc-delete-color);
+  width: 20px;
+}
+.thc-course-card-actions .thc-delete-btn:hover {
+  background-color: #f7baba;
+  color: var(--thc-delete-hover-color);
+  transform: translateY(-1px); /* Reduced */
+  box-shadow: 0 3px 8px rgba(230, 55, 87, 0.1); /* Reduced */
+}
+
+/* --- MODAL FORM STYLES --- */
+.thc-course-form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Reduced opacity */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  opacity: 0;
+  animation: thcFadeInOverlay 0.25s forwards; /* Reduced time */
+}
+
+@keyframes thcFadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.thc-course-form-modal-content {
+  background-color: var(--thc-card-bg);
+  border-radius: var(--thc-border-radius-md); /* Reduced */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Reduced */
+  width: 90%;
+  max-width: 500px; /* Reduced from 650px */
+  padding: 22px 30px; /* Reduced from 30px 40px */
+  position: relative;
+  animation: thcSlideInModal 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55)
+    forwards; /* Reduced time */
+  transform: scale(0.9); /* Reduced scale */
+  opacity: 0;
+}
+
+@keyframes thcSlideInModal {
+  from {
+    transform: scale(0.9) translateY(-40px); /* Reduced */
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.thc-course-form-modal-content h2 {
+  color: var(--thc-primary-dark);
+  font-size: 1.8rem; /* Reduced from 2.2rem */
+  font-weight: 700; /* Reduced */
+  text-align: center;
+  margin: 0 0 22px 0; /* Reduced */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* Reduced */
+}
+
+/* Close button for modal */
+.thc-modal-close-btn {
+  position: absolute;
+  top: -10px; /* Reduced */
+  right: -10px; /* Reduced */
+  background: #f0f2f5;
+  border: none;
+  font-size: 1.4rem; /* Reduced from 1.8rem */
+  color: var(--thc-text-light);
+  cursor: pointer;
+  transition: all 0.25s ease; /* Reduced time */
+  padding: 6px; /* Reduced */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.1); /* Reduced */
+}
+
+.thc-modal-close-btn:hover {
+  color: var(--thc-delete-color);
+  background-color: #e9ecef;
+  transform: rotate(90deg) scale(1.05); /* Reduced scale */
+}
+
+/* Form groups */
+.thc-form-group {
+  margin-bottom: 16px; /* Reduced */
+}
+
+.thc-form-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduced */
+  font-size: 0.95rem; /* Reduced from 1.05rem */
+  font-weight: 500; /* Reduced */
+  color: var(--thc-text-dark);
+  margin-bottom: 7px; /* Reduced */
+}
+
+.thc-form-group input[type="text"],
+.thc-form-group input[type="number"],
+.thc-form-group input[type="date"],
+.thc-form-group textarea,
+.thc-form-group select {
+  width: 100%;
+  padding: 9px 12px; /* Reduced from 12px 15px */
+  border: 1px solid var(--thc-input-border);
+  border-radius: var(--thc-border-radius-sm); /* Reduced */
+  font-size: 0.95rem; /* Reduced from 1rem */
+  color: var(--thc-text-dark);
+  background-color: var(--thc-input-bg);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Reduced time */
+  box-sizing: border-box;
+}
+
+.thc-form-group input:focus,
+.thc-form-group textarea:focus,
+.thc-form-group select:focus {
+  outline: none;
+  border-color: var(--thc-input-focus-border);
+  box-shadow: 0 0 0 2px rgba(86, 36, 208, 0.1); /* Reduced */
+}
+
+.thc-form-group textarea {
+  min-height: 70px; /* Reduced from 100px */
+  resize: vertical;
+}
+
+.thc-form-group input[type="file"] {
+  padding: 4px 0; /* Reduced */
+  font-size: 0.85rem; /* Reduced */
+}
+
+.thc-image-preview {
+  max-width: 100px; /* Reduced from 150px */
+  height: auto;
+  margin-top: 10px; /* Reduced */
+  border-radius: var(--thc-border-radius-sm);
+  box-shadow: var(--thc-box-shadow-light);
+  border: 1px solid var(--thc-input-border);
+}
+
+.thc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px; /* Reduced */
+  margin-top: 25px; /* Reduced */
+  padding-top: 15px; /* Reduced */
+  border-top: 1px solid #eee;
+}
+
+.thc-form-actions button {
+  padding: 9px 20px; /* Reduced from 12px 28px */
+  border-radius: var(--thc-border-radius-md); /* Reduced */
+  font-size: 0.95rem; /* Reduced from 1.05rem */
+  font-weight: 500; /* Reduced */
+  cursor: pointer;
+  transition: all 0.25s ease; /* Reduced time */
+  min-width: 100px; /* Reduced from 130px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Reduced */
+}
+
+.thc-form-actions button[type="submit"] {
+  background: linear-gradient(90deg, var(--thc-primary), var(--thc-accent) 70%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(86, 36, 208, 0.2); /* Reduced */
+}
+
+.thc-form-actions button[type="submit"]:hover {
+  background: linear-gradient(90deg, var(--thc-accent), var(--thc-primary) 70%);
+  transform: translateY(-1.5px); /* Reduced */
+  box-shadow: 0 4px 15px rgba(86, 36, 208, 0.25); /* Reduced */
+}
+
+.thc-form-actions button[type="button"] {
+  background-color: #f0f2f5;
+  color: var(--thc-text-dark);
+  border: 1px solid var(--thc-input-border);
+}
+
+.thc-form-actions button[type="button"]:hover {
+  background-color: #e0e2e5;
+  color: #222;
+  transform: translateY(-1.5px); /* Reduced */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Reduced */
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1100px) {
+  .thc-my-course-container {
+    padding: 0 15px 45px 15px; /* Reduced */
+  }
+  .thc-hero-section {
+    padding: 30px 40px; /* Reduced */
+  }
+  .thc-hero-content {
+    max-width: 65%; /* Adjusted */
+  }
+  .thc-my-course-container h1 {
+    font-size: 1.8rem; /* Reduced */
+    margin: 0 0 15px 0; /* Adjusted */
+    letter-spacing: -1px; /* Reduced */
+  }
+  .thc-hero-section p {
+    font-size: 0.9rem; /* Reduced */
+    margin-bottom: 20px; /* Reduced */
+  }
+  .thc-add-course-btn {
+    padding: 9px 20px; /* Reduced */
+    font-size: 0.95rem; /* Reduced */
+  }
+  .thc-section-title {
+    font-size: 1.6rem; /* Reduced */
+    margin: 25px 0 15px 0; /* Adjusted */
+  }
+  .thc-course-list {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); /* Reduced */
+    gap: 15px; /* Reduced */
+  }
+  .thc-course-card-image {
+    height: 120px; /* Reduced */
+  }
+  .thc-course-card-content {
+    padding: 15px; /* Reduced */
+  }
+  .thc-course-card-content h3 {
+    font-size: 1.1rem; /* Reduced */
+  }
+  .thc-course-card-content p {
+    font-size: 0.85rem; /* Reduced */
+  }
+  .thc-course-card-actions button {
+    padding: 7px 12px; /* Reduced */
+    font-size: 0.8rem; /* Reduced */
+  }
+  .thc-course-form-modal-content {
+    padding: 22px; /* Reduced */
+    max-width: 450px; /* Reduced */
+  }
+  .thc-course-form-modal-content h2 {
+    font-size: 1.5rem; /* Reduced */
+  }
+  .thc-form-actions button {
+    padding: 8px 18px; /* Reduced */
+    font-size: 0.9rem; /* Reduced */
+  }
+}
+
+@media (max-width: 768px) {
+  .thc-my-course-container {
+    padding: 0 10px 30px 10px; /* Reduced */
+  }
+  .thc-hero-section {
+    flex-direction: column; /* Stack on smaller screens */
+    text-align: center;
+    padding: 30px; /* Adjusted */
+    margin-bottom: 30px; /* Adjusted */
+  }
+  .thc-hero-content {
+    max-width: 100%; /* Full width */
+  }
+  .thc-my-course-container h1 {
+    font-size: 1.6rem; /* Reduced */
+    margin: 0 0 12px 0; /* Adjusted */
+    justify-content: center; /* Center icon and text */
+  }
+  .thc-hero-section p {
+    font-size: 0.85rem; /* Reduced */
+    margin-bottom: 18px; /* Reduced */
+  }
+  .thc-hero-image {
+    display: none; /* Hide image on small screens to save space */
+  }
+  .thc-add-course-btn {
+    padding: 9px 18px; /* Adjusted */
+    font-size: 0.9rem; /* Adjusted */
+    width: auto; /* Allow button to shrink */
+  }
+  .thc-section-title {
+    font-size: 1.4rem; /* Reduced */
+    margin: 20px 0 12px 0; /* Adjusted */
+  }
+  .thc-course-list {
+    grid-template-columns: 1fr; /* Stack items */
+    gap: 12px; /* Reduced */
+  }
+  .thc-course-card-image {
+    height: 100px; /* Reduced */
+  }
+  .thc-course-card-content {
+    padding: 12px; /* Reduced */
+  }
+  .thc-course-card-content h3 {
+    font-size: 1rem; /* Reduced */
+  }
+  .thc-course-card-content p {
+    font-size: 0.8rem; /* Reduced */
+  }
+  .thc-course-card-actions {
+    flex-direction: column;
+    gap: 6px; /* Reduced */
+  }
+  .thc-course-card-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+  .thc-course-form-modal-content {
+    padding: 20px; /* Reduced */
+    width: 95%;
+  }
+  .thc-course-form-modal-content h2 {
+    font-size: 1.3rem; /* Reduced */
+  }
+  .thc-form-group label {
+    font-size: 0.9rem; /* Reduced */
+  }
+  .thc-form-actions {
+    flex-direction: column;
+    gap: 8px; /* Reduced */
+  }
+  .thc-form-actions button {
+    width: 100%;
+    padding: 8px 12px; /* Reduced */
+  }
+  .thc-modal-close-btn {
+    top: -8px; /* Reduced */
+    right: -8px; /* Reduced */
+    padding: 5px; /* Reduced */
+    font-size: 1.2rem; /* Reduced */
+  }
+}
+
+@media (max-width: 480px) {
+  .thc-my-course-container h1 {
+    font-size: 1.4rem; /* Reduced */
+    gap: 6px; /* Reduced */
+  }
+  .thc-hero-section {
+    padding: 20px;
+  }
+  .thc-hero-section p {
+    font-size: 0.8rem;
+  }
+  .thc-add-course-btn {
+    font-size: 0.85rem;
+    padding: 7px 12px;
+  }
+  .thc-course-card-image {
+    height: 90px; /* Reduced */
+  }
+  .thc-course-card-content h3 {
+    font-size: 0.9rem; /* Reduced */
+  }
+  .thc-course-form-modal-content h2 {
+    font-size: 1.2rem; /* Reduced */
+  }
+}

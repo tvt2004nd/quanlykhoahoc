@@ -1,0 +1,142 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG MỚI
+   ==================================== */
+:root {
+  --primary-color: #4a90e2; /* Xanh dương hiện đại */
+  --secondary-color: #888; /* Xám mềm mại */
+  --accent-color: #50e3c2; /* Xanh mint nhẹ */
+  --text-color: #333; /* Chữ tối */
+  --text-light: #555; /* Chữ xám nhạt hơn */
+  --bg-light: #f4f7f6; /* Nền rất nhẹ */
+  --bg-sidebar: #ffffff; /* Nền sidebar trắng tinh */
+  --bg-header: #2c3e50; /* Nền header xanh đậm (Dark Slate Blue) */
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
+  --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.1); /* Đổ bóng vừa */
+  --border-color: #e0e6ed; /* Màu viền */
+  --sidebar-width: 260px; /* Tăng nhẹ chiều rộng sidebar */
+  --font-family-base: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================================
+   RESET VÀ STYLE CƠ BẢN
+   ==================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--bg-light);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width); /* Tạo khoảng trống cho Sidebar */
+}
+
+/* ====================================
+   SIDEBAR STYLES (Cải thiện đáng kể)
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 1rem 0;
+  box-shadow: var(--shadow-medium); /* Đổ bóng mạnh hơn để nổi bật */
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: 1px solid var(--border-color); /* Viền mỏng bên phải */
+}
+
+.sidebar-title {
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 0 1.8rem 0.8rem; /* Tăng padding */
+  margin-top: 1.5rem; /* Giảm nhẹ khoảng cách trên */
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color); /* Viền mỏng */
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.9rem 1.8rem; /* Tăng padding */
+  text-decoration: none;
+  color: var(--text-light); /* Màu chữ mặc định hơi xám */
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-left-color 0.2s;
+  border-left: 5px solid transparent; /* Viền trái mặc định trong suốt */
+}
+
+.sidebar-link:hover {
+  background-color: rgba(74, 144, 226, 0.08); /* Nền hover nhẹ */
+  color: var(--primary-color); /* Chữ xanh khi hover */
+  border-left-color: var(--primary-color); /* Viền trái xanh khi hover */
+}
+
+.sidebar-link.active {
+  background-color: rgba(74, 144, 226, 0.15); /* Nền xanh nhạt khi active */
+  color: var(--primary-color); /* Chữ xanh đậm khi active */
+  border-left-color: var(--primary-color); /* Viền trái xanh đậm khi active */
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.3rem; /* Tăng kích thước icon */
+  margin-right: 1.2rem; /* Tăng khoảng cách */
+  line-height: 1; /* Căn chỉnh icon tốt hơn */
+}
+
+/* ====================================
+   NỘI DUNG TRANG (PAGE CONTENT) - Cải thiện
+   ==================================== */
+.admin-page-content {
+  padding: 2.5rem; /* Tăng padding tổng thể */
+  flex-grow: 1;
+  background-color: var(--bg-light); /* Nền tổng thể của content */
+}
+
+/* Style cho các trang con bên trong Outlet (ví dụ Dashboard) */
+.admin-page-content > div {
+  /* Áp dụng cho div trực tiếp bên trong main */
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 8px; /* Bo góc nhẹ */
+  box-shadow: var(--shadow-light); /* Đổ bóng nhẹ cho nội dung */
+  min-height: calc(
+    100vh - 120px - 5rem
+  ); /* Đảm bảo đủ chiều cao nếu ít content */
+  /* min-height: calc(100vh - var(--admin-header-height) - var(--admin-footer-height) - total-padding-y); */
+}

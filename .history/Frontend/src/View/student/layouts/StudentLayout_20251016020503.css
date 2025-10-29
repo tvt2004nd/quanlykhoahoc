@@ -1,0 +1,59 @@
+/* src/View/student/layouts/StudentLayout.css */
+/* Updated to match TeacherLayout structure and responsiveness */
+
+:root {
+  --student-secondary-bg: #ecf0f1; /* Light grey for overall background */
+  /* Re-use header/footer heights from StudentHeader/StudentFooter CSS files */
+}
+
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--student-secondary-bg);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.student-main-content {
+  flex-grow: 1; /* Allows main content to fill available space */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0; /* Remove internal padding, handled by page-content-wrapper */
+}
+
+/* Class to be applied to the top-level container of individual student pages */
+.student-page-content-wrapper {
+  /* Default padding for desktop */
+  /* This padding matches the header's effective content area, controlling its "width" */
+  padding: 40px 30px; /* Vertical padding + horizontal padding to match header/footer */
+  /* Compensation for fixed header height */
+  padding-top: calc(var(--student-header-desktop-height, 80px) + 40px);
+  background-color: #ffffff; /* White background for page content */
+  /* Ensure the content itself also respects a max-width and centers */
+  max-width: 1200px; /* Match the max-width of header and footer content */
+  margin: 0 auto; /* Center the content on the page */
+  min-height: calc(
+    100vh - var(--student-header-desktop-height, 80px) -
+      var(--student-footer-desktop-height, 80px)
+  ); /* Example: fill remaining space */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Responsive adjustments for padding-top to compensate for header */
+@media (max-width: 992px) {
+  .student-page-content-wrapper {
+    padding: 25px; /* Adjust horizontal padding for tablet */
+    padding-top: calc(var(--student-header-tablet-height, 120px) + 25px);
+    max-width: 900px; /* Adjust max-width for tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .student-page-content-wrapper {
+    padding: 20px 15px; /* Adjust horizontal padding for mobile */
+    padding-top: calc(var(--student-header-mobile-height, 55px) + 20px);
+    max-width: 768px; /* Adjust max-width for mobile */
+  }
+}

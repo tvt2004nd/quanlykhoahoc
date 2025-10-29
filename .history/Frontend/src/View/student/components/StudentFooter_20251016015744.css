@@ -1,0 +1,35 @@
+/* src/View/student/components/StudentFooter.css */
+
+.student-footer {
+  background-color: #343a40;
+  color: #ffffff;
+  padding: 25px 0; /* Đặt padding ngang về 0 */
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #495057;
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-content {
+  /* Để các thành phần bên trong footer có khoảng cách với mép */
+  padding-left: 40px;
+  padding-right: 40px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .student-footer {
+    padding: 20px 0; /* Footer vẫn không có padding ngang */
+  }
+  .footer-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}

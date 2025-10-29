@@ -1,0 +1,61 @@
+/* TeacherFooter.css */
+
+.teacher-footer {
+  position: fixed; /* Cố định footer */
+  bottom: 0;
+  left: 0;
+  width: 100%; /* Chiếm toàn bộ chiều rộng */
+  height: 60px; /* Chiều cao cố định */
+  background-color: #343a40; /* Màu nền tương tự header */
+  color: #e9ecef;
+  text-align: center;
+  padding: 10px 20px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); /* Đổ bóng phía trên */
+  z-index: 999; /* Đảm bảo footer nằm dưới header nhưng trên nội dung chính */
+  box-sizing: border-box; /* Đảm bảo padding không làm tăng chiều rộng */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.teacher-footer p {
+  margin: 3px 0; /* Giảm khoảng cách giữa các đoạn văn */
+  font-size: 0.9em;
+}
+
+.teacher-footer .brand {
+  font-weight: bold;
+  color: #007bff; /* Màu nổi bật cho tên thương hiệu */
+}
+
+.teacher-footer a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.teacher-footer a:hover {
+  color: #e9ecef;
+}
+
+/* --- Responsive Footer --- */
+@media (max-width: 768px) {
+  .teacher-footer {
+    height: 55px; /* Giảm chiều cao footer */
+    padding: 8px 15px;
+  }
+  .teacher-footer p {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 576px) {
+  .teacher-footer {
+    height: 50px;
+    padding: 5px 10px;
+  }
+  .teacher-footer p {
+    font-size: 0.8em;
+  }
+}

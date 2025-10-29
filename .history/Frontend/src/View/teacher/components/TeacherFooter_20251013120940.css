@@ -1,0 +1,27 @@
+/* TeacherFooter.css */
+.teacher-footer {
+  background-color: #1c1d1f; /* Nền tối như Udemy */
+  color: #fff;
+  padding: 20px 40px; /* Tăng padding */
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #3e4143; /* Đường kẻ phân cách */
+}
+
+.teacher-footer p {
+  margin: 5px 0;
+}
+
+.teacher-footer .brand {
+  font-weight: bold;
+  color: #a435f0; /* Màu tím */
+}
+
+.teacher-footer a {
+  color: #a435f0; /* Màu tím cho link */
+  text-decoration: none;
+}
+
+.teacher-footer a:hover {
+  text-decoration: underline;
+}

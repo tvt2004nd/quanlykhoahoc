@@ -1,0 +1,83 @@
+package com.example.backendAPI.service;
+
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Enrollments;
+import com.example.backendAPI.domain.Teachers;
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.CourseRepository;
+import com.example.backendAPI.repository.EnrollmentRepository;
+import com.example.backendAPI.repository.PaymentRepository;
+import com.example.backendAPI.repository.TeacherRepository;
+import com.example.backendAPI.repository.UserRepository;
+
+@Service
+public class DashboardService {
+    private  final  CourseRepository courseRepository;
+    private final UserRepository userRepository;
+    private final EnrollmentRepository enrollmentRepository;
+    private final PaymentRepository paymentRepository;
+    private final TeacherRepository teacherRepository;
+
+
+    public DashboardService(CourseRepository courseRepository, EnrollmentRepository enrRepository, PaymentRepository paymentRepository, TeacherRepository teacherRepository, UserRepository userRepository) {
+        this.courseRepository = courseRepository;
+        this.enrollmentRepository = enrRepository;
+        this.paymentRepository = paymentRepository;
+        this.teacherRepository = teacherRepository;
+        this.userRepository = userRepository;
+    }
+    public Users getUserLogined() {
+    Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    String username;
+
+    if (principal instanceof UserDetails) {
+        username = ((UserDetails) principal).getUsername();
+    } else {
+        username = principal.toString();
+    }
+
+    System.out.println("Principal: " + principal);
+    System.out.println("Username/email from principal: " + username);
+
+    Optional<Users> user = userRepository.findByEmail(username);
+    if (user.isEmpty()) {
+        throw new RuntimeException("User not found with email: " + username);
+    }
+    return user.get();
+}
+    public Long totalCourseOfTeacher(){
+        Users user=getUserLogined();
+        Teachers teacher = teacherRepository.findByUser_Id(user.getId())
+        .orElseThrow(() -> new RuntimeException("Không tìm thấy giáo viên cho user này"));
+        long totalCourse =courseRepository.countByTeacher_Id(teacher.getId());
+        return totalCourse;
+    }
+     public Map<Integer, Long> totalStudentRegisterMonthly() {
+         Users user=getUserLogined();
+        Teachers teacher = teacherRepository.findByUser_Id(user.getId());
+        List<Enrollments> enrollments =enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacher.getId(), "COMPLETED");
+
+        // Nhóm theo tháng
+        Map<Integer, Long> result = enrollments.stream()
+                .collect(Collectors.groupingBy(
+                        e -> e.getDate().toInstant().atZone(ZoneId.systemDefault()).getMonthValue(),
+                        Collectors.counting()
+                ));
+
+        // Đảm bảo có đủ 12 tháng (tháng không có = 0)
+        for (int i = 1; i <= 12; i++) {
+            result.putIfAbsent(i, 0L);
+        }
+
+        return result;
+    }
+}

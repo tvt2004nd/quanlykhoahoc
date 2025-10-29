@@ -1,0 +1,413 @@
+/* General Page Styling */
+.teacher-manager-page {
+  padding: 25px; /* Tăng padding tổng thể */
+  background-color: #f0f2f5;
+  min-height: calc(100vh - 64px);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Font chữ hiện đại hơn */
+  color: #333;
+}
+
+h1 {
+  color: #000000; /* Màu chữ đậm hơn */
+  margin-bottom: 30px; /* Tăng khoảng cách */
+  font-size: 2.8em; /* Kích thước lớn hơn */
+  text-align: center;
+  font-weight: 700; /* Đậm hơn */
+}
+
+/* Toolbar (Search and Add Button) */
+.teacher-manager-toolbar {
+  display: flex;
+  justify-content: space-between; /* Space out search and add button */
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 15px; /* Gap between items */
+}
+
+/* Search Bar */
+.teacher-manager-search-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px; /* Tăng padding */
+  border: 1px solid #e0e0e0; /* Border nhẹ nhàng */
+  border-radius: 8px; /* Bo tròn nhiều hơn */
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Đổ bóng rõ hơn */
+  max-width: 450px; /* Rộng hơn một chút */
+  flex-grow: 1; /* Allow it to grow */
+  transition: all 0.3s ease; /* Hiệu ứng chuyển động */
+}
+
+.teacher-manager-search-bar:focus-within {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.teacher-manager-search-bar input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  font-size: 16px;
+  color: #555;
+}
+
+.teacher-manager-search-icon {
+  color: #999;
+  margin-right: 10px; /* Tăng khoảng cách */
+  font-size: 18px; /* Icon lớn hơn */
+}
+
+/* Buttons */
+.teacher-manager-btn {
+  padding: 10px 18px; /* Tăng padding */
+  border: none;
+  border-radius: 5px; /* Bo tròn nhẹ */
+  cursor: pointer;
+  font-size: 15px; /* Kích thước font */
+  margin-right: 10px; /* Keep for general buttons, but pagination overrides */
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.teacher-manager-btn:last-child {
+  margin-right: 0;
+}
+
+.teacher-manager-btn-primary {
+  background-color: #1890ff;
+  color: white;
+}
+.teacher-manager-btn-primary:hover:not(:disabled) {
+  background-color: #40a9ff;
+  box-shadow: 0 4px 8px rgba(24, 144, 255, 0.2);
+}
+.teacher-manager-btn-primary:disabled {
+  background-color: #91d5ff;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.teacher-manager-btn-success {
+  background-color: #52c41a;
+  color: white;
+}
+.teacher-manager-btn-success:hover {
+  background-color: #73d13d;
+  box-shadow: 0 4px 8px rgba(82, 196, 26, 0.2);
+}
+
+.teacher-manager-btn-warning {
+  background-color: #faad14;
+  color: white;
+}
+.teacher-manager-btn-warning:hover {
+  background-color: #ffc53d;
+  box-shadow: 0 4px 8px rgba(250, 173, 20, 0.2);
+}
+
+.teacher-manager-btn-danger {
+  background-color: #ff4d4f;
+  color: white;
+}
+.teacher-manager-btn-danger:hover {
+  background-color: #ff7875;
+  box-shadow: 0 4px 8px rgba(255, 77, 79, 0.2);
+}
+
+.teacher-manager-btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+.teacher-manager-btn-secondary:hover:not(:disabled) {
+  background-color: #858e96;
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.2);
+}
+.teacher-manager-btn-secondary:disabled {
+  background-color: #c9c9c9;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Table Styling */
+.teacher-manager-table {
+  width: 100%;
+  border-collapse: separate; /* Để dùng border-radius trên table */
+  border-spacing: 0; /* Loại bỏ khoảng cách giữa các cell */
+  margin-top: 25px;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Đổ bóng mạnh hơn */
+  border-radius: 10px; /* Bo tròn nhiều hơn */
+  overflow: hidden; /* Đảm bảo border-radius hoạt động */
+}
+
+.teacher-manager-table th,
+.teacher-manager-table td {
+  border-bottom: 1px solid #f0f0f0; /* Border nhẹ nhàng hơn */
+  padding: 15px 20px; /* Tăng padding */
+  text-align: left;
+}
+
+.teacher-manager-table th {
+  background-color: #eaf7ff; /* Màu nền header nhẹ nhàng */
+  font-weight: 600;
+  color: #2c3e50;
+  text-transform: uppercase; /* Chữ hoa */
+  font-size: 14px;
+}
+
+.teacher-manager-table tbody tr:last-child td {
+  border-bottom: none; /* Loại bỏ border dưới cùng cho hàng cuối */
+}
+
+.teacher-manager-table tbody tr:hover {
+  background-color: #f5fafd; /* Hiệu ứng hover */
+}
+
+.teacher-manager-avatar {
+  width: 55px; /* Kích thước lớn hơn */
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0e0e0; /* Border nhẹ */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Group (for add/edit modal) */
+.teacher-manager-form-group {
+  margin-bottom: 20px;
+}
+
+.teacher-manager-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.teacher-manager-form-group input[type="text"],
+.teacher-manager-form-group input[type="email"],
+.teacher-manager-form-group input[type="date"],
+.teacher-manager-form-group input[type="password"],
+.teacher-manager-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #555;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Include padding in width */
+}
+
+.teacher-manager-form-group input:focus,
+.teacher-manager-form-group textarea:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  outline: none;
+}
+
+.teacher-manager-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.teacher-manager-avatar-preview {
+  margin-top: 15px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Overlay & Form Styling */
+.teacher-manager-alert-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Nền tối hơn */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px); /* Hiệu ứng làm mờ nền */
+}
+
+.teacher-manager-alert-form {
+  background-color: #fff;
+  padding: 35px 40px; /* Tăng padding */
+  border-radius: 12px; /* Bo tròn nhiều hơn */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); /* Đổ bóng mạnh */
+  width: 95%;
+  max-width: 600px; /* Max-width cho form */
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(0);
+  transition: all 0.3s ease-out;
+  animation: fadeInModal 0.3s ease-out;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teacher-manager-alert-form h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.teacher-manager-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px; /* Khoảng cách giữa các nút */
+  margin-top: 30px;
+}
+
+/* Pagination Styles */
+.teacher-manager-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.teacher-manager-pagination .teacher-manager-btn {
+  margin: 0; /* Override default margin-right */
+  min-width: 40px; /* Consistent width for page buttons */
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+
+.teacher-manager-pagination .teacher-manager-btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.teacher-manager-pagination .teacher-manager-btn-primary:hover:not(:disabled) {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.teacher-manager-per-page-select {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  margin-left: 15px;
+  cursor: pointer;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease;
+}
+
+.teacher-manager-per-page-select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-manager-page {
+    padding: 15px;
+  }
+  h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+  .teacher-manager-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .teacher-manager-search-bar {
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+  .teacher-manager-btn-primary {
+    width: 100%;
+    margin-right: 0;
+  }
+  .teacher-manager-table th,
+  .teacher-manager-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .teacher-manager-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  .teacher-manager-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-right: 5px;
+  }
+  .teacher-manager-alert-form {
+    padding: 25px;
+  }
+  .teacher-manager-alert-form h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .teacher-manager-pagination {
+    gap: 5px;
+    margin-top: 20px;
+  }
+  .teacher-manager-pagination .teacher-manager-btn {
+    min-width: 35px;
+    padding: 8px 10px;
+  }
+  .teacher-manager-per-page-select {
+    margin-left: 10px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .teacher-manager-alert-form {
+    padding: 20px;
+  }
+  .teacher-manager-alert-form h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  .teacher-manager-form-group label {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .teacher-manager-form-group input,
+  .teacher-manager-form-group textarea {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .teacher-manager-avatar-preview {
+    width: 80px;
+    height: 80px;
+  }
+  .teacher-manager-form-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .teacher-manager-form-buttons button {
+    width: 100%;
+    margin-right: 0;
+  }
+}

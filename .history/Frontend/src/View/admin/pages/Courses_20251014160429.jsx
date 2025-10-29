@@ -1,0 +1,164 @@
+import React, { useEffect, useState, useCallback } from "react";
+import { apiFetch } from "../../utils/api.js";
+import Swal from "sweetalert2";
+import { Link } from "react-router-dom"; // Import Link for navigation
+import "./CoursesAdmin.css"; // We'll create this CSS file
+
+function CoursesAdmin() {
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchAllCourses = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      // Using the existing endpoint, assuming it returns the list for admin with proper auth
+      const data = await apiFetch("/admin/courses"); // This endpoint should return List<Courses>
+      // The current backend endpoint returns 'ResponseEntity<String>' so it needs adjustment
+      // For now, I'll simulate or assume it returns JSON if successful.
+      // If it only returns a string, your backend API for /admin/courses needs to be adjusted
+      // to return a List<Courses> instead of just a String.
+      // Assuming 'data' is an array of courses or an object containing 'courses'
+      setCourses(data.courses || data); // Adjust based on actual backend response structure
+      Swal.fire({
+        title: "Thành công!",
+        text: "Đã tải danh sách khóa học admin.",
+        icon: "success",
+        confirmButtonColor: "#5624d0",
+        timer: 1500,
+        timerProgressBar: true,
+        showConfirmButton: false,
+      });
+    } catch (err) {
+      console.error("Lỗi khi tải danh sách khóa học cho Admin:", err);
+      setError(err.message || "Không thể tải danh sách khóa học.");
+      Swal.fire({
+        title: "Lỗi!",
+        text: err.message || "Không thể tải danh sách khóa học.",
+        icon: "error",
+        confirmButtonColor: "#e63757",
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchAllCourses();
+  }, [fetchAllCourses]);
+
+  const handleDeleteCourse = async (courseId, courseName) => {
+    Swal.fire({
+      title: "Bạn có chắc chắn muốn xóa?",
+      text: `Bạn sắp xóa khóa học "${courseName}". Thao tác này không thể hoàn tác!`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Vâng, xóa nó!",
+      cancelButtonText: "Hủy bỏ",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await apiFetch(`/teacher/course/${courseId}`, {
+            method: "DELETE",
+          });
+          Swal.fire({
+            title: "Đã xóa!",
+            text: `Khóa học "${courseName}" đã được xóa thành công.`,
+            icon: "success",
+            confirmButtonColor: "#5624d0",
+          });
+          fetchAllCourses(); // Re-fetch the list to update UI
+        } catch (err) {
+          console.error("Lỗi khi xóa khóa học:", err);
+          Swal.fire({
+            title: "Lỗi!",
+            text: err.message || "Không thể xóa khóa học. Vui lòng thử lại.",
+            icon: "error",
+            confirmButtonColor: "#e63757",
+          });
+        }
+      }
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="admin-courses-container loading-state">
+        <div className="spinner"></div>
+        <p>Đang tải danh sách khóa học...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="admin-courses-container error-state">
+        Lỗi: {error}. Vui lòng thử lại.
+      </div>
+    );
+  }
+
+  return (
+    <div className="admin-courses-container">
+      <h1>Quản lý Khóa học (Admin)</h1>
+      {courses.length === 0 ? (
+        <p className="no-courses-message">
+          Hiện chưa có khóa học nào trong hệ thống.
+        </p>
+      ) : (
+        <div className="courses-grid">
+          {courses.map((course) => (
+            <div className="course-card" key={course.id}>
+              {course.imageUrl ? (
+                <img
+                  src={`http://localhost:8080${course.imageUrl}`}
+                  alt={course.name}
+                  className="course-card-image"
+                />
+              ) : (
+                <div className="course-card-image-placeholder">
+                  Không có ảnh
+                </div>
+              )}
+              <div className="course-card-content">
+                <h3 className="course-card-title">{course.name}</h3>
+                <p className="course-card-description">
+                  {course.description.length > 100
+                    ? course.description.substring(0, 100) + "..."
+                    : course.description}
+                </p>
+                <div className="course-card-details">
+                  <span className="course-card-price">
+                    Giá: {course.price?.toLocaleString("vi-VN")} VNĐ
+                  </span>
+                  <span className="course-card-category">
+                    Danh mục: {course.category}
+                  </span>
+                </div>
+                <div className="course-card-actions">
+                  <Link
+                    to={`/admin/courses/${course.id}/lessons`}
+                    className="btn-view-details"
+                  >
+                    Xem Chi tiết
+                  </Link>
+                  <button
+                    className="btn-delete-course"
+                    onClick={() => handleDeleteCourse(course.id, course.name)}
+                  >
+                    Xóa Khóa học
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default CoursesAdmin;

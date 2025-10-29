@@ -1,0 +1,100 @@
+/* src/View/student/components/StudentFooter.css */
+/* Updated to align with TeacherFooter and modern aesthetics */
+
+:root {
+  --student-footer-bg: #2c3e50; /* Darker blue-grey for a modern, calm feel */
+  --student-footer-text: #ecf0f1; /* Light grey for good contrast */
+  --student-footer-link: #ffffff; /* White links */
+  --student-footer-link-hover: #1abc9c; /* A fresh green for hover */
+
+  /* Define footer heights for layout compensation, if needed (though not fixed) */
+  --student-footer-desktop-height: 80px; /* Example height */
+  --student-footer-tablet-height: 70px; /* Example height */
+  --student-footer-mobile-height: 100px; /* Example height (might increase with stacked links) */
+}
+
+.student-footer {
+  background-color: var(--student-footer-bg);
+  color: var(--student-footer-text);
+  /* The padding will define the actual "width" of the content by pushing in from the edges */
+  padding: 25px 30px; /* Consistent with TeacherFooter - this padding controls inner content */
+  text-align: center;
+  font-size: 0.9rem; /* Consistent font size */
+  border-top: 1px solid #34495e; /* Slightly lighter border for subtle separation */
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* Ensure it spans full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+  margin-top: auto; /* Pushes footer to the bottom */
+}
+
+.footer-content {
+  /* No need for extra padding here, main padding on .student-footer handles it */
+  margin: 0 auto; /* Center content within footer */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  /* Max width for footer content to align with header/main content */
+  max-width: 1200px; /* Example max width, adjust to match your header's effective content width */
+  width: 100%; /* Ensure it takes full width up to max-width */
+}
+
+.student-footer p {
+  margin: 2px 0; /* Reduced margin for a compact look */
+  line-height: 1.4;
+}
+
+.student-footer a {
+  color: var(--student-footer-link);
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+  margin: 0 10px; /* Space between links */
+}
+
+.student-footer a:hover {
+  color: var(--student-footer-link-hover);
+  text-decoration: underline;
+}
+
+.footer-links {
+  display: flex; /* Arrange links horizontally */
+  gap: 15px; /* Space between the footer links */
+  margin-top: 5px; /* Small space above links */
+}
+
+/* Responsive adjustments for footer */
+@media (max-width: 900px) {
+  .student-footer {
+    padding: 20px 25px;
+  }
+  .student-footer p {
+    font-size: 0.88rem;
+  }
+  .footer-content {
+    max-width: 900px; /* Adjust max-width for tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .student-footer {
+    padding: 15px 15px;
+  }
+  .student-footer p {
+    font-size: 0.8rem;
+  }
+  .footer-links {
+    flex-direction: column; /* Stack links vertically on mobile */
+    gap: 5px;
+  }
+  .student-footer a {
+    margin: 0; /* Remove horizontal margin when stacked */
+  }
+  .footer-content {
+    max-width: 768px; /* Adjust max-width for mobile */
+  }
+}

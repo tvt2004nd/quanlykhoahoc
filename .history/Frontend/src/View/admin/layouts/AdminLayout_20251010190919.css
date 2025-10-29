@@ -1,0 +1,352 @@
+/* AdminLayout.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-color: #4a69bd; /* A vibrant blue */
+  --secondary-color: #839cbc; /* Lighter blue for accents */
+  --text-color-dark: #333333;
+  --text-color-light: #f4f7f6;
+  --background-light: #f9fbfd;
+  --card-background: #ffffff;
+  --border-color: #e2e8f0;
+  --sidebar-width: 250px;
+  --sidebar-collapsed-width: 70px;
+  --header-height: 60px;
+  --footer-height: 60px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%; /* Ensure html, body, and root take full width */
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+  color: var(--text-color-dark);
+}
+
+.admin-layout-root {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw; /* Use 100vw to explicitly take full viewport width */
+  background-color: var(--background-light);
+  box-sizing: border-box; /* Crucial for full width without horizontal scroll if padding exists */
+}
+
+/* AdminSidebar.js */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background-color: #2c3e50;
+  color: var(--text-color-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: width 0.3s ease, min-width 0.3s ease;
+  position: fixed; /* Changed to fixed to be truly at the absolute left edge */
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1001;
+  overflow-y: auto;
+  box-sizing: border-box; /* Ensures padding is included in the fixed width */
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0 25px 15px;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 25px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  margin-bottom: 5px;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-light);
+}
+
+.sidebar-link.active {
+  background-color: var(--primary-color);
+  color: var(--text-color-light);
+  border-left: 4px solid var(--secondary-color);
+  padding-left: 21px;
+}
+
+.link-icon {
+  font-size: 1.2rem;
+  margin-right: 15px;
+  width: 25px;
+  text-align: center;
+}
+
+.link-text {
+  flex-grow: 1;
+}
+
+.sidebar-footer {
+  padding: 20px 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #e74c3c;
+  color: var(--text-color-light);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #c0392b;
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 10px;
+  font-size: 1.1rem;
+}
+
+/* AdminLayout.js */
+.admin-main-content {
+  flex-grow: 1; /* This makes it take all remaining space */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-light);
+  margin-left: var(
+    --sidebar-width
+  ); /* Crucial: Push content right to clear fixed sidebar */
+  width: calc(
+    100% - var(--sidebar-width)
+  ); /* Ensure it fills remaining width */
+  box-sizing: border-box; /* Include padding in width */
+}
+
+.header-container {
+  width: 100%;
+  background-color: var(--card-background);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.admin-page-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: var(--background-light);
+  min-height: calc(
+    100vh - var(--header-height) - var(--footer-height)
+  ); /* Ensure content area pushes footer down */
+  box-sizing: border-box;
+}
+
+.footer-container {
+  width: 100%;
+  background-color: var(--card-background);
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  bottom: 0;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+/* General card styling for dashboard content */
+.card {
+  background-color: var(--card-background);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color-dark);
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Responsive Adjustments --- */
+
+/* Small screens (e.g., mobile phones) - Sidebar becomes overlay or toggled */
+@media (max-width: 992px) {
+  .admin-layout-root {
+    flex-direction: column;
+    /* When sidebar is static (not fixed), we don't need margin-left on main content */
+    /* Adjust width to 100% */
+  }
+
+  .admin-sidebar {
+    width: 100%; /* Sidebar takes full width */
+    height: auto; /* Adjust height based on content */
+    position: static; /* No longer fixed for mobile, stacks above content */
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .sidebar-link {
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-left: none;
+    border-radius: 5px;
+  }
+
+  .sidebar-link.active {
+    border-left: none;
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+
+  .link-text {
+    display: none;
+  }
+
+  .link-icon {
+    margin-right: 0;
+  }
+
+  .sidebar-footer {
+    border-top: none;
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  .logout-btn-sidebar {
+    width: auto;
+    margin: 0 auto;
+  }
+
+  .admin-main-content {
+    margin-left: 0; /* Remove fixed margin for main content */
+    width: 100%; /* Take full width below the static sidebar */
+  }
+
+  .admin-page-content {
+    padding: 20px;
+  }
+
+  .admin-header,
+  .admin-footer {
+    padding: 10px 20px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+}
+
+/* Medium screens (e.g., tablets) */
+@media (min-width: 768px) and (max-width: 992px) {
+  .admin-sidebar {
+    width: var(--sidebar-collapsed-width);
+    min-width: var(--sidebar-collapsed-width);
+    padding: 15px 0;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .link-text {
+    display: none;
+  }
+
+  .link-icon {
+    margin-right: 0;
+  }
+
+  .sidebar-link.active {
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 0;
+  }
+
+  .logout-btn-sidebar {
+    width: auto;
+    padding: 10px;
+    margin: 0 auto;
+  }
+
+  .logout-btn-sidebar .icon {
+    margin-right: 0;
+  }
+
+  .logout-btn-sidebar .link-text {
+    display: none;
+  }
+
+  .admin-main-content {
+    margin-left: var(
+      --sidebar-collapsed-width
+    ); /* Push content right to clear collapsed sidebar */
+    width: calc(
+      100% - var(--sidebar-collapsed-width)
+    ); /* Fill remaining space */
+  }
+}
+
+/* Large screens (desktop) - original layout */
+/* No special rules needed here, as the default behavior now achieves full screen */
+@media (min-width: 993px) {
+  /* Ensure main content margin-left matches the full sidebar width */
+  .admin-main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+  }
+}

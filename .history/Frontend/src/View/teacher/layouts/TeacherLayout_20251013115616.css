@@ -1,0 +1,28 @@
+/* TeacherLayout.css */
+
+/* Base layout for the entire application */
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures layout takes full viewport height */
+  background-color: #f0f2f5; /* A very light, modern background color */
+  font-family: "Inter", sans-serif; /* Modern, clean font for consistency */
+  color: #333; /* Default text color */
+}
+
+/* Main content area where pages are rendered */
+.teacher-main-content {
+  flex-grow: 1; /* Allows this section to expand and fill available vertical space */
+  padding: 0; /* Remove padding here to allow content inside to stretch full width */
+  overflow-y: auto; /* Enables scrolling within the main content if needed */
+  width: 100%; /* Ensures it always takes 100% of the parent's width */
+  box-sizing: border-box; /* Include padding in width calculation if added later */
+  /* For Udemy-like full-width sections, individual components will manage their internal max-width */
+}
+
+/* Responsive adjustments for overall layout (less critical now with full-width main) */
+@media (max-width: 768px) {
+  .teacher-main-content {
+    /* No specific padding adjustment here; components will handle their own */
+  }
+}

@@ -1,0 +1,37 @@
+/* src/View/student/layouts/StudentLayout.css */
+
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa; /* Có thể đổi màu nền này nếu muốn nội dung chính cũng màu đó */
+  margin: 0; /* Đảm bảo không có margin trên body/html */
+  padding: 0; /* Đảm bảo không có padding trên body/html */
+  overflow-x: hidden; /* Ngăn chặn scroll ngang nếu có lỗi */
+}
+
+.student-main-content {
+  flex: 1;
+  padding: 0; /* Đặt padding ngang về 0 */
+  padding-top: 20px; /* Vẫn giữ padding trên dưới để nội dung không bị dính */
+  padding-bottom: 20px;
+  background-color: #ffffff; /* Nền trắng cho nội dung */
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .student-main-content {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-main-content {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}

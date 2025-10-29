@@ -1,0 +1,80 @@
+.teachers-page {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.teacher-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7f7f9;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.teacher-form input[type="text"],
+.teacher-form input[type="email"],
+.teacher-form input[type="password"],
+.teacher-form input[type="tel"],
+.teacher-form input[type="date"] {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.teacher-form button {
+  align-self: flex-end;
+  background: #6a5acd;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.teacher-form button:hover {
+  background: #7b68ee;
+}
+
+.avatar-preview img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.teacher-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.teacher-table th,
+.teacher-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+.teacher-avatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}

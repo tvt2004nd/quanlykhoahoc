@@ -1,0 +1,61 @@
+package com.example.backendAPI.controller;
+
+import java.util.List;
+
+import org.eclipse.angus.mail.iap.Response;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.backendAPI.domain.Promotions;
+import com.example.backendAPI.service.PromotionService;
+
+import org.springframework.web.bind.annotation.RequestParam;
+
+
+
+
+
+@RestController
+public class PromotionController {
+    private final PromotionService promotionService;
+    public PromotionController(PromotionService promotionService){
+        this.promotionService=promotionService;
+    }
+
+    @PostMapping("/teacher/add/promotion/course/{courseId}")
+    public ResponseEntity <?> createPromotionForCourse(@RequestBody Promotions promotion ,@PathVariable Integer courseId) {
+        promotionService.createPromotion(promotion, courseId);
+        
+        return  ResponseEntity.ok().body("thêm thành công khuyến mãi");
+    }
+    @PostMapping("/teacher/update/promotion/{prId}")
+    public ResponseEntity <?> updatepromotion(@RequestBody Promotions promotion ,@PathVariable Integer prId) {
+        promotionService.updatePromotion(promotion, prId);
+        
+        return ResponseEntity.ok().body("chỉnh sửa thành công");
+    }
+    @PostMapping("/teacher/delete/promotion/{prId}")
+    public ResponseEntity<?> deletePromotion(@PathVariable Integer prId) {
+        promotionService.deletePromotion(prId);
+        
+        return ResponseEntity.ok().body("Xóa thành công");
+    }
+    @GetMapping("/teacher/promotions") 
+    public ResponseEntity<List<Promotions>> getMyPromotions() {
+        List<Promotions> promotions = promotionService.getPromotionsByLoggedInTeacher();
+        return ResponseEntity.ok().body(promotions);
+    }
+    @GetMapping("/teacher/promotion/{id}/course")
+    public ResponseEntity<String>(@PathVariable Integer id) {
+
+        String nameCourse=promotionService.getCourseNameByPromotion(id);
+        return  ResponseEntity.ok().body(nameCourse);
+    }
+    
+    
+    
+}

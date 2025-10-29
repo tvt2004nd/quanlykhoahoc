@@ -1,0 +1,350 @@
+/* Students.css */
+
+.student-management {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: calc(
+    100vh - 60px
+  ); /* Adjust based on your header/footer height */
+}
+
+.student-management h1 {
+  color: #343a40;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.search-bar input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+.loading-message,
+.error-message,
+.no-data {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.1em;
+  color: #6c757d;
+}
+
+.error-message {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden; /* Ensures rounded corners are applied to content */
+}
+
+.student-table th,
+.student-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: middle; /* Align content vertically */
+}
+
+.student-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+.student-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.student-avatar-cell {
+  width: 60px; /* Cố định chiều rộng cột avatar */
+}
+
+.student-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ced4da;
+}
+
+.no-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  font-size: 1.5em; /* Kích thước icon hoặc chữ cái đầu */
+  border: 1px solid #ced4da;
+}
+/* For Font Awesome icon if you use it */
+/* .no-avatar i {
+    font-size: 1.8em;
+} */
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  margin-right: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-detail {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-detail:hover {
+  background-color: #138496;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c82333;
+}
+
+.btn-close {
+  background-color: #6c757d;
+  color: white;
+  margin-top: 20px;
+  float: right; /* Đẩy nút đóng sang phải */
+}
+
+.btn-close:hover {
+  background-color: #5a6268;
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.student-detail-modal h2 {
+  color: #007bff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.detail-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #007bff;
+  margin-bottom: 10px;
+}
+
+.detail-header h3 {
+  margin: 0;
+  color: #343a40;
+  font-size: 1.8em;
+}
+
+.detail-item {
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  color: #495057;
+  display: flex;
+  gap: 10px;
+}
+
+.detail-item strong {
+  color: #343a40;
+  min-width: 100px; /* Giúp căn chỉnh các label */
+}
+
+/* Pagination styles */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+  padding-bottom: 20px;
+}
+
+.pagination .page-item {
+  background-color: #e9ecef;
+  color: #495057;
+  border: 1px solid #dee2e6;
+  padding: 8px 15px;
+  margin: 0 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination .page-item:hover:not(.active) {
+  background-color: #d6d8db;
+}
+
+.pagination .page-item.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  cursor: default;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .student-management {
+    padding: 10px;
+  }
+
+  .search-bar input {
+    max-width: 100%;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 8px 10px;
+    font-size: 0.85em;
+  }
+
+  .btn {
+    padding: 6px 8px;
+    margin-right: 5px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .detail-header h3 {
+    font-size: 1.5em;
+  }
+
+  .detail-item {
+    font-size: 1em;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .detail-item strong {
+    min-width: unset;
+    margin-bottom: 5px;
+  }
+}
+
+@media (max-width: 576px) {
+  .student-table thead {
+    display: none; /* Hide table headers on small screens */
+  }
+
+  .student-table,
+  .student-table tbody,
+  .student-table tr,
+  .student-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .student-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+
+  .student-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border: none;
+  }
+
+  .student-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: calc(50% - 20px);
+    text-align: left;
+    font-weight: bold;
+    color: #343a40;
+  }
+
+  /* Specific labels for each column */
+  .student-table td:nth-of-type(1)::before {
+    content: "ID:";
+  }
+  .student-table td:nth-of-type(2)::before {
+    content: "Ảnh:";
+  }
+  .student-table td:nth-of-type(3)::before {
+    content: "Tên:";
+  }
+  .student-table td:nth-of-type(4)::before {
+    content: "Email:";
+  }
+  .student-table td:nth-of-type(5)::before {
+    content: "SĐT:";
+  }
+  .student-table td:nth-of-type(6)::before {
+    content: "Hành động:";
+  }
+
+  .student-table .student-avatar-cell {
+    text-align: right; /* Adjust avatar alignment on small screens */
+  }
+}

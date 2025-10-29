@@ -1,0 +1,32 @@
+package com.example.backendAPI.service;
+
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.UserRepository;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+    public  void  createUser(Users user) {
+        userRepository.save(user);
+    }
+    public Users getUserById(int id) {
+        return userRepository.findById(id).orElse(null);
+    }
+    public void deleteUser(int id) {
+        userRepository.deleteById(id);
+    }
+    public void updateUser(Users user) {
+        Users userold = userRepository.findById(user.getId()).orElse(null);
+        if(userold != null) {
+            userold.setName(user.getName());
+            userold.setPassword(user.getPassword());
+            userold.setEmail(user.getEmail());
+            userRepository.save(userold);
+        }
+    }
+}

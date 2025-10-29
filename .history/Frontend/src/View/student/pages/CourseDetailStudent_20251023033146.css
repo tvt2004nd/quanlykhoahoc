@@ -1,0 +1,865 @@
+/* General Course Detail Wrapper */
+.std-course-detail-wrapper {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Hero Section */
+.std-hero-section {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.std-hero-title {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.std-hero-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.std-search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.std-search-bar input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #333;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.std-search-bar input::placeholder {
+  color: #888;
+}
+
+.std-search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+  background-color: #fff;
+}
+
+.std-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 1rem;
+}
+
+/* Main Content Grid */
+.std-course-detail-container {
+  max-width: 1300px;
+  margin: 0 auto 50px auto;
+  padding: 0 20px;
+}
+
+.std-lessons-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@media (min-width: 992px) {
+  .std-lessons-content-grid {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+/* Sidebar Styles */
+.std-lessons-sidebar {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  position: sticky;
+  top: 30px; /* Adjust as needed */
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.std-course-info-card {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.std-course-info-card h3 {
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.std-course-sidebar-description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.std-course-subtitle {
+  font-size: 0.9rem;
+  color: #777;
+  display: flex;
+  align-items: center;
+}
+
+.std-course-subtitle i {
+  margin-right: 8px;
+  color: #2575fc;
+}
+
+.std-lesson-list-card-header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.std-lesson-list-card-header h4 {
+  font-size: 1.25rem;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+}
+
+.std-lesson-list-card-header h4 i {
+  margin-right: 10px;
+  color: #2575fc;
+}
+
+.std-no-lessons-message {
+  font-style: italic;
+  color: #777;
+  padding: 15px 0;
+  text-align: center;
+}
+
+.std-lesson-items-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.std-lesson-item-nav {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 5px solid transparent;
+}
+
+.std-lesson-item-nav:hover {
+  background-color: #e9ecef;
+  border-left-color: #a8dadc;
+}
+
+.std-lesson-item-nav.active {
+  background-color: #e0f2f7;
+  border-left-color: #2a9d8f; /* Highlight color */
+  font-weight: bold;
+  color: #2a9d8f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.std-lesson-title-clickable {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.std-lesson-item-nav.active .std-lesson-title-clickable {
+  color: #2a9d8f;
+}
+
+.std-lesson-title-clickable i {
+  color: #6c757d;
+}
+
+.std-lesson-item-nav.active .std-lesson-title-clickable i {
+  color: #2a9d8f;
+}
+
+/* Main Content Area */
+.std-lessons-main-content {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+}
+
+.std-video-player-section h2 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.std-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 30px;
+  background-color: #000;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.std-lesson-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+.std-no-video-message,
+.std-no-lesson-selected {
+  text-align: center;
+  padding: 40px;
+  background-color: #f0f4f7;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.std-no-video-message h2,
+.std-no-lesson-selected h2 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.std-no-video-message p,
+.std-no-lesson-selected p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.std-no-video-message img,
+.std-no-lesson-selected img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Comments Section */
+.std-comments-section {
+  margin-top: 40px;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
+
+.std-comments-section .std-section-title {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+}
+
+.std-comments-section .std-section-title i {
+  margin-right: 12px;
+  color: #e63757;
+}
+
+.std-course-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background-color: #f7f7f7;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.std-average-rating-display {
+  display: flex;
+  align-items: center;
+  font-size: 1.8rem;
+  color: #e63757;
+  font-weight: bold;
+}
+
+.std-rating-value {
+  margin-right: 10px;
+}
+
+.std-average-rating-stars-display .std-star {
+  font-size: 1.5rem; /* Larger stars for average rating */
+  color: #e63757; /* Filled color for average */
+  margin-right: 2px;
+  position: relative;
+  display: inline-block;
+  overflow: hidden; /* For half stars */
+}
+
+/* CSS for half star in average rating */
+.std-average-rating-stars-display .std-half-star {
+  width: 0.5em; /* Half of the star character width */
+  direction: ltr; /* Ensure text direction is left-to-right */
+}
+.std-average-rating-stars-display .std-empty-star {
+  color: #ccc;
+}
+
+.std-total-comments-display {
+  font-size: 1.1rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+}
+
+.std-total-comments-display i {
+  margin-right: 10px;
+  color: #6c757d;
+}
+
+/* Add Comment Form */
+.std-add-comment-form {
+  background-color: #fdfdfd;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.std-add-comment-title {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.std-comment-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  min-height: 100px;
+  margin-bottom: 15px;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.std-comment-textarea:focus {
+  outline: none;
+  border-color: #2575fc;
+  box-shadow: 0 0 0 2px rgba(37, 117, 252, 0.2);
+}
+
+.std-comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 15px;
+}
+
+.std-rated-message {
+  font-size: 0.95rem;
+  color: #777;
+  font-style: italic;
+  flex-grow: 1;
+}
+
+/* Comment Item Styles (similar to LessonAdmin) */
+.std-comment-list {
+  margin-top: 20px;
+}
+
+.std-comment-item {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.std-reply-nested {
+  margin-left: 50px; /* Indent replies */
+  border-left: 3px solid #e6f0ff; /* Visual cue for replies */
+  padding-left: 20px;
+  background-color: #fcfdff;
+}
+
+.std-comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.std-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.std-comment-info {
+  flex-grow: 1;
+}
+
+.std-comment-user {
+  font-weight: bold;
+  color: #333;
+  margin-right: 8px;
+}
+
+.std-comment-date {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.std-comment-rating {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.std-comment-rating .star {
+  font-size: 1rem;
+  color: #ffc107; /* Gold color for stars */
+}
+.std-comment-rating .empty-star {
+  color: #ccc;
+}
+
+.std-comment-content {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+/* Comment Actions Menu (for edit/delete) */
+.std-comment-actions-menu {
+  position: relative;
+  margin-left: auto; /* Push to the right */
+}
+
+.std-menu-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #888;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.std-menu-toggle-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.std-actions-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.std-action-item {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+.std-action-item:hover {
+  background-color: #f5f5f5;
+}
+
+.std-action-item i {
+  margin-right: 8px;
+  color: #6c757d;
+}
+
+.std-action-delete {
+  color: #dc3545;
+}
+.std-action-delete i {
+  color: #dc3545;
+}
+
+/* Edit Comment Form */
+.std-edit-comment-form {
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.std-edit-comment-form .std-comment-textarea {
+  min-height: 80px;
+  margin-bottom: 10px;
+}
+
+.std-edit-rating-input {
+  margin-bottom: 10px;
+}
+
+.std-edit-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Reply Form */
+.std-comment-actions-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.std-btn-reply,
+.std-btn-view-replies {
+  background: none;
+  border: none;
+  color: #2575fc;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.std-btn-reply i,
+.std-btn-view-replies i {
+  margin-right: 5px;
+}
+
+.std-btn-reply:hover,
+.std-btn-view-replies:hover {
+  background-color: #e0f2f7;
+}
+
+.std-add-reply-form {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f7f9fc;
+  border-radius: 6px;
+  border: 1px solid #e0e6ec;
+}
+
+.std-add-reply-form .std-comment-textarea {
+  min-height: 60px;
+  margin-bottom: 10px;
+}
+
+.std-reply-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Replies List Styling */
+.std-comment-replies-list {
+  margin-top: 20px;
+  padding-left: 20px;
+  border-left: 2px solid #f0f0f0; /* Visual indention for replies section */
+}
+
+/* Show more/Hide replies buttons */
+.std-show-more-replies-button,
+.std-hide-replies-button {
+  background-color: #e0f2f7;
+  color: #2575fc;
+  border: 1px solid #a8dadc;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  width: fit-content;
+  margin: 15px 0 0 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.std-show-more-replies-button:hover,
+.std-hide-replies-button:hover {
+  background-color: #d1ecf1;
+  transform: translateY(-1px);
+}
+
+/* "Show More Comments" button at the bottom of the main comment list */
+.std-show-more-comments-button {
+  background-color: #2575fc;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0 auto;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.std-show-more-comments-button:hover {
+  background-color: #1a5ac5;
+  transform: translateY(-2px);
+}
+
+/* Empty State Messages */
+.std-no-comments-message {
+  text-align: center;
+  padding: 40px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  color: #777;
+  margin-top: 30px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.std-no-comments-message i {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.std-no-comments-message p {
+  font-size: 1.1rem;
+}
+
+/* Utility buttons */
+.std-btn-primary {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.std-btn-primary:hover {
+  background-color: #218838;
+}
+
+.std-btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.std-btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.std-btn-small {
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+
+/* Loading and Error States */
+.std-loading-state,
+.std-error-state,
+.std-no-data-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  text-align: center;
+  padding: 20px;
+  background-color: #f0f4f7;
+}
+
+.std-loading-spinner i {
+  color: #2575fc;
+  margin-bottom: 20px;
+}
+
+.std-loading-spinner p {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.std-error-message-box,
+.std-no-data-message {
+  background-color: #fff;
+  border: 1px solid #ffcc00;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+  max-width: 600px;
+}
+
+.std-error-message-box i,
+.std-no-data-message i {
+  color: #ffc107;
+  margin-bottom: 20px;
+}
+
+.std-error-message-box p,
+.std-no-data-message p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .std-hero-title {
+    font-size: 2.2rem;
+  }
+  .std-hero-subtitle {
+    font-size: 1.1rem;
+  }
+  .std-lessons-main-content {
+    padding: 20px;
+  }
+  .std-lessons-sidebar {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+  .std-reply-nested {
+    margin-left: 20px;
+    padding-left: 10px;
+  }
+  .std-course-rating-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .std-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .std-comment-form-footer .std-btn-primary {
+    width: 100%;
+  }
+  .std-add-comment-form .std-rating-input {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .std-hero-title {
+    font-size: 1.8rem;
+  }
+  .std-hero-subtitle {
+    font-size: 1rem;
+  }
+  .std-lessons-main-content h2,
+  .std-comments-section .std-section-title {
+    font-size: 1.5rem;
+  }
+  .std-comment-item {
+    padding: 15px;
+  }
+  .std-comment-header {
+    flex-wrap: wrap;
+  }
+  .std-comment-actions-menu {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .std-actions-dropdown {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* Custom Star Rating using unicode characters */
+.std-rating-input .star,
+.std-comment-rating .star {
+  font-size: 1.3rem; /* Adjusted for consistency */
+  color: #ffc107; /* Gold color for filled stars */
+  display: inline-block;
+  line-height: 1;
+}
+
+.std-rating-input .empty-star,
+.std-comment-rating .empty-star {
+  color: #ccc; /* Grey for empty stars */
+}
+
+/* Half star for average rating display */
+.std-average-rating-stars-display .std-star {
+  font-size: 1.5rem;
+  position: relative;
+  display: inline-block;
+  color: #ffc107; /* Default filled color */
+}
+
+.std-average-rating-stars-display .std-empty-star {
+  color: #ccc;
+}
+
+.std-average-rating-stars-display .std-half-star::before {
+  content: "★"; /* Full star character */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%; /* Only show half of the star */
+  overflow: hidden;
+  color: #ffc107; /* Filled color */
+}
+
+.std-average-rating-stars-display .std-half-star {
+  content: "☆"; /* Empty star character */
+  color: #ccc; /* Empty color */
+}

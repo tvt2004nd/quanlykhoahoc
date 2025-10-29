@@ -1,0 +1,1388 @@
+/* Biến màu sắc và kích thước */
+:root {
+  --primary: #5624d0; /* Màu chính (tím đậm) */
+  --primary-dark: #401b9c; /* Màu tím đậm hơn */
+  --accent: #a435f0; /* Màu nhấn (tím nhạt hơn) */
+  --secondary-bg: #f7f9fa; /* Màu nền phụ */
+  --card-bg: #fff; /* Màu nền thẻ khóa học */
+  --border-radius-lg: 14px; /* Bo góc lớn */
+  --border-radius-md: 10px; /* Bo góc trung bình */
+  --border-radius-sm: 8px; /* Bo góc nhỏ */
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02); /* Đổ bóng nhẹ */
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13); /* Đổ bóng khi hover */
+  --delete-color: #e63757; /* Màu đỏ cho hành động xóa/reset */
+  --delete-hover-color: #c70039; /* Màu đỏ đậm hơn khi hover */
+  --text-dark: #333; /* Màu chữ đậm */
+  --text-medium: #636376; /* Màu chữ trung bình */
+  --text-light: #888; /* Màu chữ nhạt */
+  --input-border: #d1d7dc; /* Màu viền input */
+  --input-focus-border: var(--primary); /* Màu viền input khi focus */
+  --input-bg: #fdfdfd; /* Màu nền input */
+  --promo-badge-bg: #ff5e5e; /* Màu đỏ cho badge giảm giá */
+  --promo-badge-shadow: 0 1px 8px rgba(0, 0, 0, 0.15); /* Đổ bóng cho badge giảm giá */
+  --discount-text-color: #e63757; /* Màu chữ giá ưu đãi (đỏ) */
+  --original-price-color: #888; /* Màu chữ giá gốc (xám) */
+  --full-price-color: var(--primary-dark); /* Màu chữ giá đầy đủ */
+
+  /* Màu mới cho Header của Course Card (theo ảnh mẫu) */
+  --card-header-bg: transparent; /* Màu nền header card tối (trong suốt) */
+  --card-header-text: #666; /* Màu chữ header card */
+  /* REMOVED: --bestseller-bg: #e59819; */
+  --rating-star-color: #faaf00; /* Màu vàng cho sao rating */
+  --rating-star-filled: #faaf00; /* Màu cho sao đã điền */
+}
+
+/* Thiết lập cơ bản cho body và root */
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Container chính của trang chủ */
+.student-homaepage-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 96vw;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto; /* Center the container */
+}
+
+/* Phần Hero Section (banner đầu trang) */
+.student-homaepage-hero-section {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff;
+  padding: 80px 20px 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1.5s;
+}
+
+/* Hiệu ứng texture cho hero section */
+.student-homaepage-hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.08;
+  z-index: 1;
+}
+
+.student-homaepage-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.student-homaepage-hero-title {
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgb(255, 255, 255);
+  font-weight: 900;
+}
+
+.student-homaepage-hero-subtitle {
+  font-size: 1.3em;
+  opacity: 0.92;
+  margin-bottom: 35px;
+  font-weight: 400;
+}
+
+/* Thanh tìm kiếm */
+.student-homaepage-search-bar {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 1;
+}
+
+.student-homaepage-search-bar input {
+  width: 100%;
+  padding: 14px 48px 14px 20px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.07em;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.98);
+  color: var(--text-dark);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.student-homaepage-search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(86, 36, 208, 0.16);
+  border: 1.5px solid var(--primary);
+}
+
+.student-homaepage-search-bar .student-homaepage-search-icon {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 1.2em;
+}
+
+/* Nội dung chính của trang (sidebar + danh sách khóa học) */
+.student-homaepage-main-content {
+  display: flex;
+  gap: 20px;
+  padding: 40px 24px 30px 24px;
+  max-width: 100%;
+  width: 100%;
+  flex-grow: 1;
+  align-items: flex-start;
+}
+
+/* Sidebar (bộ lọc) */
+.student-homaepage-sidebar {
+  flex: 0 0 235px; /* Chiều rộng cố định */
+  max-width: 240px;
+  min-width: 175px;
+  background: var(--card-bg);
+  padding: 22px 16px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  position: sticky; /* Sticky để cuộn theo trang */
+  top: 30px; /* Khoảng cách từ trên xuống */
+  align-self: flex-start;
+  z-index: 9;
+}
+
+.student-homaepage-sidebar h2 {
+  font-size: 1.35em;
+  color: var(--primary-dark);
+  margin-bottom: 24px;
+  border-bottom: 2px solid #ececec;
+  padding-bottom: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-homaepage-filter-group {
+  margin-bottom: 20px;
+}
+
+.student-homaepage-filter-group h3 {
+  font-size: 1.08em;
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.student-homaepage-sidebar select,
+.student-homaepage-sidebar input[type="number"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  background-color: var(--input-bg);
+  color: var(--text-dark);
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.student-homaepage-sidebar select:focus,
+.student-homaepage-sidebar input[type="number"]:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px rgba(86, 36, 208, 0.1);
+}
+
+.student-homaepage-price-range-inputs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.student-homaepage-price-range-inputs span {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 1em;
+}
+
+.student-homaepage-reset-filters-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--delete-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.student-homaepage-reset-filters-btn:hover {
+  background: var(--delete-hover-color);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 15px rgba(230, 55, 87, 0.18);
+}
+
+/* Danh sách khóa học */
+.student-homaepage-course-listing {
+  flex: 1 1 0; /* Cho phép nó mở rộng */
+  width: 100%;
+}
+
+.student-homaepage-course-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(280px, 1fr)
+  ); /* Responsive grid */
+  gap: 18px;
+  justify-content: center; /* Căn giữa các card trong grid */
+}
+
+/* Thẻ khóa học */
+.student-homaepage-course-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eee;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  overflow: hidden; /* Đảm bảo các góc bo tròn được cắt đúng */
+  width: 280px; /* Chiều rộng cố định */
+}
+
+.student-homaepage-course-card:hover {
+  transform: translateY(-4px) scale(1.018);
+  box-shadow: var(--box-shadow-hover);
+  border-color: var(--primary);
+}
+
+/* Header của Course Card (Status and Ratings) */
+.student-homaepage-course-card-header {
+  position: absolute;
+  top: 5px; /* Adjust top position */
+  left: 0;
+  width: 100%;
+  height: auto; /* Adjust height to fit content */
+  background-color: transparent; /* Make it transparent */
+  color: var(--card-header-text);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align rating to the right */
+  padding: 0 10px;
+  box-sizing: border-box;
+  z-index: 10;
+  font-size: 0.9em;
+  margin-top: 0px; /* Remove margin-top */
+}
+
+/* Status Badges */
+.student-homaepage-course-status-badge {
+  position: absolute;
+  top: 5px;
+  left: 10px; /* Position to the left */
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.7em;
+  font-weight: 600;
+  z-index: 11; /* Ensure it's above other elements */
+  white-space: nowrap;
+}
+
+.student-homaepage-course-status-badge.pending {
+  background-color: #ffe0b2; /* Light orange */
+  color: #fb8c00; /* Dark orange */
+}
+
+.student-homaepage-course-status-badge.completed {
+  background-color: #c8e6c9; /* Light green */
+  color: #43a047; /* Dark green */
+}
+
+/* Ratings Info */
+.student-homaepage-ratings-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75em; /* Giảm kích thước font */
+  font-weight: 600;
+  margin-left: auto; /* Push to the right */
+  background-color: rgba(233, 232, 164, 0.85); /* Slightly visible background */
+  padding: 3px 7px;
+  border-radius: 5px;
+  margin-top: 150px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  color: var(--text-medium);
+}
+
+.student-homaepage-rating-star {
+  color: var(--rating-star-color);
+  font-size: 0.8em; /* Giảm kích thước font */
+}
+
+.student-homaepage-rating-count {
+  color: var(--text-light);
+  font-size: 0.65em; /* Giảm kích thước font */
+  font-weight: 500;
+}
+
+/* Wrapper ảnh khóa học */
+.student-homaepage-course-image-wrapper {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+.student-homaepage-course-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.student-homaepage-course-card:hover .student-homaepage-course-card-image {
+  transform: scale(1.06);
+}
+
+.student-homaepage-no-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ccc;
+  font-size: 0.8em;
+}
+
+.student-homaepage-no-image-placeholder i {
+  font-size: 1.7em;
+  margin-bottom: 4px;
+}
+
+/* Nội dung của card khóa học */
+.student-homaepage-course-card-content {
+  padding: 8px 10px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.student-homaepage-course-title {
+  font-size: 0.85em; /* Giảm kích thước font */
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-height: 2.1em; /* Giới hạn 2 dòng */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.student-homaepage-course-teacher {
+  font-size: 0.7em; /* Giảm kích thước font */
+  color: var(--text-medium);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thông tin giá */
+.student-homaepage-course-price-info {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed #eee;
+  margin-bottom: 4px;
+}
+
+.student-homaepage-original-price {
+  color: var(--original-price-color);
+  font-size: 0.7em; /* Giảm kích thước font */
+  margin-bottom: 1px;
+}
+
+.student-homaepage-original-price del {
+  text-decoration-color: var(--delete-color);
+}
+
+.student-homaepage-discounted-price {
+  color: var(--discount-text-color);
+  font-size: 0.9em; /* Giảm kích thước font */
+  font-weight: bold;
+}
+
+.student-homaepage-full-price {
+  color: var(--full-price-color);
+  font-size: 0.85em; /* Giảm kích thước font */
+  font-weight: bold;
+}
+
+.student-homaepage-promotion-end-date {
+  font-size: 0.6em; /* Giảm kích thước font */
+  color: #00796b;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.student-homaepage-promotion-end-date i {
+  font-size: 0.9em;
+}
+
+/* Badge giảm giá */
+.student-homaepage-discount-badge {
+  position: absolute;
+  top: 30px;
+  background: var(--promo-badge-bg);
+  color: #fff;
+  padding: 2px 6px 2px 9px;
+  border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+  font-weight: bold;
+  font-size: 0.7em; /* Giảm kích thước font */
+  z-index: 10;
+  box-shadow: var(--promo-badge-shadow);
+  transform: scaleX(0.9);
+  transform-origin: right center;
+  white-space: nowrap;
+  margin-top: 0px;
+  width: auto;
+}
+
+/* Các nút hành động */
+.student-homaepage-course-actions {
+  display: flex;
+  justify-content: space-between; /* Căn đều 2 nút */
+  gap: 5px; /* Giảm khoảng cách giữa các nút */
+  flex-wrap: wrap; /* Cho phép xuống dòng nếu cần */
+  margin-top: 8px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 8px;
+}
+
+.student-homaepage-course-actions button {
+  flex: 1; /* Cho phép nút mở rộng */
+  padding: 7px 0; /* Tăng padding để nút lớn hơn một chút */
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 0.75em; /* Tăng kích thước font cho nút */
+  font-weight: 600;
+  transition: background 0.17s, transform 0.14s, box-shadow 0.17s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px; /* Tăng khoảng cách icon và chữ */
+  border: 1px solid transparent;
+  min-width: unset; /* Bỏ min-width để flex: 1 hoạt động */
+}
+
+/* Bỏ nút Mua ngay */
+.student-homaepage-btn-buy-now {
+  display: none; /* Ẩn nút mua ngay */
+}
+
+.student-homaepage-btn-view-details {
+  background: #e0e7ff;
+  color: #2575fc;
+}
+.student-homaepage-btn-view-details:hover {
+  background: #c9d6ff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(37, 117, 252, 0.11);
+}
+
+.student-homaepage-btn-add-cart {
+  background: #dcedc8;
+  color: #5cb85c;
+}
+.student-homaepage-btn-add-cart:hover {
+  background: #c0e0b4;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(92, 184, 92, 0.11);
+}
+
+/* Thông báo không có kết quả */
+.student-homaepage-no-results {
+  text-align: center;
+  padding: 38px 8px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--primary);
+  font-size: 1.09em;
+  margin-top: 34px;
+  animation: fadeIn 1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-homaepage-no-results i {
+  color: var(--delete-color);
+  margin-bottom: 18px;
+  font-size: 2.9em;
+}
+
+/* Trạng thái tải và lỗi */
+.student-homaepage-loading-container,
+.student-homaepage-error-message {
+  text-align: center;
+  padding: 44px 8px;
+  font-size: 1.21em;
+  color: var(--primary-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1; /* Để chiếm không gian còn lại */
+}
+
+.student-homaepage-loading-container i {
+  color: var(--primary);
+  margin-bottom: 18px;
+  font-size: 2.6em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+/* Điều chỉnh cho màn hình lớn */
+@media (max-width: 1400px) {
+  .student-homaepage-course-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    ); /* Giữ nguyên 280px */
+  }
+  .student-homaepage-sidebar {
+    flex: 0 0 200px;
+    max-width: 210px;
+  }
+  .student-homaepage-container {
+    width: 98vw; /* Adjust for slightly more width on large screens */
+  }
+  .student-homaepage-main-content {
+    padding: 24px 10px;
+  }
+}
+
+/* Điều chỉnh cho màn hình tablet ngang */
+@media (max-width: 1100px) {
+  .student-homaepage-main-content {
+    gap: 10px;
+    padding: 18px 4px;
+  }
+  .student-homaepage-sidebar {
+    padding: 13px 6px;
+    font-size: 0.99em;
+  }
+  .student-homaepage-course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 13px;
+  }
+  .student-homaepage-course-card {
+    width: 280px;
+  }
+  .student-homaepage-course-actions button {
+    font-size: 0.7em; /* Điều chỉnh kích thước font cho nút */
+    padding: 6px 0; /* Điều chỉnh padding */
+  }
+}
+
+/* Điều chỉnh cho màn hình tablet dọc */
+@media (max-width: 900px) {
+  .student-homaepage-main-content {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 2vw;
+  }
+  .student-homaepage-sidebar {
+    width: 100%;
+    max-width: unset;
+    min-width: unset;
+    position: static;
+    border-radius: var(--border-radius-md);
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(34, 24, 122, 0.06);
+  }
+  .student-homaepage-course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    justify-content: center;
+  }
+  .student-homaepage-course-card {
+    width: 250px;
+    margin: 0 auto;
+  }
+  .student-homaepage-course-image-wrapper {
+    height: 70px;
+    margin-top: 32px;
+  }
+  .student-homaepage-course-card-header {
+    height: 30px;
+    font-size: 0.7em;
+  }
+  .student-homaepage-discount-badge {
+    top: 35px;
+    /* This can be slightly adjusted based on the new header height if needed */
+  }
+  .student-homaepage-course-title {
+    font-size: 0.85em;
+    max-height: 2.1em;
+  }
+  .student-homaepage-course-teacher,
+  .student-homaepage-original-price,
+  .student-homaepage-discounted-price,
+  .student-homaepage-full-price {
+    font-size: 0.65em;
+  }
+  .student-homaepage-promotion-end-date {
+    font-size: 0.55em;
+  }
+  .student-homaepage-course-actions button {
+    font-size: 0.7em; /* Điều chỉnh kích thước font cho nút */
+    padding: 5px 0; /* Điều chỉnh padding */
+    gap: 3px;
+  }
+}
+
+/* Điều chỉnh cho màn hình điện thoại lớn */
+@media (max-width: 700px) {
+  .student-homaepage-hero-title {
+    font-size: 1.4em;
+  }
+  .student-homaepage-hero-subtitle {
+    font-size: 1em;
+    margin-bottom: 17px;
+  }
+  .student-homaepage-search-bar {
+    max-width: 350px;
+  }
+  .student-homaepage-main-content {
+    padding: 9px 1vw;
+    gap: 10px;
+  }
+  .student-homaepage-sidebar {
+    padding: 7px 1vw;
+    font-size: 0.96em;
+  }
+  .student-homaepage-course-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .student-homaepage-course-card {
+    max-width: 90%;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .student-homaepage-course-image-wrapper {
+    height: 60px;
+    margin-top: 28px;
+  }
+  .student-homaepage-course-card-header {
+    height: 30px;
+    font-size: 0.7em;
+  }
+  .student-homaepage-discount-badge {
+    top: 33px;
+    /* This can be slightly adjusted based on the new header height if needed */
+  }
+  .student-homaepage-course-title {
+    font-size: 0.8em;
+  }
+  .student-homaepage-course-teacher,
+  .student-homaepage-original-price,
+  .student-homaepage-discounted-price,
+  .student-homaepage-full-price {
+    font-size: 0.7em;
+  }
+  .student-homaepage-promotion-end-date {
+    font-size: 0.52em;
+  }
+  .student-homaepage-course-actions button {
+    font-size: 0.65em; /* Điều chỉnh kích thước font cho nút */
+    padding: 4px 0; /* Điều chỉnh padding */
+    gap: 2px;
+    min-width: unset;
+  }
+  .student-homaepage-course-price-info {
+    padding-top: 3px;
+    margin-bottom: 2px;
+  }
+  .student-homaepage-course-card-content {
+    padding: 5px 7px;
+  }
+}
+
+/* Điều chỉnh cho màn hình điện thoại nhỏ */
+@media (max-width: 480px) {
+  .student-homaepage-hero-section {
+    padding: 34px 4px 22px 4px;
+  }
+  .student-homaepage-hero-title {
+    font-size: 1.06em;
+  }
+  .student-homaepage-hero-subtitle {
+    font-size: 0.9em;
+  }
+  .student-homaepage-search-bar input {
+    font-size: 0.9em;
+    padding: 8px 30px 8px 10px;
+    border-radius: 20px;
+  }
+  .student-homaepage-search-bar .student-homaepage-search-icon {
+    right: 10px;
+    font-size: 1em;
+  }
+  .student-homaepage-main-content {
+    padding: 5px 1vw;
+  }
+  .student-homaepage-sidebar h2 {
+    font-size: 1em;
+  }
+  .student-homaepage-course-card {
+    max-width: 95%;
+    border-radius: var(--border-radius-sm);
+  }
+  .student-homaepage-course-image-wrapper {
+    height: 50px;
+    margin-top: 28px;
+  }
+  .student-homaepage-course-card-header {
+    height: 28px;
+    padding: 0 5px;
+    font-size: 0.7em;
+  }
+  .student-homaepage-ratings-info {
+    font-size: 0.65em;
+    padding: 2px 5px;
+  }
+  .student-homaepage-rating-star {
+    font-size: 0.8em;
+  }
+  .student-homaepage-rating-count {
+    font-size: 0.6em;
+  }
+  .student-homaepage-discount-badge {
+    top: 33px;
+    /* This can be slightly adjusted based on the new header height if needed */
+  }
+  .student-homaepage-course-title {
+    font-size: 0.75em; /* Tăng nhẹ để dễ đọc hơn */
+    max-height: 2em;
+  }
+  .student-homaepage-course-teacher,
+  .student-homaepage-original-price,
+  .student-homaepage-discounted-price,
+  .student-homaepage-full-price {
+    font-size: 0.65em; /* Tăng nhẹ để dễ đọc hơn */
+  }
+  .student-homaepage-promotion-end-date {
+    font-size: 0.5em;
+  }
+  .student-homaepage-course-actions button {
+    font-size: 0.6em; /* Điều chỉnh kích thước font cho nút */
+    padding: 3px 0; /* Điều chỉnh padding */
+    gap: 1px;
+    min-width: unset;
+  }
+  .student-homaepage-course-price-info {
+    padding-top: 3px;
+    margin-bottom: 2px;
+  }
+  .student-homaepage-course-card-content {
+    padding: 5px 7px;
+  }
+}
+
+/* Modal Styles */
+.student-homaepage-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.student-homaepage-modal-content {
+  background-color: var(--card-bg);
+  padding: 10px; /* Reduced padding */
+  border-radius: var(--border-radius-md); /* Slightly smaller radius */
+  box-shadow: var(--box-shadow-light);
+  max-width: 400px; /* Significantly reduced width */
+  width: 90%;
+  position: relative;
+  max-height: 80vh; /* Reduced max height to make it compact */
+  overflow-y: hidden; /* Main modal content will scroll if needed */
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out;
+}
+
+.student-homaepage-modal-close-btn {
+  position: absolute;
+  top: 8px; /* Adjusted position */
+  right: 8px; /* Adjusted position */
+  background: none;
+  border: none;
+  font-size: 1.2em; /* Keep it readable */
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-right: 20px;
+  margin-top: 20px;
+}
+
+.student-homaepage-modal-close-btn:hover {
+  color: var(--delete-color);
+}
+
+.student-homaepage-modal-header {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.student-homaepage-modal-title {
+  font-size: 1.1em; /* Reduced title font size */
+  color: var(--primary-dark);
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.student-homaepage-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Reduced gap */
+  flex-grow: 1; /* Allow body to grow */
+  overflow-y: auto; /* Allow internal scrolling if content overflows */
+  padding-right: 5px; /* For scrollbar space */
+}
+
+.student-homaepage-modal-image-wrapper {
+  width: 100%;
+  height: 120px; /* Reduced image height */
+  overflow: hidden;
+  border-radius: var(--border-radius-sm);
+  background-color: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  margin-bottom: 5px; /* Added margin */
+}
+
+.student-homaepage-modal-course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-homaepage-no-image-placeholder-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ccc;
+  font-size: 0.7em; /* Reduced font size */
+}
+
+.student-homaepage-no-image-placeholder-modal i {
+  font-size: 1.8em; /* Adjusted icon size */
+  margin-bottom: 3px;
+}
+
+.student-homaepage-modal-details p {
+  margin-bottom: 5px; /* Reduced margin */
+  font-size: 0.9em; /* Reduced font size */
+  color: var(--text-medium);
+  line-height: 1.3;
+}
+
+.student-homaepage-modal-details strong {
+  color: var(--text-dark);
+}
+
+.student-homaepage-modal-description {
+  font-size: 0.85em; /* Reduced font size */
+  line-height: 1.4;
+  color: var(--text-dark);
+  margin-top: 10px;
+  background-color: var(--secondary-bg);
+  padding: 8px; /* Reduced padding */
+  border-radius: var(--border-radius-sm);
+  border-left: 3px solid var(--primary); /* Reduced border thickness */
+}
+
+.student-homaepage-modal-price-section {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.student-homaepage-modal-original-price {
+  font-size: 0.8em; /* Reduced font size */
+  color: var(--original-price-color);
+  margin-bottom: 3px;
+}
+
+.student-homaepage-modal-original-price del {
+  text-decoration-color: var(--delete-color);
+}
+
+.student-homaepage-modal-discounted-price {
+  font-size: 1.1em; /* Reduced font size */
+  color: var(--discount-text-color);
+  font-weight: bold;
+}
+
+.student-homaepage-modal-full-price {
+  font-size: 1.1em; /* Reduced font size */
+  color: var(--full-price-color);
+  font-weight: bold;
+}
+
+.student-homaepage-modal-promotion-info {
+  font-size: 0.8em; /* Reduced font size */
+  color: #00796b;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* NEW: Modal Overall Rating Section */
+.student-homaepage-modal-overall-rating-section {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.student-homaepage-modal-overall-rating-section h3 {
+  font-size: 1em;
+  color: var(--primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.student-homaepage-overall-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-homaepage-overall-rating-value {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+.student-homaepage-overall-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.student-homaepage-overall-rating-stars .fas.fa-star {
+  color: #ccc; /* Default star color */
+  font-size: 1em;
+}
+
+.student-homaepage-overall-rating-stars .fas.fa-star.filled {
+  color: var(--rating-star-filled); /* Filled star color */
+}
+
+.student-homaepage-overall-comment-count {
+  font-size: 0.8em;
+  color: var(--text-medium);
+}
+
+/* NEW: Modal Comments Section */
+.student-homaepage-modal-comments-section {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.student-homaepage-modal-comments-section h3 {
+  font-size: 1em;
+  color: var(--primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.student-homaepage-comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-homaepage-comment-item {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.8em;
+}
+
+.student-homaepage-comment-item:last-child {
+  margin-bottom: 0;
+}
+
+.student-homaepage-comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.student-homaepage-comment-user {
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+.student-homaepage-comment-rating .fas.fa-star {
+  color: #ccc;
+  font-size: 0.8em;
+}
+
+.student-homaepage-comment-rating .fas.fa-star.filled {
+  color: var(--rating-star-filled);
+}
+
+.student-homaepage-comment-content {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+}
+
+.student-homaepage-comment-date {
+  font-size: 0.75em;
+  color: var(--text-light);
+  text-align: right;
+  display: block;
+}
+
+.student-homaepage-modal-lessons-section {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px dashed #eee;
+}
+
+.student-homaepage-modal-lessons-section h3 {
+  font-size: 1em;
+  color: var(--primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.student-homaepage-modal-lessons-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-homaepage-modal-lessons-section li {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  padding: 6px 8px; /* Reduced padding */
+  margin-bottom: 5px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8em;
+  color: var(--text-dark);
+}
+.student-homaepage-modal-lessons-section li:last-child {
+  margin-bottom: 0;
+}
+
+.student-homaepage-modal-lessons-section li i {
+  color: var(--primary);
+}
+
+.student-homaepage-modal-footer {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  text-align: right;
+  flex-shrink: 0; /* Ensure footer doesn't shrink */
+}
+
+.student-homaepage-modal-footer .student-homaepage-btn-add-cart {
+  padding: 8px 15px; /* Reduced padding */
+  font-size: 0.9em; /* Reduced font size */
+}
+
+/* Animations for Modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments for Modal */
+@media (max-width: 600px) {
+  .student-homaepage-modal-content {
+    padding: 8px;
+    max-width: 95%;
+    max-height: 85vh; /* Allow a bit more height on very small screens */
+  }
+
+  .student-homaepage-modal-title {
+    font-size: 1em;
+  }
+
+  .student-homaepage-modal-image-wrapper {
+    height: 100px;
+  }
+
+  .student-homaepage-modal-details p,
+  .student-homaepage-modal-description,
+  .student-homaepage-modal-lessons-section li,
+  .student-homaepage-modal-overall-rating-section h3,
+  .student-homaepage-overall-rating-summary,
+  .student-homaepage-overall-comment-count,
+  .student-homaepage-modal-comments-section h3,
+  .student-homaepage-comment-item {
+    font-size: 0.8em;
+  }
+
+  .student-homaepage-overall-rating-value {
+    font-size: 1.1em;
+  }
+
+  .student-homaepage-overall-rating-stars .fas.fa-star,
+  .student-homaepage-comment-rating .fas.fa-star {
+    font-size: 0.7em;
+  }
+
+  .student-homaepage-comment-user {
+    font-size: 0.9em;
+  }
+
+  .student-homaepage-modal-close-btn {
+    font-size: 1.1em;
+    top: 5px;
+    right: 5px;
+  }
+}
+/* Thêm vào cuối file HomePage.css */
+
+.student-homaepage-reply-list {
+  list-style: none;
+  padding: 0;
+  padding-left: 20px; /* Thụt lề cho replies */
+  margin-top: 10px;
+  border-left: 2px solid #e0e0e0; /* Đường kẻ phân biệt reply */
+  margin-left: 5px; /* Giảm margin-left để sát hơn với đường kẻ */
+}
+
+.student-homaepage-reply-item {
+  background-color: #f0f2f5; /* Nền nhẹ hơn cho reply */
+  border: 1px solid #d1d7dc; /* Viền mỏng hơn */
+  padding: 6px 8px; /* Padding nhỏ hơn */
+  margin-bottom: 5px; /* Khoảng cách giữa các replies */
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75em; /* Kích thước font nhỏ hơn */
+}
+
+.student-homaepage-reply-item:last-child {
+  margin-bottom: 0;
+}
+
+.student-homaepage-reply-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.student-homaepage-reply-user {
+  font-weight: 600;
+  color: var(--primary); /* Màu tên người reply */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.student-homaepage-reply-user i {
+  color: #888; /* Màu icon reply */
+}
+
+.student-homaepage-reply-content {
+  margin-top: 0;
+  margin-bottom: 3px;
+  color: var(--text-dark);
+}
+
+.student-homaepage-reply-date {
+  font-size: 0.7em; /* Kích thước font nhỏ hơn */
+  color: var(--text-light);
+  text-align: right;
+  display: block;
+}
+
+/* Điều chỉnh kích thước font cho comment-item trên mobile */
+@media (max-width: 600px) {
+  .student-homaepage-comment-item {
+    font-size: 0.75em;
+  }
+  .student-homaepage-reply-item {
+    font-size: 0.7em;
+    padding: 5px 7px;
+  }
+  .student-homaepage-reply-list {
+    padding-left: 15px;
+  }
+}
+
+/* NEW: CSS cho nút "Hiển thị thêm bình luận" */
+.student-homaepage-btn-show-more-comments {
+  width: 100%;
+  padding: 8px 15px;
+  background-color: var(--secondary-bg); /* Màu nền nhẹ */
+  color: var(--primary); /* Màu chữ chính */
+  border: 1px solid var(--primary);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.student-homaepage-btn-show-more-comments:hover {
+  background-color: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* NEW: CSS cho nút "Hiển thị thêm trả lời" */
+.student-homaepage-btn-show-more-replies {
+  display: block; /* Make it a block element */
+  width: fit-content; /* Adjust width to content */
+  padding: 5px 10px;
+  background-color: #e0e7ff; /* Lighter background for replies button */
+  color: #2575fc; /* Primary color text */
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 0.75em; /* Smaller font size */
+  font-weight: 600;
+  margin-top: 8px; /* Spacing from last reply */
+  margin-left: auto; /* Align to the right within its container */
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.student-homaepage-btn-show-more-replies:hover {
+  background-color: #c9d6ff;
+  transform: translateY(-1px);
+}
+
+/* HomePage.css */
+
+/* Đảm bảo các sao rỗng có màu xám nhạt */
+.student-homaepage-overall-rating-stars .far.fa-star,
+.student-homaepage-comment-rating .far.fa-star {
+  color: #ccc; /* Màu xám nhạt cho sao rỗng */
+}
+
+/* Áp dụng màu vàng cho cả sao đầy và sao nửa */
+.student-homaepage-overall-rating-stars .fas.fa-star.filled,
+.student-homaepage-overall-rating-stars .fas.fa-star-half-alt.filled,
+.student-homaepage-comment-rating .fas.fa-star.filled,
+.student-homaepage-comment-rating .fas.fa-star-half-alt.filled {
+  color: gold; /* Hoặc màu vàng cụ thể bạn đang dùng */
+}
+
+/* Tùy chỉnh kích thước hoặc lề nếu cần cho các icon sao */
+.student-homaepage-overall-rating-stars i,
+.student-homaepage-comment-rating i {
+  margin-right: 2px; /* Khoảng cách giữa các sao */
+  font-size: 1.1em; /* Tùy chỉnh kích thước sao */
+}

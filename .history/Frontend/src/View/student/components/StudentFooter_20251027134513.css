@@ -1,0 +1,161 @@
+/* src/View/student/components/StudentFooter.css */
+
+:root {
+  --student-footer-bg: #2c3e50; /* Darker blue-grey for a modern, calm feel */
+  --student-footer-text: #ecf0f1; /* Light grey for good contrast */
+  --student-footer-link: #ffffff; /* White links */
+  --student-footer-link-hover: #1abc9c; /* A fresh green for hover */
+  --student-footer-title-color: #f1c40f; /* Yellow/Gold for titles */
+  --student-footer-icon-color: #f1c40f; /* Icon color matches title */
+}
+
+.student-footer {
+  background-color: var(--student-footer-bg);
+  color: var(--student-footer-text);
+  padding: 40px 30px 20px 30px; /* Thêm padding trên để cân đối hơn */
+  font-size: 0.9rem;
+  border-top: 1px solid #34495e;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+.student-footer-content {
+  margin: 0 auto;
+  max-width: 1200px; /* Max width của nội dung footer */
+  width: 100%;
+}
+
+.student-footer-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap; /* Cho phép các cột xuống dòng trên màn hình nhỏ */
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #34495e; /* Đường phân cách trên cùng của cột */
+}
+
+.student-footer-col {
+  flex: 1 1 200px; /* Cột có thể co dãn, tối thiểu 200px */
+}
+
+.student-footer-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--student-footer-title-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.student-footer-about .student-footer-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* List Links (Danh mục/Hỗ trợ) */
+.student-footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-footer-links-list li {
+  margin-bottom: 8px;
+}
+
+.student-footer-links-list a {
+  color: var(--student-footer-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.student-footer-links-list a:hover {
+  color: var(--student-footer-link-hover);
+  text-decoration: underline;
+}
+
+/* Contact Info */
+.student-footer-contact-info p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.student-footer-contact-info i {
+  color: var(--student-footer-icon-color);
+  font-size: 1rem;
+}
+
+/* Social Icons */
+.student-footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.student-footer-social a {
+  color: var(--student-footer-link);
+  font-size: 1.2rem;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.student-footer-social a:hover {
+  color: var(--student-footer-link-hover);
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* Copyright (Phần cuối cùng) */
+.student-footer-copyright {
+  font-size: 0.8rem;
+  margin-top: 20px;
+  padding-top: 20px;
+  text-align: center;
+  color: #95a5a6; /* Lighter grey for copyright */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .student-footer-columns {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .student-footer-col {
+    flex: 1 1 100%;
+    text-align: center;
+    max-width: 90%;
+    /* Thêm đường phân cách giữa các cột trên mobile */
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 20px;
+  }
+
+  .student-footer-col:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+  }
+
+  .student-footer-social {
+    justify-content: center;
+  }
+
+  .student-footer-contact-info p {
+    justify-content: center;
+  }
+
+  .student-footer-copyright {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

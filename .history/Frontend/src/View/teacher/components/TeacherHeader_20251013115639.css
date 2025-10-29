@@ -1,0 +1,317 @@
+/* TeacherHeader.css */
+
+/* Main header container */
+.teacher-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px; /* Increased horizontal padding for spacious feel */
+  background-color: #ffffff; /* Clean white background */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* More noticeable, but soft shadow */
+  position: sticky; /* Keeps header fixed at the top */
+  top: 0;
+  z-index: 100; /* Ensures header is always on top */
+}
+
+/* Left section of the header (logo + main navigation) */
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+  flex-grow: 1; /* Allows this section to take available space */
+}
+
+/* Brand logo styling */
+.teacher-logo {
+  display: flex;
+  align-items: center;
+  font-size: 2em; /* Larger, bolder logo */
+  font-weight: 700;
+  color: #0056d6; /* Deeper blue for brand emphasis */
+  cursor: pointer;
+  margin-right: 50px; /* More space between logo and navigation */
+  letter-spacing: -0.8px;
+  transition: color 0.3s ease;
+}
+
+.teacher-logo:hover {
+  color: #0045b3; /* Slightly darker on hover */
+}
+
+.teacher-logo svg {
+  margin-right: 12px; /* Space for the icon */
+  color: #0056d6;
+}
+
+/* Main navigation links container */
+.teacher-nav-links {
+  display: flex;
+  gap: 35px; /* Ample space between navigation items */
+}
+
+/* Individual navigation item styling */
+.nav-item {
+  display: flex;
+  align-items: center;
+  color: #555; /* Default link color */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05em;
+  padding: 10px 0; /* Vertical padding */
+  transition: color 0.3s ease, transform 0.2s ease;
+  position: relative; /* For active indicator line */
+}
+
+.nav-item:hover {
+  color: #0056d6; /* Highlight on hover */
+  transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.nav-item.active {
+  color: #0056d6; /* Active link color */
+  font-weight: 600;
+}
+
+/* Active indicator line below the link */
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px; /* Position below the text */
+  left: 0;
+  width: 100%;
+  height: 3px; /* Thickness of the line */
+  background-color: #0056d6; /* Color of the line */
+  border-radius: 2px; /* Slightly rounded ends for the line */
+}
+
+.nav-item svg {
+  margin-right: 10px; /* Space for the icon */
+  color: #777; /* Default icon color */
+}
+
+.nav-item:hover svg,
+.nav-item.active svg {
+  color: #0056d6; /* Highlight icon on hover/active */
+}
+
+/* Right section of the header (profile dropdown) */
+.teacher-navbar-right {
+  position: relative;
+  margin-left: auto; /* Pushes profile to the far right */
+}
+
+/* Profile toggle button */
+.profile-toggle {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px 18px; /* Generous padding for clickable area */
+  border-radius: 10px; /* More rounded button */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-toggle:hover {
+  background-color: #f5f7fa; /* Light background on hover */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow on hover */
+}
+
+.teacher-avatar {
+  width: 48px; /* Larger avatar */
+  height: 48px;
+  border-radius: 50%; /* Perfect circle */
+  object-fit: cover;
+  margin-right: 15px; /* Space between avatar and name */
+  border: 2px solid #e0e0e0; /* Subtle border around avatar */
+}
+
+.teacher-name {
+  font-weight: 600;
+  color: #333;
+  margin-right: 10px; /* Space before dropdown arrow */
+  font-size: 1.05em;
+}
+
+.profile-toggle svg {
+  transition: transform 0.3s ease; /* Smooth rotation for arrow */
+}
+
+.profile-dropdown.open .profile-toggle svg {
+  transform: rotate(180deg); /* Rotate arrow when dropdown is open */
+}
+
+/* Dropdown menu styling */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 15px); /* Position 15px below the toggle button */
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 10px; /* Rounded corners for the menu */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Stronger, more elegant shadow */
+  min-width: 220px; /* Wider dropdown */
+  z-index: 10;
+  overflow: hidden; /* Ensures contents respect border-radius */
+  opacity: 0; /* Start hidden */
+  transform: translateY(-10px); /* Start slightly above */
+  animation: dropdownFadeIn 0.3s ease-out forwards; /* Smooth entry animation */
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown item styling */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 22px; /* Generous padding for items */
+  color: #555;
+  text-decoration: none;
+  font-weight: 400;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-bottom: 1px solid #f0f0f0; /* Separator line between items */
+}
+
+.dropdown-item:last-child {
+  border-bottom: none; /* No separator for the last item */
+}
+
+.dropdown-item:hover {
+  background-color: #eef1f6; /* Light greyish-blue on hover */
+  color: #0056d6; /* Primary blue on hover */
+}
+
+.dropdown-item svg {
+  margin-right: 15px; /* Space for icon */
+  color: #777;
+}
+
+.dropdown-item:hover svg {
+  color: #0056d6; /* Primary blue for icon on hover */
+}
+
+/* Logout button specific styling within dropdown */
+.logout-button-dropdown {
+  width: 100%; /* Ensures button takes full width */
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent; /* Override default button style */
+}
+.logout-button-dropdown:hover {
+  background-color: #ffe0e0; /* Soft red background on hover */
+  color: #dc3545; /* Danger red text on hover */
+}
+.logout-button-dropdown:hover svg {
+  color: #dc3545; /* Danger red for icon on hover */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+  .teacher-navbar {
+    padding: 15px 30px;
+  }
+  .teacher-logo {
+    font-size: 1.8em;
+    margin-right: 30px;
+  }
+  .teacher-nav-links {
+    gap: 25px;
+  }
+  .teacher-avatar {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 992px) {
+  .teacher-navbar {
+    flex-wrap: wrap; /* Allow items to wrap to next line */
+    padding: 15px 25px;
+  }
+  .teacher-navbar-left {
+    flex-grow: unset; /* Don't force logo/nav to grow horizontally */
+    width: 100%; /* Take full width on top row */
+    margin-bottom: 15px; /* Space between logo/profile and nav links below */
+    justify-content: space-between; /* Push logo left, profile right */
+  }
+  .teacher-logo {
+    margin-right: 0; /* No margin when nav is below it */
+    font-size: 1.6em;
+  }
+  .teacher-nav-links {
+    width: 100%; /* Take full width below logo/profile */
+    justify-content: center; /* Center nav links horizontally */
+    gap: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0; /* Separator line */
+  }
+  .nav-item {
+    font-size: 0.95em;
+    padding: 8px 0;
+  }
+  .teacher-navbar-right {
+    display: none; /* Hide the full profile dropdown on small screens */
+  }
+  /* For mobile, consider a hamburger menu or a simplified profile icon */
+}
+
+@media (max-width: 768px) {
+  .teacher-navbar {
+    padding: 12px 20px;
+  }
+  .teacher-logo {
+    font-size: 1.5em;
+  }
+  .teacher-nav-links {
+    justify-content: space-around; /* Distribute links evenly */
+    gap: 10px; /* Reduce gap between links */
+    padding-bottom: 8px; /* Add some padding below nav */
+    border-bottom: 1px solid #f0f0f0; /* Separator */
+  }
+  .nav-item {
+    padding: 6px 0;
+    white-space: nowrap; /* Prevent text wrapping */
+  }
+  .nav-item svg {
+    display: none; /* Hide icons on very small navigation to save space */
+  }
+  .teacher-name {
+    display: none; /* Hide name on very small screens */
+  }
+  .teacher-avatar {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-navbar {
+    padding: 10px 15px;
+  }
+  .teacher-logo {
+    font-size: 1.4em;
+  }
+  .teacher-nav-links {
+    flex-wrap: wrap; /* Allow nav items to wrap if needed */
+    justify-content: center; /* Center items when wrapped */
+    gap: 15px;
+  }
+  .nav-item {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #f8f8f8; /* Give nav items a subtle background */
+  }
+  .nav-item.active {
+    background-color: #e0f0ff; /* Active item background */
+  }
+  .nav-item.active::after {
+    bottom: -3px; /* Adjust line position for smaller font */
+  }
+}

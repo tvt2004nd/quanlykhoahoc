@@ -1,0 +1,29 @@
+/* TeacherFooter.css - Full width footer */
+
+.teacher-footer {
+  width: 100vw;
+  background: #fff;
+  border-top: 1.5px solid #ececec;
+  color: #401b9c;
+  text-align: center;
+  padding: 28px 8px 18px 8px;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  position: relative;
+  left: 0;
+}
+.teacher-footer .brand {
+  font-weight: 700;
+  color: #5624d0;
+  letter-spacing: 0.06em;
+}
+.teacher-footer a {
+  color: #a435f0;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.teacher-footer a:hover {
+  color: #401b9c;
+  text-decoration: underline;
+}

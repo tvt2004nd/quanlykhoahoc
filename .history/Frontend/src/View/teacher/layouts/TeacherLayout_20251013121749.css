@@ -1,0 +1,23 @@
+/* TeacherLayout.css - Modern layout for teacher panel, inspired by Udemy */
+
+.teacher-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f9fa;
+}
+
+.teacher-main-content {
+  flex: 1 1 auto;
+  padding-top: 30px;
+  padding-bottom: 40px;
+  background: #f7f9fa;
+  min-height: 600px;
+}
+
+@media (max-width: 650px) {
+  .teacher-main-content {
+    padding: 6px 2px 20px 2px;
+    min-height: 400px;
+  }
+}

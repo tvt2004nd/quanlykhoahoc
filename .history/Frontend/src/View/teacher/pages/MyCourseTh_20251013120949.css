@@ -1,0 +1,287 @@
+/* MyCourseTh.css */
+.my-course-container {
+  max-width: 1200px; /* Chiều rộng tối đa của nội dung */
+  margin: 0 auto; /* Căn giữa */
+  padding: 40px 20px; /* Padding tổng thể */
+}
+
+.my-course-container h1 {
+  font-size: 36px;
+  color: #1c1d1f;
+  margin-bottom: 30px;
+  font-weight: 700;
+  text-align: center; /* Căn giữa tiêu đề */
+}
+
+.add-course-btn {
+  display: block; /* Đặt nút trên một dòng riêng */
+  margin: 0 auto 40px auto; /* Căn giữa và tạo khoảng cách dưới */
+  padding: 12px 25px;
+  background-color: #5624d0; /* Màu tím đậm của Udemy */
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.add-course-btn:hover {
+  background-color: #a435f0; /* Màu tím nhạt hơn khi hover */
+  transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ */
+}
+
+.add-course-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Kiểu cho thông báo không có khóa học */
+.my-course-container > p {
+  text-align: center;
+  font-size: 18px;
+  color: #6a6f73;
+  margin-top: 50px;
+  padding: 20px;
+  border: 1px dashed #d1d7dc;
+  border-radius: 8px;
+  background-color: #f7f9fa;
+}
+
+/* COURSE LIST - Bố cục lưới tương tự Udemy */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(280px, 1fr)
+  ); /* 3-4 cột tùy kích thước */
+  gap: 30px; /* Khoảng cách giữa các thẻ khóa học */
+  padding: 20px 0;
+}
+
+.course-card {
+  background-color: #fff;
+  border: 1px solid #d1d7dc;
+  border-radius: 8px;
+  overflow: hidden; /* Đảm bảo hình ảnh không tràn ra ngoài */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex; /* Sử dụng flexbox để sắp xếp nội dung bên trong */
+  flex-direction: column;
+}
+
+.course-card:hover {
+  transform: translateY(-5px); /* Hiệu ứng nhấc thẻ khi hover */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.course-card-image {
+  width: 100%;
+  height: 180px; /* Chiều cao cố định cho ảnh */
+  object-fit: cover; /* Đảm bảo ảnh đầy đủ khung mà không bị méo */
+  border-bottom: 1px solid #eee;
+}
+
+.course-card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Cho phép nội dung chiếm hết không gian còn lại */
+}
+
+.course-card-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1c1d1f;
+  margin-top: 0;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  height: 56px; /* Giới hạn chiều cao để hiển thị khoảng 2 dòng */
+  overflow: hidden;
+}
+
+.course-card-content p {
+  font-size: 14px;
+  color: #505763;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.course-card-content strong {
+  color: #1c1d1f;
+  font-weight: 600;
+}
+
+.course-card-actions {
+  margin-top: auto; /* Đẩy các nút xuống dưới cùng */
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap; /* Cho phép các nút xuống hàng nếu không đủ chỗ */
+  gap: 8px; /* Khoảng cách giữa các nút */
+  justify-content: space-around; /* Căn đều các nút */
+}
+
+.course-card-actions button {
+  flex: 1; /* Mỗi nút chiếm phần bằng nhau */
+  min-width: 80px; /* Chiều rộng tối thiểu cho nút */
+  padding: 10px 15px;
+  border: 1px solid #a435f0; /* Viền tím mặc định */
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #fff;
+  color: #a435f0;
+}
+
+.course-card-actions button:hover {
+  background-color: #f0e6fa; /* Nền tím nhạt khi hover */
+  color: #5624d0;
+  border-color: #5624d0;
+}
+
+.course-card-actions button:first-child {
+  background-color: #a435f0; /* Nút "Xem chi tiết" có màu nền đậm */
+  color: #fff;
+}
+
+.course-card-actions button:first-child:hover {
+  background-color: #5624d0;
+  border-color: #5624d0;
+}
+
+.course-card-actions .delete-btn {
+  background-color: #dc3545; /* Nút xóa màu đỏ */
+  color: #fff;
+  border-color: #dc3545;
+}
+
+.course-card-actions .delete-btn:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+  color: #fff;
+}
+
+/* FORM MODAL - Hiển thị form dưới dạng overlay */
+.course-form-modal {
+  position: fixed; /* Cố định vị trí */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Nền overlay mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* Đảm bảo trên tất cả các yếu tố khác */
+}
+
+.course-form-content {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  max-width: 600px; /* Chiều rộng tối đa của form */
+  width: 90%;
+  max-height: 90vh; /* Giới hạn chiều cao */
+  overflow-y: auto; /* Cho phép cuộn nếu nội dung quá dài */
+  position: relative;
+}
+
+.course-form-content h2 {
+  font-size: 28px;
+  color: #1c1d1f;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1c1d1f;
+  font-size: 15px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+  box-sizing: border-box; /* Bao gồm padding vào chiều rộng */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input[type="file"] {
+  padding: 8px 0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #a435f0;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(164, 53, 240, 0.2);
+}
+
+.form-group textarea {
+  resize: vertical; /* Cho phép điều chỉnh chiều cao */
+  min-height: 100px;
+}
+
+.image-preview {
+  max-width: 150px;
+  height: auto;
+  margin-top: 15px;
+  border: 1px solid #d1d7dc;
+  border-radius: 4px;
+  display: block; /* Đảm bảo ảnh nằm trên dòng riêng */
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end; /* Căn các nút sang phải */
+  gap: 15px; /* Khoảng cách giữa các nút */
+  margin-top: 30px;
+}
+
+.form-actions button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #5624d0;
+  color: #fff;
+}
+
+.form-actions button[type="submit"]:hover {
+  background-color: #a435f0;
+}
+
+.form-actions button[type="button"] {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.form-actions button[type="button"]:hover {
+  background-color: #ccc;
+}

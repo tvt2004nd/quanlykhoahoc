@@ -1,0 +1,221 @@
+package com.example.backendAPI.service;
+
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Comments;
+import com.example.backendAPI.domain.Courses;
+import com.example.backendAPI.domain.Enrollments;
+import com.example.backendAPI.domain.Teachers;
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.CommentRepository;
+import com.example.backendAPI.repository.CourseRepository;
+import com.example.backendAPI.repository.EnrollmentRepository;
+import com.example.backendAPI.repository.PaymentRepository;
+import com.example.backendAPI.repository.TeacherRepository;
+import com.example.backendAPI.repository.UserRepository;
+
+@Service
+public class DashboardService {
+    private  final  CourseRepository courseRepository;
+    private final UserRepository userRepository;
+    private final EnrollmentRepository enrollmentRepository;
+    private final PaymentRepository paymentRepository;
+    private final TeacherRepository teacherRepository;
+    private final CommentRepository commentRepository;
+
+
+    public DashboardService(CourseRepository courseRepository, EnrollmentRepository enrRepository, PaymentRepository paymentRepository, TeacherRepository teacherRepository, UserRepository userRepository,CommentRepository commentRepository) {
+        this.courseRepository = courseRepository;
+        this.enrollmentRepository = enrRepository;
+        this.paymentRepository = paymentRepository;
+        this.teacherRepository = teacherRepository;
+        this.userRepository = userRepository;
+        this.commentRepository=commentRepository;
+    }
+    public Users getUserLogined() {
+    Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    String username;
+
+    if (principal instanceof UserDetails) {
+        username = ((UserDetails) principal).getUsername();
+    } else {
+        username = principal.toString();
+    }
+
+    System.out.println("Principal: " + principal);
+    System.out.println("Username/email from principal: " + username);
+
+    Optional<Users> user = userRepository.findByEmail(username);
+    if (user.isEmpty()) {
+        throw new RuntimeException("User not found with email: " + username);
+    }
+    return user.get();
+}
+    public Long totalCourseOfTeacher(){
+        Users user=getUserLogined();
+        Teachers teacher = teacherRepository.findByUser_Id(user.getId())
+        .orElseThrow(() -> new RuntimeException("Không tìm thấy giáo viên cho user này"));
+        long totalCourse =courseRepository.countByTeacher_Id(teacher.getId());
+        return totalCourse;
+    }
+public Map<Integer, Double> totalRevenueMonthly() {
+    Users currentUser = getUserLogined();
+    if (currentUser.getTeacher() == null) {
+        throw new RuntimeException("Người dùng này không phải giáo viên");
+    }
+
+    Integer teacherId = currentUser.getTeacher().getId();
+    List<Enrollments> enrollments =
+            enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacherId, "COMPLETED");
+
+    Map<Integer, Double> revenueByMonth = enrollments.stream()
+            .filter(e -> e.getPayment() != null && e.getPayment().getDate() != null)
+            .collect(Collectors.groupingBy(
+                    e -> {
+                        Calendar cal = Calendar.getInstance();
+                        cal.setTime(e.getPayment().getDate());
+                        return cal.get(Calendar.MONTH) + 1; // tháng 1 = 0
+                    },
+                    Collectors.summingDouble(e -> e.getPayment().getAmount())
+            ));
+
+    // Đảm bảo có đủ 12 tháng
+    for (int i = 1; i <= 12; i++) {
+        revenueByMonth.putIfAbsent(i, 0.0);
+    }
+
+    return new TreeMap<>(revenueByMonth);
+}
+     public Map<Integer, Long> totalStudentMonthly() {
+        Users currentUser = getUserLogined();
+        if (currentUser.getTeacher() == null) {
+            throw new RuntimeException("Người dùng hiện tại không phải giáo viên");
+        }
+
+        Integer teacherId = currentUser.getTeacher().getId();
+
+        List<Enrollments> enrollments =
+                enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacherId, "COMPLETED");
+
+        Map<Integer, Long> studentByMonth = enrollments.stream()
+                .collect(Collectors.groupingBy(
+                        e -> {
+                            Calendar cal = Calendar.getInstance();
+                            cal.setTime(e.getDate());
+                            return cal.get(Calendar.MONTH) + 1;
+                        },
+                        Collectors.counting()
+                ));
+
+        // Thêm tháng không có dữ liệu = 0
+        for (int i = 1; i <= 12; i++) {
+            studentByMonth.putIfAbsent(i, 0L);
+        }
+
+        return new TreeMap<>(studentByMonth);
+    }
+
+    
+     // Tổng số học viên đăng ký theo khóa học
+     
+    public Map<String, Long> totalStudentByCourse() {
+        Users currentUser = getUserLogined();
+        if (currentUser.getTeacher() == null) {
+            throw new RuntimeException("Người dùng hiện tại không phải giáo viên");
+        }
+
+        Integer teacherId = currentUser.getTeacher().getId();
+
+        List<Enrollments> enrollments =
+                enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacherId, "COMPLETED");
+
+        return enrollments.stream()
+                .collect(Collectors.groupingBy(
+                        e -> e.getCourse().getName(),
+                        Collectors.counting()
+                ));
+    }
+
+    
+     //Điểm đánh giá trung bình theo khóa học
+     
+    public Map<String, Double> averageRatingByCourse() {
+    Users currentUser = getUserLogined();
+    if (currentUser.getTeacher() == null) {
+        throw new RuntimeException("Người dùng hiện tại không phải giáo viên");
+    }
+
+    Integer teacherId = currentUser.getTeacher().getId();
+
+    // Lấy danh sách tất cả các khóa học của giáo viên
+    List<Courses> courses = courseRepository.findByTeacher_Id(teacherId);
+
+    Map<String, Double> avgRatings = new HashMap<>();
+
+    for (Courses course : courses) {
+        // Lọc chỉ lấy comment chính (parentComment == null)
+        List<Comments> mainComments = course.getComments().stream()
+                .filter(c -> c.getParentComment() == null)
+                .filter(c -> c.getRating() > 0) // có sao thật
+                .collect(Collectors.toList());
+
+        double avg = 0.0;
+        if (!mainComments.isEmpty()) {
+            avg = mainComments.stream()
+                    .mapToInt(Comments::getRating)
+                    .average()
+                    .orElse(0.0);
+        }
+
+        avgRatings.put(course.getName(), avg);
+    }
+
+    return avgRatings;
+}
+
+    public Long totalStudentsOfTeacher() {
+        Users currentUser = getUserLogined();
+        if (currentUser.getTeacher() == null) {
+            throw new RuntimeException("Người dùng hiện tại không phải giáo viên");
+        }
+
+        Integer teacherId = currentUser.getTeacher().getId();
+
+        List<Enrollments> enrollments =
+                enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacherId, "COMPLETED");
+
+        // Lấy danh sách user duy nhất (distinct)
+        return enrollments.stream()
+                .map(e -> e.getUser().getId())
+                .distinct()
+                .count();
+    }
+    public Double totalRevenue() {
+    Users currentUser = getUserLogined();
+    if (currentUser.getTeacher() == null) {
+        throw new RuntimeException("Người dùng này không phải giáo viên");
+    }
+
+    Integer teacherId = currentUser.getTeacher().getId();
+
+    // Lấy tất cả enrollment hoàn thành của giáo viên
+    List<Enrollments> enrollments = enrollmentRepository.findByCourse_Teacher_IdAndStatus(teacherId, "COMPLETED");
+
+    // Tổng cộng tiền
+    return enrollments.stream()
+            .filter(e -> e.getPayment() != null && e.getPayment().getAmount() > 0)
+            .mapToDouble(e -> e.getPayment().getAmount())
+            .sum();
+}
+
+}

@@ -1,0 +1,200 @@
+/* TeacherLayout.css */
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Màu nền xám nhạt, hiện đại hơn */
+  font-family: "Inter", sans-serif; /* Sử dụng font hiện đại */
+}
+
+.teacher-content {
+  flex-grow: 1;
+  padding: 30px; /* Tăng padding để có không gian thoáng hơn */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Các styles khác của footer có thể giữ nguyên */
+
+/* TeacherHeader.css */
+.teacher-navbar {
+  background-color: #ffffff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.teacher-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.teacher-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #007bff;
+  margin-right: 30px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.teacher-logo:hover {
+  color: #0056b3;
+}
+
+.teacher-nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #007bff;
+}
+
+.nav-item.active {
+  color: #007bff;
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: #007bff;
+}
+
+.teacher-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.teacher-name {
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #c82333;
+}
+
+/* TeacherSidebar.css */
+.teacher-sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidebar-header {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #007bff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-link {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #e9f5ff;
+  color: #007bff;
+}
+
+.sidebar-link.active {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.sidebar-link.active svg {
+  color: white;
+}
+
+/* TeacherFooter.css */
+.teacher-footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  border-top: 1px solid #444;
+  font-size: 14px;
+}
+
+.teacher-footer p {
+  margin: 5px 0;
+}
+
+.teacher-footer .brand {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.teacher-footer a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.teacher-footer a:hover {
+  color: #66b3ff;
+  text-decoration: underline;
+}

@@ -1,0 +1,460 @@
+/* General Page Layout */
+.students-list-page {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* Hero Section */
+.teacher-students-hero {
+  position: relative;
+  height: 300px;
+  background-image: url("https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"); /* Thay ảnh nền khác nếu muốn */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3.5em;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.hero-content p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.hero-cta:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Students List Content */
+.students-list-content {
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5em;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #007bff;
+  border-radius: 2px;
+}
+
+.no-students-message {
+  text-align: center;
+  font-size: 1.1em;
+  color: #777;
+  padding: 50px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 30px;
+}
+
+/* Students Grid */
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.student-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.student-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: -60px; /* Pull avatar up into a header-like space */
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: #eee; /* Placeholder background */
+}
+
+/* For better positioning if avatar is not pulled up */
+.student-card .student-avatar {
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+.student-info {
+  padding: 0 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.student-name {
+  font-size: 1.6em;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.student-email,
+.student-phone {
+  font-size: 0.95em;
+  color: #555;
+  margin-bottom: 8px;
+  word-wrap: break-word; /* Prevent long emails from breaking layout */
+}
+
+.detail-button {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+  width: calc(100% - 40px); /* Adjust width to fit padding */
+  align-self: center;
+}
+
+.detail-button:hover {
+  background-color: #218838;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 30px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-overlay .modal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  font-size: 1.5em;
+  padding: 5px;
+  transition: color 0.3s ease;
+}
+
+.modal-close-button:hover {
+  color: #333;
+}
+
+.modal-header {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 30px;
+}
+
+.modal-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #007bff;
+  background-color: #eee;
+}
+
+.modal-title {
+  font-size: 2.2em;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.modal-subtitle {
+  font-size: 1.1em;
+  color: #666;
+}
+
+.modal-body {
+  padding: 0 10px;
+}
+
+.modal-section {
+  background-color: #f8fafd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.modal-section h3 {
+  font-size: 1.6em;
+  color: #007bff;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.modal-section p {
+  font-size: 1em;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.modal-section strong {
+  color: #333;
+}
+
+.modal-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-list li {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.modal-list li:hover {
+  background-color: #f1f6fa;
+}
+
+/* Course List Specific Styling */
+.course-list .course-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.course-item .course-image {
+  width: 70px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.course-item .course-info {
+  flex-grow: 1;
+}
+
+.course-item .course-name {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.course-item .course-price {
+  font-size: 0.9em;
+  color: #666;
+  margin: 0;
+}
+
+/* Payment List Specific Styling */
+.payment-list .payment-item p {
+  margin: 2px 0;
+}
+
+/* Comment List Specific Styling */
+.comment-list .comment-item {
+  display: block;
+}
+
+.comment-list .comment-content {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.comment-list .comment-rating {
+  font-weight: 600;
+  color: #f39c12; /* Star-like color */
+  font-size: 0.95em;
+  margin-bottom: 3px;
+}
+
+.comment-list .comment-date {
+  font-size: 0.85em;
+  color: #888;
+  text-align: right;
+}
+
+/* Utility Classes */
+.loading-message,
+.error-message {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.1em;
+  color: #d9534f; /* Red for errors */
+}
+
+.loading-message {
+  color: #007bff; /* Blue for loading */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-students-hero {
+    height: 250px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5em;
+  }
+
+  .hero-content p {
+    font-size: 1em;
+  }
+
+  .students-list-content {
+    padding: 20px;
+  }
+
+  .students-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 15px;
+  }
+
+  .student-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 20px 0 0;
+  }
+
+  .student-info {
+    padding: 0;
+  }
+
+  .detail-button {
+    width: auto;
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .modal-title {
+    font-size: 1.8em;
+  }
+
+  .modal-section h3 {
+    font-size: 1.4em;
+  }
+}

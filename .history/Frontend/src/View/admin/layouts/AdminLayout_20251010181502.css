@@ -1,0 +1,188 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG MỚI (StarAdmin Style)
+   ==================================== */
+:root {
+  --primary-color: #5879fd; /* Xanh Tím Hiện đại */
+  --secondary-color: #888;
+  --accent-color: #00d27a; /* Xanh Lá Cây Nổi bật */
+  --text-color: #333;
+  --text-light: #555;
+  --bg-light: #f8f9fd; /* Nền trắng ngà rất nhẹ */
+  --bg-sidebar: #ffffff;
+  --bg-header: #ffffff; /* Header trắng */
+  --shadow-light: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+  --border-color: #e0e6ed;
+  --sidebar-width: 200px; /* Thu nhỏ sidebar */
+  --font-family-base: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================================
+   RESET VÀ STYLE CƠ BẢN
+   ==================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--bg-light);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width);
+  transition: padding-left 0.3s ease-in-out;
+}
+
+/* ====================================
+   SIDEBAR STYLES
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: var(--shadow-light);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: none;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-title {
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 2rem 1.5rem 0.8rem;
+  margin-bottom: 0.5rem;
+  border-bottom: none;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+  margin: 0.2rem 0;
+  border-radius: 0 5px 5px 0;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(88, 121, 253, 0.1);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: rgba(88, 121, 253, 0.2);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  color: var(--secondary-color);
+  transition: color 0.2s;
+}
+
+.sidebar-link.active .link-icon {
+  color: var(--primary-color);
+}
+
+/* STYLE CHO NÚT ĐĂNG XUẤT TRONG SIDEBAR */
+.sidebar-footer {
+  padding: 1rem 1.5rem 2rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  background-color: #f05050;
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 0;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #d84343;
+  box-shadow: 0 3px 6px rgba(240, 80, 80, 0.3);
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 0.5rem;
+}
+
+/* ====================================
+   NỘI DUNG TRANG (FULL CONTENT)
+   ==================================== */
+.admin-page-content {
+  padding: 1.5rem 2.5rem; /* Padding ngang tăng lên */
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: #ffffff;
+  padding: 3rem; /* Padding nội dung bên trong thẻ tăng */
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.04);
+  min-height: calc(100vh - 80px - 5rem);
+}
+
+/* ====================================
+   RESPONSIVE (Mobile)
+   ==================================== */
+@media (max-width: 992px) {
+  /* Ẩn Sidebar khi ở Mobile */
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* Kéo Main Content ra Full Width */
+  .admin-main-content {
+    padding-left: 0;
+  }
+}

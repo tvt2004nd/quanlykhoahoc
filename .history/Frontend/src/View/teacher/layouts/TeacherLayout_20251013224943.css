@@ -1,0 +1,68 @@
+/* TeacherLayout.css */
+:root {
+  --primary-bg: #f0f2f5; /* Light gray background */
+  --content-bg: #ffffff; /* White content area */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+
+  /* --- DEFINED HEADER & FOOTER HEIGHTS FOR RESPONSIVENESS --- */
+  /* These values are crucial for main content padding. Adjust if header/footer actual height changes. */
+  --header-desktop-height: 70px;
+  --header-tablet-height: 130px; /* Example if header stacks on tablet */
+  --header-mobile-height: 120px; /* Example if header stacks on mobile */
+
+  --footer-desktop-height: 100px;
+  --footer-tablet-height: 120px; /* Example if footer content wraps on tablet */
+  --footer-mobile-height: 120px; /* Example if footer content wraps on mobile */
+
+  /* Default values (desktop first) */
+  --current-header-height: var(--header-desktop-height);
+  --current-footer-height: var(--footer-desktop-height);
+}
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures layout takes full viewport height */
+  background-color: var(--primary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.teacher-main-content {
+  flex-grow: 1; /* Allows main content to take up remaining space */
+  max-width: 100%;
+  box-sizing: border-box; /* Include padding in element's total width and height */
+
+  /* Padding to prevent content from being hidden by fixed header/footer */
+  /* These paddings dynamically adjust based on --current-header-height and --current-footer-height */
+  padding-top: var(--current-header-height); /* <--- REVERTED */
+  padding-bottom: var(--current-footer-height); /* <--- REVERTED */
+  padding-left: 20px; /* Default horizontal padding */
+  padding-right: 20px; /* Default horizontal padding */
+}
+
+/* Responsive adjustments for main content padding */
+@media (max-width: 900px) {
+  :root {
+    --current-header-height: var(--header-tablet-height); /* <--- REVERTED */
+    --current-footer-height: var(--footer-tablet-height); /* <--- REVERTED */
+  }
+  .teacher-main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --current-header-height: var(--header-mobile-height); /* <--- REVERTED */
+    --current-footer-height: var(--footer-mobile-height); /* <--- REVERTED */
+  }
+  .teacher-main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

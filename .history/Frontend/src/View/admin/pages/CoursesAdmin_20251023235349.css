@@ -1,0 +1,897 @@
+/* General Page Styling */
+.admin-admin-courses-container {
+  padding: 35px;
+  max-width: 2000px;
+  /* Adjusted margin for better top spacing */
+  font-family: "Poppins", sans-serif; /* Modern font */
+  color: #34495e; /* Darker text for readability */
+  background-color: #f8fafd; /* Lighter, more modern background */
+  min-height: 85vh; /* Increased min-height */
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Enhanced shadow for depth */
+  margin-top: 10px;
+}
+
+.admin-admin-courses-container h1 {
+  text-align: center; /* Center align heading */
+  margin-bottom: 40px; /* More space below heading */
+  color: #000000; /* Darker, more prominent heading color */
+  font-size: 2.8em; /* Larger heading */
+  font-weight: 700; /* Bolder heading */
+
+  padding-bottom: 20px;
+  letter-spacing: -0.5px; /* Tighter letter spacing for better look */
+}
+
+/* Filter Bar Styling */
+.admin-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 100px; /* Optimized gap for better spacing */
+  margin-bottom: 35px; /* More space below filter bar */
+  align-items: center;
+  padding: 20px 25px; /* Increased padding */
+  background-color: #ffffff;
+  border-radius: 12px; /* More rounded corners */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); /* Refined shadow */
+  justify-content: space-between; /* Space out items */
+}
+
+/* Search Input Styling */
+.admin-search-input-container {
+  position: relative;
+  flex: 2;
+  min-width: 300px; /* Slightly wider min-width */
+  max-width: 1200px; /* Max width for search input */
+}
+
+.admin-search-input {
+  width: 120%; /* Ensure it takes full width of its container */
+  padding: 14px 18px 14px 50px; /* More padding, adjusted for icon */
+  border: 1px solid #d4dbe2; /* Softer border color */
+  border-radius: 30px; /* More rounded search input */
+  font-size: 1.05em; /* Slightly larger font */
+  color: #4a657c; /* Darker text color */
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+  background-color: #b83232;
+}
+
+.admin-search-input::placeholder {
+  color: #aebfd0; /* Softer placeholder color */
+  font-style: normal; /* Remove italic */
+}
+
+.admin-search-input:focus {
+  outline: none;
+  border-color: #3498db; /* A vibrant blue for focus */
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25); /* More prominent focus shadow */
+  background-color: #ffffff;
+}
+
+.admin-search-input-icon {
+  position: absolute;
+  left: 20px; /* Positioned left */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8c8d; /* Muted icon color */
+  font-size: 1.2em; /* Larger icon */
+  pointer-events: none;
+}
+
+/* Category Filter Styling */
+.admin-category-filter {
+  flex: 0.7; /* Adjusted flex value */
+  min-width: 160px; /* Adequate width for filter */
+  padding: 14px 20px; /* Increased padding */
+  border: 1px solid #d4dbe2;
+  border-radius: 30px; /* More rounded filter */
+  font-size: 1.05em;
+  background-color: #ffffff;
+  color: #4a657c;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%237f8c8d%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20128c3.6%203.6%207.8%205.4%2012.9%205.4s9.3-1.8%2012.9-5.4l128-128c3.6-3.6%205.4-7.8%205.4-12.9%200-5-1.8-9.3-5.4-12.9z%22%2F%3E%3C%2Fsvg%3E"); /* Custom SVG arrow */
+  background-repeat: no-repeat;
+  background-position: right 18px center; /* Adjusted position */
+  background-size: 14px auto; /* Slightly larger arrow */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.admin-category-filter:hover {
+  border-color: #aebfd0;
+}
+
+.admin-category-filter:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25);
+  background-color: #ffffff;
+}
+
+/* Loading, Error, No Data States */
+.admin-loading-state,
+.admin-error-state,
+.admin-no-courses-message {
+  text-align: center;
+  padding: 80px 30px; /* More padding */
+  font-size: 1.3em; /* Larger font */
+  color: #7f8c8d; /* Muted text color */
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-top: 40px;
+}
+
+.admin-spinner {
+  border: 5px solid rgba(0, 0, 0, 0.1); /* Thicker spinner */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border-left-color: #3498db; /* Blue spinner */
+  animation: admin-spin 1s linear infinite; /* Changed to linear for consistent spin */
+  margin: 25px auto;
+}
+
+@keyframes admin-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Table Styling */
+.admin-table-responsive {
+  overflow-x: auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Stronger table shadow */
+}
+
+.admin-courses-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 900px; /* Adjusted min-width for wider screens with fewer columns */
+}
+
+.admin-courses-table th,
+.admin-courses-table td {
+  padding: 18px 25px; /* More padding in cells */
+  text-align: left;
+  border-bottom: 1px solid #f0f2f5; /* Lighter, more subtle border */
+  vertical-align: middle;
+}
+
+.admin-courses-table thead th {
+  background-color: #ecf0f1; /* Light gray header background */
+  color: #5d6d7e; /* Darker header text */
+  font-weight: 700; /* Bolder header text */
+  text-transform: uppercase;
+  font-size: 0.95em; /* Slightly larger header font */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.admin-courses-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-courses-table tbody tr:hover {
+  background-color: #f9fcff; /* Very light blue on hover */
+  transform: translateY(-1px); /* Gentle lift on hover */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Soft shadow on hover */
+}
+
+/* Specific Column Widths */
+/* Điều chỉnh các width cho các cột mới */
+.admin-courses-table th:nth-child(1),
+.admin-courses-table td:nth-child(1) {
+  min-width: 250px; /* Tên khóa học */
+}
+.admin-courses-table th:nth-child(2),
+.admin-courses-table td:nth-child(2) {
+  width: 150px; /* Loại */
+}
+.admin-courses-table th:nth-child(3),
+.admin-courses-table td:nth-child(3) {
+  min-width: 200px; /* Giáo viên */
+}
+.admin-courses-table th:nth-child(4),
+.admin-courses-table td:nth-child(4) {
+  width: 120px; /* Trạng thái */
+}
+.admin-courses-table th:nth-child(5),
+.admin-courses-table td:nth-child(5) {
+  min-width: 350px; /* Hành động (chứa nhiều nút) */
+}
+
+/* Table Specific Elements */
+/* Giữ lại style này cho hình ảnh trong modal */
+.admin-modal-course-image {
+  width: 80px; /* Kích thước lớn hơn cho ảnh trong modal */
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #e0e6ec;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.admin-no-image-placeholder {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f3f6;
+  color: #aebfd0;
+  font-size: 0.75em;
+  text-align: center;
+  border-radius: 10px;
+  border: 2px dashed #d4dbe2;
+  line-height: 1.3;
+}
+
+.admin-status-badge {
+  padding: 8px 14px; /* More padding */
+  border-radius: 20px; /* Pill-shaped badge */
+  font-weight: 600; /* Bolder text */
+  font-size: 0.9em; /* Slightly larger font */
+  white-space: nowrap;
+  display: inline-block; /* Ensure padding works well */
+}
+
+.admin-status-waiting {
+  background-color: #ffd902; /* Lighter orange background */
+  color: #ffa600; /* Vibrant orange text */
+}
+
+.admin-status-activate {
+  background-color: #04ff19; /* Lighter green background */
+  color: #019206; /* Vibrant green text */
+}
+
+.admin-teacher-email-display {
+  font-size: 0.85em;
+  color: #7f8c8d;
+  margin-top: 3px;
+}
+
+.admin-actions-cell {
+  white-space: nowrap;
+}
+
+.admin-btn-action {
+  padding: 10px 16px; /* Larger buttons */
+  border: none;
+  border-radius: 8px; /* More rounded buttons */
+  cursor: pointer;
+  font-size: 0.9em; /* Slightly larger font */
+  font-weight: 600; /* Bolder text */
+  margin-right: 10px; /* More space between buttons */
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.15s ease,
+    box-shadow 0.25s ease;
+  height: 40px; /* Consistent height */
+  box-sizing: border-box;
+}
+
+.admin-btn-action:last-child {
+  margin-right: 0;
+}
+
+.admin-btn-action:hover {
+  transform: translateY(-2px); /* More pronounced lift */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+.admin-btn-view-details {
+  background-color: #90a4ae;
+  color: white;
+}
+
+.admin-btn-view-details:hover {
+  background-color: #78909c;
+}
+
+.admin-btn-confirm-course {
+  background-color: #4caf50;
+  color: white;
+}
+
+.admin-btn-confirm-course:hover {
+  background-color: #43a047;
+}
+
+.admin-btn-delete-course {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.admin-btn-delete-course:hover {
+  background-color: #c0392b;
+}
+
+/* NEW: Style cho nút "Chi tiết" */
+.admin-btn-detail-course {
+  background-color: #3498db; /* Một màu xanh dễ nhìn */
+  color: white;
+}
+
+.admin-btn-detail-course:hover {
+  background-color: #2980b9;
+}
+
+/* NEW: Styles cho Modal */
+.admin-course-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75); /* Nền tối mờ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Đảm bảo modal nằm trên các phần tử khác */
+}
+
+.admin-course-detail-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 90%;
+  max-width: 700px; /* Kích thước tối đa cho modal */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  outline: none; /* Bỏ outline khi focus */
+  max-height: 90vh; /* Giới hạn chiều cao */
+  overflow-y: auto; /* Thêm scroll nếu nội dung dài */
+  animation: admin-fadeInScale 0.3s ease-out forwards; /* Hiệu ứng mở modal */
+}
+
+@keyframes admin-fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.admin-modal-content-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-modal-title {
+  text-align: center;
+  font-size: 2em;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  position: relative;
+}
+
+.admin-modal-close-button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2.5em;
+  color: #7f8c8d;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+  padding: 0;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-modal-close-button:hover {
+  color: #e74c3c;
+}
+
+.admin-modal-body-content {
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+.admin-detail-item {
+  margin-bottom: 15px;
+  font-size: 1.05em;
+  color: #4a657c;
+  display: flex; /* Dùng flexbox để căn chỉnh nhãn và giá trị */
+  flex-wrap: wrap; /* Cho phép xuống dòng nếu nội dung quá dài */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  gap: 10px; /* Khoảng cách giữa nhãn và giá trị */
+}
+
+.admin-detail-item strong {
+  color: #2c3e50;
+  min-width: 120px; /* Cố định độ rộng cho nhãn để căn chỉnh tốt hơn */
+  flex-shrink: 0; /* Ngăn nhãn bị co lại */
+}
+
+.admin-detail-item.admin-highlight {
+  background-color: #e8f5e9; /* Nền xanh nhạt cho thông tin quan trọng */
+  padding: 12px 15px;
+  border-radius: 8px;
+  border-left: 5px solid #4caf50;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.admin-modal-footer .admin-btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.admin-modal-footer .admin-btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .admin-admin-courses-container {
+    padding: 20px;
+    margin-top: 60px;
+  }
+  .admin-admin-courses-container h1 {
+    font-size: 2.2em;
+    padding-bottom: 15px;
+  }
+  .admin-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+  .admin-search-input-container,
+  .admin-category-filter {
+    width: 100%;
+    min-width: unset;
+    max-width: unset; /* Remove max-width on smaller screens */
+  }
+  .admin-search-input {
+    padding: 12px 15px 12px 45px;
+  }
+  .admin-search-input-icon {
+    left: 15px;
+    font-size: 1.1em;
+  }
+  .admin-category-filter {
+    padding: 12px 15px;
+    background-position: right 15px center;
+  }
+  .admin-courses-table {
+    min-width: 800px; /* Adjusted min-width for tablets */
+  }
+  .admin-courses-table th,
+  .admin-courses-table td {
+    padding: 12px 15px;
+  }
+  /* Điều chỉnh cột cho responsive */
+  .admin-courses-table th:nth-child(1),
+  .admin-courses-table td:nth-child(1) {
+    min-width: 180px;
+  }
+  .admin-courses-table th:nth-child(2),
+  .admin-courses-table td:nth-child(2) {
+    width: 100px;
+  }
+  .admin-courses-table th:nth-child(3),
+  .admin-courses-table td:nth-child(3) {
+    min-width: 150px;
+  }
+  .admin-courses-table th:nth-child(4),
+  .admin-courses-table td:nth-child(4) {
+    width: 100px;
+  }
+  .admin-courses-table th:nth-child(5),
+  .admin-courses-table td:nth-child(5) {
+    min-width: 280px;
+  }
+
+  .admin-btn-action {
+    padding: 8px 12px;
+    font-size: 0.85em;
+    height: 35px;
+    margin-right: 8px;
+  }
+  .admin-modal-course-image,
+  .admin-no-image-placeholder {
+    width: 50px;
+    height: 50px;
+  }
+
+  .admin-course-detail-modal {
+    padding: 20px;
+  }
+  .admin-modal-title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+  }
+  .admin-modal-close-button {
+    top: 10px;
+    right: 15px;
+    font-size: 2em;
+  }
+  .admin-detail-item {
+    font-size: 1em;
+    margin-bottom: 10px;
+  }
+  .admin-detail-item strong {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-admin-courses-container {
+    padding: 15px;
+    margin-top: 50px;
+    border-radius: 10px;
+  }
+  .admin-admin-courses-container h1 {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+  }
+  .admin-filter-bar {
+    gap: 10px;
+    padding: 10px 15px;
+  }
+  .admin-search-input,
+  .admin-category-filter {
+    font-size: 0.95em;
+    padding: 10px 12px 10px 40px;
+  }
+  .admin-search-input-icon {
+    left: 12px;
+    font-size: 1em;
+  }
+  .admin-category-filter {
+    background-position: right 12px center;
+    background-size: 10px auto;
+  }
+  .admin-courses-table {
+    min-width: 600px;
+  }
+  .admin-courses-table th,
+  .admin-courses-table td {
+    padding: 10px 12px;
+    font-size: 0.85em;
+  }
+  .admin-status-badge {
+    padding: 6px 10px;
+    font-size: 0.8em;
+    border-radius: 15px;
+  }
+  .admin-btn-action {
+    padding: 7px 10px;
+    font-size: 0.8em;
+    height: 32px;
+    margin-right: 5px;
+  }
+  .admin-modal-course-image,
+  .admin-no-image-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .admin-course-detail-modal {
+    padding: 15px;
+  }
+  .admin-modal-title {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+  }
+  .admin-modal-close-button {
+    top: 8px;
+    right: 12px;
+    font-size: 1.8em;
+  }
+  .admin-detail-item {
+    font-size: 0.95em;
+    flex-direction: column; /* Xếp chồng nhãn và giá trị */
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .admin-detail-item strong {
+    min-width: auto; /* Bỏ cố định width */
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-admin-courses-container {
+    padding: 10px;
+    margin-top: 40px;
+  }
+  .admin-admin-courses-container h1 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+  .admin-filter-bar {
+    padding: 8px 10px;
+  }
+  .admin-search-input,
+  .admin-category-filter {
+    font-size: 0.9em;
+    padding: 8px 10px 8px 35px;
+  }
+  .admin-search-input-icon {
+    left: 10px;
+    font-size: 0.9em;
+  }
+  .admin-courses-table {
+    min-width: 500px; /* Smallest min-width for mobile */
+  }
+  .admin-courses-table th,
+  .admin-courses-table td {
+    padding: 8px;
+    font-size: 0.8em;
+  }
+  .admin-btn-action {
+    padding: 6px 8px;
+    font-size: 0.75em;
+    height: 28px;
+  }
+  .admin-modal-course-image,
+  .admin-no-image-placeholder {
+    width: 35px;
+    height: 35px;
+  }
+
+  .admin-course-detail-modal {
+    padding: 10px;
+  }
+  .admin-modal-title {
+    font-size: 1.3em;
+  }
+  .admin-modal-close-button {
+    font-size: 1.5em;
+  }
+  .admin-detail-item {
+    font-size: 0.85em;
+  }
+}
+/* Pagination Styling */
+.admin-pagination-container {
+  display: flex;
+  justify-content: center; /* Center the pagination controls */
+  align-items: center;
+  margin-top: 30px;
+  padding: 20px 0;
+  background-color: #f8fafd; /* Match page background */
+  border-top: 1px solid #e9edf2; /* Subtle top border */
+  border-radius: 0 0 12px 12px; /* Round bottom corners */
+}
+
+.admin-pagination-btn {
+  padding: 10px 18px;
+  margin: 0 5px;
+  border: 1px solid #d4dbe2;
+  border-radius: 8px; /* More rounded buttons */
+  background-color: #ffffff;
+  color: #5d6d7e;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 45px; /* Ensure consistent width for page numbers */
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.admin-pagination-btn:hover:not(:disabled) {
+  background-color: #e9f5fe; /* Lighter blue on hover */
+  border-color: #aebfd0;
+  color: #3498db;
+  transform: translateY(-1px);
+}
+
+.admin-pagination-btn:disabled {
+  background-color: #f0f2f5;
+  color: #aebfd0;
+  cursor: not-allowed;
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+.admin-active-page {
+  background-color: #3498db; /* Blue for active page */
+  color: white;
+  border-color: #3498db;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.admin-active-page:hover {
+  background-color: #2980b9; /* Darker blue on hover for active */
+  border-color: #2980b9;
+  color: white;
+  transform: none; /* No lift for active page on hover */
+}
+
+/* Responsive adjustments for pagination */
+@media (max-width: 768px) {
+  .admin-pagination-container {
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    padding: 15px 0;
+  }
+  .admin-pagination-btn {
+    padding: 8px 12px;
+    margin: 5px 3px; /* Smaller margin for wrapped buttons */
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-pagination-container {
+    padding: 10px 0;
+  }
+  .admin-pagination-btn {
+    padding: 7px 10px;
+    margin: 5px 2px;
+    font-size: 0.85em;
+  }
+}
+/* ---- Thêm vào phần Filter Bar Styling ---- */
+.admin-status-filter {
+  flex: 0.7; /* Adjusted flex value to match category filter */
+  min-width: 160px; /* Adequate width for filter */
+  padding: 14px 20px; /* Increased padding */
+  border: 1px solid #d4dbe2;
+  border-radius: 30px; /* More rounded filter */
+  font-size: 1.05em;
+  background-color: #ffffff;
+  color: #4a657c;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* Custom SVG arrow, matching the category filter */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%237f8c8d%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20128c3.6%203.6%207.8%205.4%2012.9%205.4s9.3-1.8%2012.9-5.4l128-128c3.6-3.6%205.4-7.8%205.4-12.9%200-5-1.8-9.3-5.4-12.9z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center; /* Adjusted position */
+  background-size: 14px auto; /* Slightly larger arrow */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.admin-status-filter:hover {
+  border-color: #aebfd0;
+}
+
+.admin-status-filter:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25);
+  background-color: #ffffff;
+}
+
+/* ---- Cập nhật lại Pagination Styling ---- */
+/* Đổi tên class 'admin-pagination' thành 'admin-pagination-container' */
+.admin-pagination {
+  display: flex;
+  justify-content: center; /* Center the pagination controls */
+  align-items: center;
+  margin-top: 30px;
+  padding: 20px 0;
+  background-color: #f8fafd; /* Match page background */
+  border-top: 1px solid #e9edf2; /* Subtle top border */
+  border-radius: 0 0 12px 12px; /* Round bottom corners */
+}
+
+/* Đổi tên class 'admin-pagination-button' thành 'admin-pagination-btn' */
+.admin-pagination-button {
+  padding: 10px 18px;
+  margin: 0 5px;
+  border: 1px solid #d4dbe2;
+  border-radius: 8px; /* More rounded buttons */
+  background-color: #ffffff;
+  color: #5d6d7e;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 45px; /* Ensure consistent width for page numbers */
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.admin-pagination-button:hover:not(:disabled) {
+  background-color: #e9f5fe; /* Lighter blue on hover */
+  border-color: #aebfd0;
+  color: #3498db;
+  transform: translateY(-1px);
+}
+
+.admin-pagination-button:disabled {
+  background-color: #f0f2f5;
+  color: #aebfd0;
+  cursor: not-allowed;
+  opacity: 0.8;
+  box-shadow: none;
+}
+
+/* Đổi tên class 'admin-active' thành 'admin-active-page' */
+.admin-pagination-button.admin-active {
+  background-color: #3498db; /* Blue for active page */
+  color: white;
+  border-color: #3498db;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.admin-pagination-button.admin-active:hover {
+  background-color: #2980b9; /* Darker blue on hover for active */
+  border-color: #2980b9;
+  color: white;
+  transform: none; /* No lift for active page on hover */
+}
+
+/* Responsive adjustments for pagination */
+@media (max-width: 768px) {
+  .admin-pagination {
+    /* Updated to new class name */
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    padding: 15px 0;
+  }
+  .admin-pagination-button {
+    /* Updated to new class name */
+    padding: 8px 12px;
+    margin: 5px 3px; /* Smaller margin for wrapped buttons */
+    font-size: 0.9em;
+  }
+  /* Cần đảm bảo các bộ lọc cũng responsive tốt */
+  .admin-filter-bar {
+    gap: 15px; /* Điều chỉnh gap cho mobile */
+  }
+  .admin-search-input-container,
+  .admin-category-filter,
+  .admin-status-filter {
+    /* Thêm .admin-status-filter */
+    flex: 1 1 100%; /* Đảm bảo mỗi bộ lọc chiếm 100% chiều rộng */
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-pagination {
+    /* Updated to new class name */
+    padding: 10px 0;
+  }
+  .admin-pagination-button {
+    /* Updated to new class name */
+    padding: 7px 10px;
+    margin: 5px 2px;
+    font-size: 0.85em;
+  }
+}

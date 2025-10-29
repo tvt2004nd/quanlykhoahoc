@@ -1,0 +1,47 @@
+/* TeacherLayout.css */
+:root {
+  --primary-bg: #f0f2f5; /* Light gray background */
+  --content-bg: #ffffff; /* White content area */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+
+  /* Define header and footer heights for consistent spacing */
+  --header-height: 70px; /* Adjust based on your actual header height */
+  --footer-height: 100px; /* Adjust based on your actual footer height */
+}
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures layout takes full viewport height */
+  background-color: var(--primary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.teacher-main-content {
+  flex-grow: 1; /* Allows main content to take up remaining space */
+  padding: 20px;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  /* Add padding to prevent content from being hidden by fixed/sticky header/footer */
+  /* These values should match your header/footer actual heights */
+  padding-top: var(--header-height);
+  padding-bottom: var(--footer-height);
+}
+
+@media (max-width: 768px) {
+  .teacher-main-content {
+    padding: 10px;
+    padding-top: var(--header-height); /* Keep padding consistent */
+    padding-bottom: var(--footer-height);
+  }
+  /* Adjust header/footer height variables for smaller screens if needed */
+  :root {
+    --header-height: 130px; /* Example: If header stacks on mobile */
+    --footer-height: 120px;
+  }
+}

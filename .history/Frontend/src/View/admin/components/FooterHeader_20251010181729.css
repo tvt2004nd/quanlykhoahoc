@@ -1,0 +1,65 @@
+/* ====================================
+   HEADER STYLES (Minimal/Light)
+   ==================================== */
+.admin-header {
+  background-color: var(--bg-header); /* Nền Header trắng */
+  color: var(--text-dark);
+  padding: 1.2rem 2.5rem; /* Padding vừa phải */
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.03); /* Bóng rất nhẹ */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #ededed; /* Viền mỏng dưới Header */
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  margin-right: 1rem;
+  color: var(--primary-color);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ====================================
+   FOOTER STYLES (Tối giản)
+   ==================================== */
+.admin-footer {
+  background-color: #ffffff;
+  color: var(--secondary-color);
+  padding: 1rem 2.5rem; /* Tăng padding ngang cho Footer */
+  text-align: center;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+}
+
+.admin-footer p {
+  margin: 0;
+}
+
+.footer-links a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--primary-color);
+}
+
+.separator {
+  margin: 0 0.5rem;
+  color: var(--border-color);
+}

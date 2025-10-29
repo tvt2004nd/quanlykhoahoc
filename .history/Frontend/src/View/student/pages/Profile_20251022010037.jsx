@@ -1,0 +1,443 @@
+import React, { useState, useEffect, useRef } from "react";
+import { apiFetch } from "../../../utils/api";
+import "./Profile.css";
+
+// Import icons (example, you might need to install a library like react-icons)
+// For simplicity, I'll use inline SVG or unicode characters for now.
+// You might add: import { FaEdit, FaSave, FaCamera } from 'react-icons/fa';
+
+export default function Profile() {
+  const [userInfo, setUserInfo] = useState({
+    id: null,
+    name: "",
+    email: "",
+    phone: "",
+    birthday: "",
+    avatar: "",
+  });
+
+  const [editInfo, setEditInfo] = useState({
+    name: "",
+    phone: "",
+    birthday: "",
+  });
+  const [avatarFile, setAvatarFile] = useState(null);
+  const avatarFileInputRef = useRef(null); // Ref for hidden file input
+
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  // State to control edit mode for each field
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [isEditingPhone, setIsEditingPhone] = useState(false);
+  const [isEditingBirthday, setIsEditingBirthday] = useState(false);
+  const [hasChanges, setHasChanges] = useState(false); // To enable/disable Save button
+
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+
+  useEffect(() => {
+    fetchUserProfile();
+  }, []);
+
+  // Effect to track changes for the "Lưu Thay Đổi" button
+  useEffect(() => {
+    const originalName = userInfo.name;
+    const originalPhone = userInfo.phone;
+    const originalBirthday = userInfo.birthday;
+
+    const currentName = editInfo.name;
+    const currentPhone = editInfo.phone;
+    const currentBirthday = editInfo.birthday;
+
+    if (
+      currentName !== originalName ||
+      currentPhone !== originalPhone ||
+      currentBirthday !== originalBirthday ||
+      avatarFile !== null
+    ) {
+      setHasChanges(true);
+    } else {
+      setHasChanges(false);
+    }
+  }, [editInfo, avatarFile, userInfo]);
+
+  const fetchUserProfile = async () => {
+    try {
+      const data = await apiFetch("/student/profile");
+      const formattedBirthday = data.birthday
+        ? new Date(data.birthday).toISOString().split("T")[0]
+        : "";
+
+      setUserInfo({
+        id: data.id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "",
+        birthday: formattedBirthday,
+        avatar: data.avatar || "",
+      });
+      // Initialize editInfo with fetched data
+      setEditInfo({
+        name: data.name,
+        phone: data.phone || "",
+        birthday: formattedBirthday,
+      });
+      setError("");
+      setMessage(""); // Clear messages on successful fetch
+    } catch (err) {
+      console.error("Error fetching user profile:", err);
+      setError(err.message || "Không thể tải thông tin hồ sơ.");
+      setMessage("");
+    }
+  };
+
+  const openChangePasswordModal = () => {
+    setOldPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setMessage("");
+    setError("");
+    setShowChangePasswordModal(true);
+  };
+
+  const closeChangePasswordModal = () => {
+    setShowChangePasswordModal(false);
+    setMessage("");
+    setError("");
+  };
+
+  const handleEditInfoChange = (e) => {
+    const { name, value } = e.target;
+    setEditInfo({ ...editInfo, [name]: value });
+  };
+
+  const handleAvatarFileChange = (e) => {
+    setAvatarFile(e.target.files[0]);
+    // Auto-save behavior or enable save button is managed by useEffect
+  };
+
+  const handleUpdateProfile = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+
+    if (!userInfo.id) {
+      setError("Không thể cập nhật: Không có ID người dùng.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("name", editInfo.name);
+    formData.append("phone", editInfo.phone);
+    formData.append("birthday", editInfo.birthday);
+    if (avatarFile) {
+      formData.append("avatarFile", avatarFile);
+    }
+
+    try {
+      const response = await apiFetch(
+        `/student/update/${userInfo.id}/profile`,
+        {
+          method: "PUT",
+          body: formData,
+        }
+      );
+      setMessage(response || "Cập nhật hồ sơ thành công!");
+      setError(""); // Clear any previous error
+      setAvatarFile(null); // Clear avatar file state after successful upload
+      setIsEditingName(false);
+      setIsEditingPhone(false);
+      setIsEditingBirthday(false);
+      fetchUserProfile(); // Re-fetch profile to display updated info and new avatar
+    } catch (err) {
+      console.error("Error updating profile:", err);
+      setError(err.message || "Cập nhật thông tin thất bại!");
+      setMessage(""); // Clear any previous success message
+    }
+  };
+
+  const handleChangePasswordSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+
+    if (!userInfo.id) {
+      setError("Không thể đổi mật khẩu: Không có ID người dùng.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setError("Mật khẩu mới và xác nhận mật khẩu không khớp!");
+      return;
+    }
+    if (!oldPassword || !newPassword || !confirmPassword) {
+      setError("Vui lòng điền đầy đủ các trường mật khẩu.");
+      return;
+    }
+    if (newPassword.length < 6) {
+      setError("Mật khẩu mới phải có ít nhất 6 ký tự.");
+      return;
+    }
+
+    try {
+      const params = new URLSearchParams();
+      params.append("oldPass", oldPassword);
+      params.append("newPass", newPassword);
+
+      const response = await apiFetch(
+        `/student/${userInfo.id}/changePassword`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: params.toString(),
+        }
+      );
+      setMessage(response || "Đổi mật khẩu thành công!");
+      setError(""); // Clear previous error
+      setOldPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      closeChangePasswordModal();
+    } catch (err) {
+      console.error("Error changing password:", err);
+      setError(err.message || "Đổi mật khẩu thất bại!");
+      setMessage(""); // Clear previous success
+    }
+  };
+
+  const getAvatarUrl = (avatarFilename) => {
+    if (!avatarFilename) {
+      return "https://via.placeholder.com/150/007bff/ffffff?text=HV";
+    }
+    return `http://localhost:8080/uploads/${avatarFilename}`;
+  };
+
+  const handleAvatarClick = () => {
+    avatarFileInputRef.current.click(); // Trigger hidden file input click
+  };
+
+  return (
+    <div className="main-content-area-profile">
+      <h1 className="page-title">👤 Quản lý Thông tin Cá nhân</h1>
+
+      {/* Global Messages */}
+      {error && <p className="status-message error-text">{error}</p>}
+      {message && <p className="status-message success-text">{message}</p>}
+
+      <div className="profile-section">
+        <h3>Thông tin cá nhân</h3>
+        <div className="avatar-upload-section">
+          <div className="avatar-wrapper" onClick={handleAvatarClick}>
+            <img
+              src={
+                avatarFile
+                  ? URL.createObjectURL(avatarFile)
+                  : getAvatarUrl(userInfo.avatar)
+              }
+              alt="Avatar"
+              className="profile-avatar"
+            />
+            <div className="edit-avatar-overlay">
+              {/* Camera icon or edit icon */}
+              <span role="img" aria-label="camera" style={{ fontSize: "2em" }}>
+                &#128247;
+              </span>
+            </div>
+          </div>
+          <input
+            type="file"
+            ref={avatarFileInputRef}
+            style={{ display: "none" }}
+            accept="image/*"
+            onChange={handleAvatarFileChange}
+          />
+        </div>
+
+        <form onSubmit={handleUpdateProfile} className="profile-edit-form">
+          <div className="profile-field">
+            <strong>Tên:</strong>
+            {isEditingName ? (
+              <input
+                type="text"
+                name="name"
+                value={editInfo.name}
+                onChange={handleEditInfoChange}
+                className="edit-input-field"
+                required
+              />
+            ) : (
+              <span>{userInfo.name || "Chưa cập nhật"}</span>
+            )}
+            <button
+              type="button"
+              className="edit-icon-btn"
+              onClick={() => setIsEditingName(!isEditingName)}
+            >
+              {isEditingName ? (
+                <span role="img" aria-label="cancel">
+                  &#x2716;
+                </span> // X icon
+              ) : (
+                <span role="img" aria-label="edit">
+                  &#x270F;&#xFE0F;
+                </span> // Pen icon
+              )}
+            </button>
+          </div>
+
+          <div className="profile-field">
+            <strong>Email:</strong>
+            <span>{userInfo.email}</span> {/* Email is read-only */}
+          </div>
+
+          <div className="profile-field">
+            <strong>Số điện thoại:</strong>
+            {isEditingPhone ? (
+              <input
+                type="text"
+                name="phone"
+                value={editInfo.phone}
+                onChange={handleEditInfoChange}
+                className="edit-input-field"
+              />
+            ) : (
+              <span>{userInfo.phone || "Chưa cập nhật"}</span>
+            )}
+            <button
+              type="button"
+              className="edit-icon-btn"
+              onClick={() => setIsEditingPhone(!isEditingPhone)}
+            >
+              {isEditingPhone ? (
+                <span role="img" aria-label="cancel">
+                  &#x2716;
+                </span>
+              ) : (
+                <span role="img" aria-label="edit">
+                  &#x270F;&#xFE0F;
+                </span>
+              )}
+            </button>
+          </div>
+
+          <div className="profile-field">
+            <strong>Ngày sinh:</strong>
+            {isEditingBirthday ? (
+              <input
+                type="date"
+                name="birthday"
+                value={editInfo.birthday}
+                onChange={handleEditInfoChange}
+                className="edit-input-field"
+              />
+            ) : (
+              <span>
+                {userInfo.birthday
+                  ? new Date(userInfo.birthday).toLocaleDateString("vi-VN")
+                  : "Chưa cập nhật"}
+              </span>
+            )}
+            <button
+              type="button"
+              className="edit-icon-btn"
+              onClick={() => setIsEditingBirthday(!isEditingBirthday)}
+            >
+              {isEditingBirthday ? (
+                <span role="img" aria-label="cancel">
+                  &#x2716;
+                </span>
+              ) : (
+                <span role="img" aria-label="edit">
+                  &#x270F;&#xFE0F;
+                </span>
+              )}
+            </button>
+          </div>
+
+          {hasChanges && (
+            <button
+              type="submit"
+              className="modern-action-btn save-profile-btn"
+            >
+              {/* Save icon */}
+              <span role="img" aria-label="save">
+                &#x1F4BE;
+              </span>{" "}
+              Lưu Thay Đổi
+            </button>
+          )}
+        </form>
+
+        <div style={{ marginTop: "30px", textAlign: "center" }}>
+          <button
+            type="button"
+            className="modern-action-btn change-password-btn"
+            onClick={openChangePasswordModal}
+          >
+            Đổi mật khẩu
+          </button>
+        </div>
+      </div>
+
+      {/* Change Password Modal */}
+      {showChangePasswordModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <button
+              className="modal-close-btn"
+              onClick={closeChangePasswordModal}
+            >
+              &times;
+            </button>
+            <h3>Đổi mật khẩu</h3>
+            {error && <p className="status-message error-text">{error}</p>}
+            {message && (
+              <p className="status-message success-text">{message}</p>
+            )}
+            <form
+              onSubmit={handleChangePasswordSubmit}
+              className="modern-auth-form"
+            >
+              <input
+                type="password"
+                value={oldPassword}
+                onChange={(e) => setOldPassword(e.target.value)}
+                placeholder="Mật khẩu cũ"
+                className="modern-input-field"
+                required
+              />
+              <input
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Mật khẩu mới"
+                className="modern-input-field"
+                required
+              />
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Xác nhận mật khẩu mới"
+                className="modern-input-field"
+                required
+              />
+              <button
+                type="submit"
+                className="modern-action-btn change-password-btn"
+              >
+                Đổi Mật khẩu
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

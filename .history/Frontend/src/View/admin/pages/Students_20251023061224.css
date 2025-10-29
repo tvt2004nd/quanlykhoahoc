@@ -1,0 +1,56 @@
+.admin-page {
+  padding: 30px 40px;
+  background: #fafcff;
+  min-height: 100vh;
+}
+
+.admin-page h1 {
+  color: #1890ff;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.ant-table-cell {
+  vertical-align: middle !important;
+}
+
+.avatar-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e6e6e6;
+  background: #f3f3f3;
+}
+
+.student-modal-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #1890ff;
+  object-fit: cover;
+  margin-right: 16px;
+  background: #f2f2fa;
+}
+
+.student-modal-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.student-modal-details {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    padding: 10px;
+  }
+  .student-modal-avatar {
+    width: 64px;
+    height: 64px;
+  }
+}

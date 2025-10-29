@@ -1,0 +1,68 @@
+/* src/View/student/layouts/StudentLayout.css */
+/* Updated to match TeacherLayout structure and responsiveness */
+
+:root {
+  --student-secondary-bg: #ecf0f1; /* Light grey for overall background */
+  /* Re-use header/footer heights from StudentHeader/StudentFooter CSS files */
+}
+
+.student-layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--student-secondary-bg);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.student-main-content {
+  flex-grow: 1; /* Allows main content to fill available space */
+  width: 100%; /* Ensure it takes full available horizontal width */
+  box-sizing: border-box;
+  padding: 0; /* Remove internal padding, handled by page-content-wrapper */
+  background-color: #ffffff; /* White background for the entire main content area */
+}
+
+/* Class to be applied to the top-level container of individual student pages */
+/* This wrapper will now only handle vertical padding and the top padding compensation.
+   Its content will naturally expand to 100% width of the main-content. */
+.student-page-content-wrapper {
+  /* No max-width here. Let it fill 100% of the student-main-content's width. */
+  width: 100%;
+  box-sizing: border-box; /* Include padding in width calculation */
+
+  /* Default horizontal padding for the *content inside* the wrapper */
+  /* This padding will match the horizontal padding of the header's content wrapper */
+  padding-left: 30px;
+  padding-right: 30px;
+
+  /* Compensation for fixed header height */
+  padding-top: calc(var(--student-header-desktop-height, 80px) + 40px);
+  padding-bottom: 40px; /* Add bottom padding */
+
+  /* min-height calculation is still useful to push the footer down */
+  min-height: calc(
+    100vh - var(--student-header-desktop-height, 80px) -
+      var(--student-footer-desktop-height, 80px)
+  );
+}
+
+/* Responsive adjustments for padding-top and horizontal padding */
+@media (max-width: 992px) {
+  .student-page-content-wrapper {
+    padding-left: 25px; /* Adjust horizontal padding for tablet */
+    padding-right: 25px; /* Adjust horizontal padding for tablet */
+    padding-top: calc(var(--student-header-tablet-height, 120px) + 25px);
+    padding-bottom: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-page-content-wrapper {
+    padding-left: 15px; /* Adjust horizontal padding for mobile */
+    padding-right: 15px; /* Adjust horizontal padding for mobile */
+    padding-top: calc(var(--student-header-mobile-height, 55px) + 20px);
+    padding-bottom: 20px;
+  }
+}

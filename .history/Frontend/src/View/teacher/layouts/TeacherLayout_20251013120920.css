@@ -1,0 +1,13 @@
+/* TeacherLayout.css */
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Đảm bảo footer luôn ở dưới cùng */
+}
+
+.teacher-main-content {
+  flex-grow: 1; /* Cho phép nội dung chính chiếm không gian còn lại */
+  padding: 20px 0; /* Khoảng đệm trên dưới, ngang bằng 0 vì nội dung sẽ tự căn giữa/đệm */
+  width: 100%; /* Đảm bảo chiếm toàn bộ chiều rộng */
+  box-sizing: border-box; /* Bao gồm padding vào chiều rộng */
+}

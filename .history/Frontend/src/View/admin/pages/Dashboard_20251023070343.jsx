@@ -1,0 +1,341 @@
+import React, { useEffect, useState } from "react";
+import { apiFetch } from "../../../utils/api";
+
+// Import and Register Chart.js components
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+  ArcElement,
+  PointElement,
+  LineElement,
+} from "chart.js";
+import { Bar, Pie, Line } from "react-chartjs-2";
+
+// Register the components Chart.js needs
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+  ArcElement,
+  PointElement,
+  LineElement
+);
+
+import "./Dashboard.css"; // Custom styles
+
+function Dashboard() {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [dashboardData, setDashboardData] = useState(null);
+
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        setLoading(true);
+        const data = await apiFetch("/admin/statistics/dashboard");
+        setDashboardData(data);
+      } catch (err) {
+        console.error("Failed to fetch dashboard data:", err);
+        setError(err.message || "Không thể tải dữ liệu bảng điều khiển.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDashboardData();
+  }, []);
+
+  if (loading) {
+    return <div className="admin-page">Đang tải bảng điều khiển...</div>;
+  }
+
+  if (error) {
+    return <div className="admin-page error-message">Lỗi: {error}</div>;
+  }
+
+  if (!dashboardData) {
+    return (
+      <div className="admin-page">Không có dữ liệu bảng điều khiển nào.</div>
+    );
+  }
+
+  const { overview, monthlyRevenueChart, userRoleChart, topCourses } =
+    dashboardData;
+
+  // --- Chart.js Data & Options ---
+
+  // Biểu đồ Doanh thu hàng tháng (Line chart for trend)
+  const monthlyRevenueData = {
+    labels: Object.keys(monthlyRevenueChart),
+    datasets: [
+      {
+        label: "Tổng Doanh thu",
+        data: Object.values(monthlyRevenueChart),
+        borderColor: "rgb(75, 192, 192)",
+        backgroundColor: "rgba(75, 192, 192, 0.5)",
+        tension: 0.4,
+        fill: true,
+      },
+    ],
+  };
+
+  const monthlyRevenueOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top",
+        labels: {
+          font: {
+            size: 14,
+          },
+        },
+      },
+      title: {
+        display: true,
+        text: "Doanh thu hàng tháng (12 tháng gần nhất)",
+        font: {
+          size: 18,
+          weight: "bold",
+        },
+        color: "#333",
+      },
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            let label = context.dataset.label || "";
+            if (label) {
+              label += ": ";
+            }
+            if (context.parsed.y !== null) {
+              label += context.parsed.y.toLocaleString("vi-VN", {
+                style: "currency",
+                currency: "VND",
+              });
+            }
+            return label;
+          },
+        },
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Doanh thu (VND)",
+          font: {
+            size: 14,
+          },
+        },
+        ticks: {
+          callback: function (value, _index, _values) {
+            // Fixed: using _index, _values
+            return value.toLocaleString("vi-VN");
+          },
+          font: {
+            size: 12,
+          },
+        },
+      },
+      x: {
+        title: {
+          display: true,
+          text: "Tháng",
+          font: {
+            size: 14,
+          },
+        },
+        ticks: {
+          font: {
+            size: 12,
+          },
+        },
+      },
+    },
+  };
+
+  // Biểu đồ Vai trò người dùng (Pie)
+  const userRoleData = {
+    labels: Object.keys(userRoleChart).map((role) => {
+      if (role === "STUDENT") return "Học viên";
+      if (role === "TEACHER") return "Giáo viên";
+      if (role === "ADMIN") return "Quản trị viên";
+      return role;
+    }),
+    datasets: [
+      {
+        data: Object.values(userRoleChart),
+        backgroundColor: [
+          "#28a745", // Học viên (Green)
+          "#ffc107", // Giáo viên (Yellow)
+          "#dc3545", // Quản trị viên (Red)
+        ],
+        hoverOffset: 4,
+      },
+    ],
+  };
+
+  const userRoleOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "right",
+        labels: {
+          font: {
+            size: 14,
+          },
+          // generateLabels function is commented out as it caused issues and is not strictly needed
+          // with Chart.js default legend generation for simple pie charts.
+        },
+      },
+      title: {
+        display: true,
+        text: "Người dùng theo vai trò",
+        font: {
+          size: 18,
+          weight: "bold",
+        },
+        color: "#333",
+      },
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            let label = context.label || "";
+            if (label) {
+              label += ": ";
+            }
+            if (context.parsed !== null) {
+              const value = context.parsed;
+              const total = context.dataset.data.reduce(
+                (acc, curr) => acc + curr,
+                0
+              );
+              const percentage = ((value / total) * 100).toFixed(2);
+              label += `${value} (${percentage}%)`;
+            }
+            return label;
+          },
+        },
+      },
+    },
+  };
+
+  return (
+    <div className="admin-page dashboard-container">
+      <h1>Bảng Điều Khiển Quản Trị</h1>
+      <p>Chào mừng bạn đến với bảng điều khiển quản trị!</p>
+
+      <section className="dashboard-section overview-cards">
+        <h2>Tổng Quan</h2>
+        <div className="card-grid">
+          <div className="dashboard-card">
+            <h3>Tổng Số Người Dùng</h3>
+            <p>{overview.totalUsers}</p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Tổng Số Giáo Viên</h3>
+            <p>{overview.totalTeachers}</p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Tổng Số Học Viên</h3>
+            <p>{overview.totalStudents}</p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Tổng Số Khóa Học</h3>
+            <p>{overview.totalCourses}</p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Tổng Doanh Thu</h3>
+            <p>
+              {overview.totalRevenue.toLocaleString("vi-VN", {
+                style: "currency",
+                currency: "VND",
+              })}
+            </p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Doanh Thu Tháng Hiện Tại</h3>
+            <p>
+              {overview.currentMonthRevenue.toLocaleString("vi-VN", {
+                style: "currency",
+                currency: "VND",
+              })}
+            </p>
+          </div>
+          <div className="dashboard-card">
+            <h3>Đánh Giá Trung Bình</h3>
+            <p>
+              {overview.averageRating
+                ? overview.averageRating.toFixed(2)
+                : "Chưa có"}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="dashboard-section chart-row">
+        <div className="chart-wrapper line-chart-wrapper">
+          <Line data={monthlyRevenueData} options={monthlyRevenueOptions} />
+        </div>
+        <div className="chart-wrapper pie-chart-wrapper">
+          <Pie data={userRoleData} options={userRoleOptions} />
+        </div>
+      </section>
+
+      <section className="dashboard-section top-courses-section">
+        <h2>Top 5 Khóa Học Bán Chạy Nhất</h2>
+        <div className="table-responsive">
+          <table className="dashboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ảnh</th>
+                <th>Tên Khóa Học</th>
+                <th>Giáo Viên</th>
+                <th>Lượt Đăng Ký</th>
+                <th>Giá</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topCourses.map((course, index) => (
+                <tr key={course.id}>
+                  <td>{index + 1}</td>
+                  <td>
+                    {course.image && (
+                      <img
+                        src={course.image}
+                        alt={course.name}
+                        className="course-thumbnail"
+                      />
+                    )}
+                  </td>
+                  <td>{course.name}</td>
+                  <td>{course.teacher}</td>
+                  <td>{course.enrollments}</td>
+                  <td>
+                    {course.price.toLocaleString("vi-VN", {
+                      style: "currency",
+                      currency: "VND",
+                    })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default Dashboard;

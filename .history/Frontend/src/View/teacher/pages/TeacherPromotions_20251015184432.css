@@ -1,0 +1,265 @@
+/* src/View/teacher/pages/TeacherPromotions.css */
+
+.teacher-promotions-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: #f9fbfd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.teacher-promotions-container h1 {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.promotion-form-card,
+.promotion-list-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.promotion-form-card h2,
+.promotion-list-card h2 {
+  font-size: 1.8em;
+  color: #007bff;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.promotion-form .form-group {
+  margin-bottom: 20px;
+}
+
+.promotion-form .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.promotion-form .form-group input[type="text"],
+.promotion-form .form-group input[type="number"],
+.promotion-form .form-group input[type="date"] {
+  width: calc(100% - 20px);
+  padding: 12px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 1em;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.promotion-form .form-group input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.promotion-form .checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.promotion-form .checkbox-group input[type="checkbox"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.promotion-form .checkbox-group label {
+  margin-bottom: 0; /* Override default label margin */
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  box-shadow: 0 4px 10px rgba(108, 117, 125, 0.3);
+}
+
+.promotion-list {
+  list-style: none;
+  padding: 0;
+}
+
+.promotion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fefefe;
+  transition: all 0.2s ease-in-out;
+}
+
+.promotion-item.inactive {
+  opacity: 0.7;
+  background-color: #f0f0f0;
+  border-left: 5px solid #ccc;
+}
+.promotion-item:not(.inactive) {
+  border-left: 5px solid #007bff;
+}
+
+.promotion-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.promotion-info h3 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promotion-info p {
+  margin: 3px 0;
+  color: #666;
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.promotion-info p strong {
+  color: #007bff;
+}
+
+.status-active {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.status-inactive {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.promotion-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid #ced4da;
+  color: #555;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-icon:hover {
+  background-color: #e9ecef;
+}
+
+.btn-edit {
+  color: #ffc107;
+  border-color: #ffc107;
+}
+.btn-edit:hover {
+  background-color: #ffc107;
+  color: white;
+}
+
+.btn-delete {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+.btn-delete:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teacher-promotions-container {
+    margin: 10px;
+    padding: 15px;
+  }
+  .teacher-promotions-container h1 {
+    font-size: 1.8em;
+  }
+  .promotion-form-card h2,
+  .promotion-list-card h2 {
+    font-size: 1.5em;
+  }
+  .promotion-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .promotion-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,406 @@
+/* ==========================
+Color Palette
+========================== */
+:root {
+  --primary-color: #6a5acd; /* Thistle Purple - A soft, elegant purple */
+  --secondary-color: #8a2be2; /* Blue Violet - A deeper, richer purple */
+  --text-dark: #2c3e50; /* Darker text for better readability */
+  --text-light: #7f8c8d; /* Lighter text for secondary info */
+  --bg-light: #ffffff; /* Pure white background for form pane */
+  --bg-gradient-start: #a3c2f0; /* Soft blue for gradient start */
+  --bg-gradient-end: #b3a0f7; /* Lavender purple for gradient end */
+  --border-light: #e0e0e0; /* Light grey border */
+  --error-color: #e74c3c; /* Alizarin Red */
+  --success-color: #2ecc71; /* Emerald Green */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================
+General Setup & Modern Split Container
+========================== */
+html,
+body,
+#root {
+  /* Đảm bảo HTML, body và #root chiếm toàn bộ chiều cao */
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh; /* Đảm bảo chiều cao tối thiểu của body là 100% viewport height */
+  display: flex;
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  color: var(--text-dark);
+  overflow: hidden; /* Ngăn cuộn trang */
+}
+
+.modern-split-container {
+  display: flex;
+  width: 900px; /* Chiều rộng tổng thể cho desktop */
+  height: 550px; /* Chiều cao cố định cho giao diện desktop */
+  background-color: var(--bg-light);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px var(--shadow-color); /* Bóng mềm mại hơn */
+  animation: slideIn 0.8s ease-out forwards; /* Hiệu ứng xuất hiện */
+  position: relative;
+  /* Thêm max-width để form không quá lớn trên màn hình rất rộng */
+  max-width: 90vw; /* Giới hạn chiều rộng tối đa là 90% viewport width */
+  max-height: 90vh; /* Giới hạn chiều cao tối đa là 90% viewport height */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* -------------------------------------
+FORM PANE (Left Side - White Background)
+------------------------------------- */
+.form-pane {
+  flex: 1; /* Chiếm 50% không gian */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Căn giữa nội dung form theo chiều dọc */
+  align-items: center; /* Căn giữa nội dung form theo chiều ngang */
+  text-align: center;
+  position: relative;
+}
+
+.form-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 35px;
+  letter-spacing: 0.8px;
+}
+
+.modern-auth-form {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.modern-input-field {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-size: 16px;
+  color: var(--text-dark);
+  background-color: #fcfcfc;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.modern-input-field::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.modern-input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(106, 90, 205, 0.25);
+  outline: none;
+}
+
+.modern-action-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--primary-color);
+  color: var(--bg-light);
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 10px 25px rgba(106, 90, 205, 0.3);
+}
+
+.modern-action-btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(138, 43, 226, 0.4);
+}
+
+.modern-action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(106, 90, 205, 0.2);
+}
+
+.form-footer-links {
+  margin-top: 35px;
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.form-footer-links p {
+  color: var(--text-light);
+}
+
+.modern-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.modern-link:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* Messages */
+.error-text {
+  color: var(--error-color);
+  margin-top: 15px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.success-text {
+  color: var(--success-color);
+  margin-top: 15px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------
+WELCOME SECTION (Right Side - Image Background)
+------------------------------------- */
+.welcome-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Căn giữa nội dung theo chiều dọc */
+  align-items: center; /* Căn giữa nội dung theo chiều ngang */
+  padding: 40px;
+  color: var(--text-dark); /* Đổi màu chữ sang tối cho dễ đọc trên nền sáng */
+  text-shadow: none; /* Bỏ bóng chữ nếu nền sáng */
+  position: relative;
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    #e0f2f7,
+    #c1dff0
+  ); /* Nền màu nhẹ nhàng hơn cho phần chào mừng */
+  border-left: 1px solid var(--border-light); /* Thêm đường viền nhẹ */
+  text-align: center; /* Căn giữa text trong welcome section */
+}
+
+/* Lớp phủ (overlay) - Giảm độ đậm hoặc loại bỏ nếu không cần */
+.welcome-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0) 60%
+  ); /* Overlay nhẹ hơn */
+  z-index: 1;
+}
+
+.welcome-text,
+.welcome-subtext {
+  position: relative;
+  z-index: 2;
+  color: var(--text-dark); /* Đảm bảo màu chữ vẫn tối */
+  margin-top: 15px; /* Điều chỉnh khoảng cách */
+}
+
+.welcome-text {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.welcome-subtext {
+  font-size: 16px;
+  opacity: 0.9;
+  max-width: 80%;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* CSS mới cho hình ảnh minh họa */
+.welcome-illustration {
+  max-width: 80%; /* Giới hạn kích thước ảnh */
+  height: auto;
+  margin-bottom: 20px; /* Khoảng cách dưới ảnh */
+  object-fit: contain; /* Đảm bảo ảnh không bị cắt */
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================
+Responsive Design
+========================== */
+@media (max-width: 880px) {
+  .modern-split-container {
+    flex-direction: column;
+    width: 90%;
+    height: auto; /* Cho phép chiều cao tự điều chỉnh */
+    min-height: 90vh; /* Đảm bảo nó chiếm phần lớn chiều cao viewport */
+    max-width: 450px; /* Chiều rộng tối đa cho tablet portrait */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .form-pane {
+    padding: 30px;
+    order: 2; /* Form nằm dưới phần chào mừng */
+  }
+
+  .form-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .modern-auth-form {
+    max-width: 300px;
+  }
+
+  .welcome-section {
+    order: 1; /* Phần chào mừng nằm trên form */
+    height: 250px; /* Chiều cao cố định cho phần chào mừng trên mobile/tablet */
+    padding: 30px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .welcome-illustration {
+    max-width: 60%;
+    margin-bottom: 15px;
+  }
+  .welcome-text {
+    font-size: 28px;
+  }
+  .welcome-subtext {
+    font-size: 15px;
+  }
+
+  .form-footer-links {
+    margin-top: 30px;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-split-container {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body {
+    align-items: flex-start; /* Form bắt đầu từ trên cùng trên mobile rất nhỏ */
+    background: var(--bg-light); /* Nền trắng toàn bộ */
+  }
+
+  .form-pane {
+    padding: 25px 20px;
+  }
+
+  .form-title {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .modern-auth-form {
+    max-width: 280px;
+  }
+
+  .welcome-section {
+    height: 200px;
+    padding: 25px;
+  }
+  .welcome-illustration {
+    max-width: 70%;
+    margin-bottom: 10px;
+  }
+  .welcome-text {
+    font-size: 24px;
+  }
+  .welcome-subtext {
+    font-size: 14px;
+  }
+}
+
+/* ==========================
+STYLE FOR SINGLE FORM (REGISTER)
+========================== */
+.modern-split-container.single-form-view {
+  width: 450px;
+  height: auto;
+  min-height: 600px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modern-split-container.single-form-view .form-pane {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  padding: 40px;
+}
+
+.modern-split-container.single-form-view .welcome-section {
+  display: none;
+}
+
+.modern-auth-form.register-form {
+  gap: 18px;
+}
+
+.modern-auth-form.register-form .modern-action-btn {
+  margin-top: 20px;
+}
+
+.form-pane .form-footer-links {
+  margin-top: 30px;
+}

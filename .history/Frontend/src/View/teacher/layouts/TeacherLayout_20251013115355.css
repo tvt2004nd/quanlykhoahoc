@@ -1,0 +1,40 @@
+/* TeacherLayout.css */
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full viewport height */
+  background-color: #f8f9fa; /* Light background for the whole app */
+  font-family: "Inter", sans-serif; /* Modern, clean font */
+}
+
+/* No teacher-content-wrapper anymore */
+
+.teacher-main-content {
+  flex-grow: 1; /* Allows main content to grow and push footer down */
+  padding: 30px; /* Consistent padding around content */
+  overflow-y: auto; /* Enable scrolling for main content if needed */
+  width: 100%; /* Ensure it takes full width */
+  max-width: 1400px; /* Limit content width for better readability on very large screens */
+  margin: 0 auto; /* Center the main content area */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .teacher-main-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .teacher-main-content {
+    padding: 15px;
+  }
+}

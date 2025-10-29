@@ -1,0 +1,95 @@
+/* ====================================
+   HEADER STYLES (Cải thiện đáng kể)
+   ==================================== */
+.admin-header {
+  background-color: var(--bg-header); /* Màu nền đậm hơn */
+  color: #ecf0f1; /* Màu chữ trắng ngà */
+  padding: 1.2rem 2.5rem; /* Tăng padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-medium); /* Đổ bóng rõ ràng hơn */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-icon {
+  font-size: 2rem; /* Tăng kích thước icon */
+  margin-right: 0.8rem;
+  color: var(--accent-color); /* Màu icon nổi bật */
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.7rem; /* Tăng kích thước tiêu đề */
+  font-weight: 700; /* In đậm hơn */
+  letter-spacing: 0.5px;
+}
+
+.logout-btn {
+  background-color: var(--primary-color); /* Nền xanh cho nút logout */
+  color: #ffffff;
+  border: none; /* Bỏ viền */
+  padding: 0.7rem 1.5rem; /* Tăng padding */
+  border-radius: 6px; /* Bo góc mềm mại hơn */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.logout-btn:hover {
+  background-color: #367bbf; /* Màu xanh đậm hơn khi hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px); /* Hiệu ứng nhấc nhẹ */
+}
+
+.logout-btn .icon {
+  margin-right: 0.7rem;
+  font-size: 1.1rem;
+}
+
+/* ====================================
+   FOOTER STYLES (Cải thiện)
+   ==================================== */
+.admin-footer {
+  background-color: var(--bg-sidebar); /* Nền trắng */
+  color: var(--text-light); /* Chữ xám nhẹ */
+  padding: 1.2rem 2.5rem; /* Tăng padding */
+  text-align: center;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border-color); /* Viền trên mỏng */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.03); /* Đổ bóng nhẹ lên trên */
+}
+
+.admin-footer p {
+  margin: 0;
+}
+
+.footer-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--primary-color); /* Link footer đổi màu khi hover */
+}
+
+.separator {
+  margin: 0 0.8rem; /* Tăng khoảng cách dấu phân cách */
+  color: var(--border-color);
+}

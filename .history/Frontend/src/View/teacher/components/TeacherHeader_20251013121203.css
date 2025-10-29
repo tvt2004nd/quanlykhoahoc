@@ -1,0 +1,96 @@
+/* TeacherHeader.css */
+.teacher-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px; /* Giữ padding ngang 40px nhất quán */
+  background-color: #fff;
+  border-bottom: 1px solid #d1d7dc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.teacher-logo {
+  font-size: 22px; /* Lớn hơn một chút */
+  color: #a435f0;
+  font-weight: 800; /* Đậm hơn */
+  text-transform: uppercase; /* Chữ hoa */
+}
+
+.teacher-logo svg {
+  color: #5624d0;
+  margin-right: 6px;
+}
+
+.nav-item {
+  font-size: 15px; /* Kích thước chữ chuẩn hơn */
+  color: #505763; /* Màu chữ hơi xám */
+  font-weight: 500;
+  padding: 10px 12px; /* Tăng padding để dễ click */
+  border-radius: 4px; /* Bo góc nhẹ */
+}
+
+.nav-item:hover {
+  background-color: #f7f9fa; /* Nền nhẹ khi hover */
+  color: #a435f0;
+}
+
+.nav-item.active {
+  color: #a435f0;
+  background-color: #f0e6fa; /* Nền tím nhạt khi active */
+}
+
+/* Bỏ hiệu ứng gạch chân nếu bạn muốn sự đơn giản của nền màu */
+.nav-item::after {
+  display: none;
+}
+
+.teacher-avatar {
+  width: 36px; /* Nhỏ hơn một chút */
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+.teacher-name {
+  font-size: 15px;
+  color: #1c1d1f;
+  margin-right: 8px;
+}
+
+.profile-toggle {
+  padding: 5px 8px;
+}
+.dropdown-menu {
+  /* Giữ nguyên */
+  min-width: 220px;
+}
+.dropdown-item {
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+/* Media queries cho di động */
+@media (max-width: 768px) {
+  .teacher-navbar {
+    padding: 10px 15px;
+  }
+  .teacher-navbar-left {
+    flex-direction: column; /* Xếp logo và nav links dọc */
+    align-items: flex-start;
+  }
+  .teacher-logo {
+    margin-bottom: 10px;
+    margin-right: 0;
+  }
+  .teacher-nav-links {
+    flex-wrap: wrap; /* Cho phép các nav item xuống dòng */
+    gap: 10px;
+  }
+  .teacher-name {
+    display: none; /* Ẩn tên giáo viên trên di động để tiết kiệm không gian */
+  }
+}

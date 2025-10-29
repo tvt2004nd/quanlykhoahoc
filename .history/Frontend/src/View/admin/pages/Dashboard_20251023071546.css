@@ -1,0 +1,335 @@
+/* General Admin Page Styling */
+.admin-dashboard-admin-page {
+  padding: 20px;
+  background-color: #f0f2f5; /* Light grey background for a modern feel */
+  min-height: 100vh;
+  color: #333;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+}
+
+.admin-dashboard-dashboard-container {
+  width: 1500px; /* Max width cho container */
+  margin: 0 auto; /* Căn giữa container */
+  background-color: #ffffff;
+  border-radius: 12px; /* Slightly more rounded corners */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* More prominent shadow */
+  padding: 30px;
+}
+
+.admin-dashboard-admin-page h1 {
+  color: #2c3e50; /* Darker blue-grey for main title */
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 2.5rem; /* Larger main title */
+  font-weight: 700;
+}
+
+.admin-dashboard-admin-page p {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #607d8b; /* Muted grey for description */
+  font-size: 1.1rem;
+}
+
+.admin-dashboard-error-message {
+  color: #e74c3c; /* Red for error messages */
+  font-weight: bold;
+  text-align: center;
+  padding: 20px;
+  background-color: #fdeded;
+  border-radius: 8px;
+}
+
+/* Dashboard Sections */
+.admin-dashboard-dashboard-section {
+  margin-bottom: 40px;
+  border-bottom: 1px solid #e0e0e0; /* Lighter border */
+  padding-bottom: 30px;
+}
+
+.admin-dashboard-dashboard-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.admin-dashboard-dashboard-section h2 {
+  color: #34495e; /* Dark blue-grey for section titles */
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Overview Cards */
+.admin-dashboard-overview-cards .admin-dashboard-card-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(200px, 1fr)
+  ); /* 4 cột trên màn hình lớn */
+  gap: 25px; /* Increased gap */
+  margin-bottom: 25px; /* Khoảng cách giữa 2 hàng thẻ */
+}
+
+/* Điều chỉnh lại cho hàng thứ 2 của overview cards để có 3 cột */
+.admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  ); /* 3 cột trên màn hình lớn */
+}
+
+.admin-dashboard-dashboard-card {
+  background-color: #ffffff;
+  border-radius: 10px; /* Slightly more rounded */
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border: 1px solid #e0e0e0;
+}
+
+.admin-dashboard-dashboard-card:hover {
+  transform: translateY(-8px); /* More pronounced lift effect */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-dashboard-card h3 {
+  font-size: 1.2rem;
+  color: #3498db; /* A vibrant blue for card headings */
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.admin-dashboard-dashboard-card p {
+  font-size: 2rem; /* Larger numbers */
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* Chart Section - Row Layout */
+.admin-dashboard-chart-row {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 30px; /* Space between charts */
+  justify-content: center; /* Center charts when they wrap */
+  align-items: flex-start; /* Align charts at the top */
+  padding: 20px; /* Padding around the chart row */
+  background-color: #ffffff; /* White background for charts */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.admin-dashboard-chart-wrapper {
+  flex: 1; /* Allow charts to grow and shrink */
+  min-width: 400px; /* Minimum width for charts before wrapping */
+  max-width: 700px; /* Max width to keep them from becoming too wide */
+  height: 400px; /* Fixed height for consistent chart size */
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex; /* Use flex to center chart canvas */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ensure chart canvas takes full available space in wrapper */
+.admin-dashboard-chart-wrapper canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Top Courses Table */
+.admin-dashboard-top-courses-section {
+  overflow-x: auto;
+  padding-bottom: 10px; /* Add some space below the table */
+}
+
+.admin-dashboard-dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-dashboard-dashboard-table th,
+.admin-dashboard-dashboard-table td {
+  padding: 15px 20px; /* Increased padding */
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.admin-dashboard-dashboard-table th {
+  background-color: #3498db; /* Match card heading blue */
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.admin-dashboard-dashboard-table tbody tr:nth-child(even) {
+  background-color: #f9fbfd; /* Very light blue for even rows */
+}
+
+.admin-dashboard-dashboard-table tbody tr:hover {
+  background-color: #e8f4fd; /* Lighter blue on hover */
+  cursor: pointer;
+}
+
+.admin-dashboard-course-thumbnail {
+  width: 70px; /* Slightly larger thumbnail */
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px; /* Slightly more rounded */
+  vertical-align: middle;
+  margin-right: 15px;
+  border: 1px solid #eee; /* Subtle border for images */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .admin-dashboard-chart-row {
+    flex-direction: column; /* Stack charts vertically on smaller wide screens */
+    align-items: center;
+  }
+  .admin-dashboard-chart-wrapper {
+    min-width: unset; /* Remove min-width to allow more flexibility */
+    width: 90%; /* Take more width on medium screens */
+    max-width: 600px; /* Limit max width for readability */
+  }
+
+  /* Điều chỉnh overview cards trên màn hình trung bình */
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    ); /* Ví dụ: 3 cột */
+  }
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(200px, 1fr)
+    ); /* Ví dụ: 2-3 cột */
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard-dashboard-container {
+    padding: 20px;
+  }
+
+  .admin-dashboard-admin-page h1 {
+    font-size: 2rem;
+  }
+
+  .admin-dashboard-dashboard-section h2 {
+    font-size: 1.7rem;
+  }
+
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(160px, 1fr)
+    ); /* Trên mobile, có thể chỉ 1-2 cột */
+  }
+
+  .admin-dashboard-dashboard-card h3 {
+    font-size: 1rem;
+  }
+
+  .admin-dashboard-dashboard-card p {
+    font-size: 1.6rem;
+  }
+
+  .admin-dashboard-dashboard-table th,
+  .admin-dashboard-dashboard-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .admin-dashboard-course-thumbnail {
+    width: 50px;
+    height: 35px;
+  }
+
+  .admin-dashboard-chart-wrapper {
+    height: 350px; /* Adjust chart height for smaller screens */
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard-admin-page {
+    padding: 15px;
+  }
+
+  .admin-dashboard-dashboard-container {
+    padding: 15px;
+  }
+
+  .admin-dashboard-admin-page h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard-admin-page p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .admin-dashboard-dashboard-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid,
+  .admin-dashboard-overview-cards .admin-dashboard-card-grid-row-2 {
+    grid-template-columns: 1fr; /* Stack cards vertically on very small screens */
+    gap: 12px;
+    margin-bottom: 12px; /* Khoảng cách giữa các hàng card */
+  }
+
+  .admin-dashboard-dashboard-card p {
+    font-size: 1.4rem;
+  }
+
+  .admin-dashboard-chart-wrapper {
+    width: 100%;
+    height: 300px; /* Further adjust chart height */
+    padding: 10px;
+  }
+
+  .admin-dashboard-dashboard-table th,
+  .admin-dashboard-dashboard-table td {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .admin-dashboard-course-thumbnail {
+    width: 40px;
+    height: 30px;
+    margin-right: 8px;
+  }
+}
+
+/* Specific styling for chartjs tooltips and legends for better font consistency */
+.chartjs-tooltip {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.chartjs-legend li span {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 14px !important;
+}

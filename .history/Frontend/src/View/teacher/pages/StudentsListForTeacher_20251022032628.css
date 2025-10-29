@@ -1,0 +1,367 @@
+/* General container */
+.students-list-page {
+  font-family: "Arial", sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.teacher-students-hero {
+  position: relative;
+  height: 350px; /* Chiều cao của hero section */
+  background: url("https://via.placeholder.com/1500x500/007bff/ffffff?text=Teacher+Students")
+    no-repeat center center/cover; /* Ảnh nền đẹp hơn */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 40px;
+  border-radius: 8px; /* Bo góc */
+  overflow: hidden; /* Đảm bảo overlay không tràn ra ngoài */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Lớp phủ tối mờ */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.teacher-students-hero h1 {
+  font-size: 3.5em;
+  margin-bottom: 15px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.teacher-students-hero p {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+.hero-cta {
+  background-color: #ffc107; /* Màu vàng nổi bật */
+  color: #212529;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.hero-cta:hover {
+  background-color: #e0a800;
+  transform: translateY(-2px);
+}
+
+/* Main Content Section */
+.students-list-content {
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5em;
+  color: #007bff; /* Màu xanh chủ đạo */
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #007bff;
+  border-radius: 2px;
+}
+
+.no-students-message {
+  text-align: center;
+  font-size: 1.2em;
+  color: #6c757d;
+  padding: 50px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.error-message {
+  text-align: center;
+  font-size: 1.2em;
+  color: #dc3545;
+  padding: 50px;
+  background-color: #ffe5e5;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #dc3545;
+}
+
+/* Students Grid */
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Student Card */
+.student-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.student-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.student-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 4px solid #007bff; /* Viền avatar */
+  box-shadow: 0 0 0 5px rgba(0, 123, 255, 0.2); /* Hiệu ứng vòng sáng */
+}
+
+.student-info {
+  width: 100%;
+}
+
+.student-name {
+  font-size: 1.8em;
+  color: #343a40;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.student-email,
+.student-phone {
+  font-size: 1em;
+  color: #6c757d;
+  margin-bottom: 5px;
+  word-wrap: break-word; /* Đảm bảo email dài không làm tràn */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .teacher-students-hero h1 {
+    font-size: 2.5em;
+  }
+  .teacher-students-hero p {
+    font-size: 1em;
+  }
+  .hero-cta {
+    padding: 10px 25px;
+    font-size: 1em;
+  }
+  .section-title {
+    font-size: 2em;
+  }
+  .students-list-content {
+    padding: 20px;
+  }
+  .students-grid {
+    grid-template-columns: 1fr; /* Một cột trên màn hình nhỏ */
+  }
+}
+/* ... (Giữ nguyên các styles hiện có cho Hero Section, Students Grid, Student Card) ... */
+
+/* Thêm styles cho nút xem chi tiết trong student card */
+.student-card .detail-button {
+  background-color: var(--primary); /* Sử dụng màu chính */
+  color: #fff;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.9em;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.student-card .detail-button:hover {
+  background-color: var(--accent); /* Màu nhấn khi hover */
+  transform: translateY(-2px);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; /* Đảm bảo modal nằm trên tất cả */
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  max-width: 700px;
+  width: 90%;
+  max-height: 90vh; /* Giới hạn chiều cao */
+  overflow-y: auto; /* Cuộn nếu nội dung quá dài */
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Modal Header */
+.modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid var(--primary);
+}
+
+.modal-title {
+  font-size: 2em;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.modal-subtitle {
+  font-size: 1.1em;
+  color: var(--text-light);
+}
+
+/* Modal Close Button */
+.modal-close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5em;
+  color: var(--text-light);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close-button:hover {
+  color: #dc3545; /* Màu đỏ khi hover */
+  transform: rotate(90deg);
+}
+
+/* Modal Body Sections */
+.modal-section {
+  margin-bottom: 25px;
+  padding: 15px 0;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.modal-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.modal-section h3 {
+  font-size: 1.4em;
+  color: var(--primary);
+  margin-bottom: 15px;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+
+.modal-section p,
+.modal-list {
+  font-size: 1em;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.modal-list {
+  list-style-type: disc;
+  margin-left: 20px;
+  padding-left: 0;
+}
+
+.modal-list li {
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive for Modal */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 20px;
+    width: 95%; /* Chiếm nhiều không gian hơn trên di động */
+  }
+  .modal-title {
+    font-size: 1.8em;
+  }
+  .modal-subtitle {
+    font-size: 1em;
+  }
+  .modal-section h3 {
+    font-size: 1.2em;
+  }
+}

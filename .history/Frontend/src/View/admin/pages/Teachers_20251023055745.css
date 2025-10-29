@@ -1,0 +1,107 @@
+.admin-page {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: calc(100vh - 64px); /* Adjust based on your header height */
+}
+
+.student-management-page h1 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.toolbar {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end; /* Align search to the right */
+}
+
+.students-table {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Styling */
+.ant-modal-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.student-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.student-basic-info {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.student-basic-info .ant-avatar {
+  margin-bottom: 15px;
+  border: 2px solid #1890ff;
+}
+
+.student-basic-info h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.student-basic-info p {
+  margin-bottom: 5px;
+  color: #555;
+  font-size: 16px;
+}
+
+.student-basic-info p .anticon {
+  margin-right: 8px;
+  color: #1890ff;
+}
+
+.student-sections h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-sections h3 .anticon {
+  color: #1890ff;
+}
+
+/* Ant Design Overrides for better aesthetics */
+.ant-table-thead > tr > th {
+  background-color: #e6f7ff !important; /* Light blue header */
+  font-weight: 600;
+  color: #001529;
+}
+
+.ant-btn-primary {
+  background-color: #1890ff;
+  border-color: #1890ff;
+}
+
+.ant-btn-danger {
+  background-color: #ff4d4f;
+  border-color: #ff4d4f;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: #40a9ff;
+  border-color: #40a9ff;
+}
+
+.ant-btn-danger:hover,
+.ant-btn-danger:focus {
+  background-color: #ff7875;
+  border-color: #ff7875;
+}

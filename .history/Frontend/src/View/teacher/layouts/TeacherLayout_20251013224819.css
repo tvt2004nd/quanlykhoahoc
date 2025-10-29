@@ -1,0 +1,74 @@
+/* TeacherLayout.css */
+:root {
+  --primary-bg: #f0f2f5; /* Light gray background */
+  --content-bg: #ffffff; /* White content area */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+
+  /* --- HEADER & FOOTER HEIGHTS (NO LONGER DIRECTLY USED FOR PADDING) --- */
+  /* These can still be useful for other calculations if needed, but not for padding-top/bottom */
+  --header-desktop-height: auto; /* Changed to auto */
+  --header-tablet-height: auto; /* Changed to auto */
+  --header-mobile-height: auto; /* Changed to auto */
+
+  --footer-desktop-height: auto; /* Changed to auto */
+  --footer-tablet-height: auto; /* Changed to auto */
+  --footer-mobile-height: auto; /* Changed to auto */
+
+  /* Default values (desktop first) - these are no longer directly used for padding */
+  --current-header-height: auto;
+  --current-footer-height: auto;
+}
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures layout takes full viewport height */
+  background-color: var(--primary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.teacher-main-content {
+  flex-grow: 1; /* Allows main content to take up remaining space */
+  max-width: 100%;
+  box-sizing: border-box; /* Include padding in element's total width and height */
+
+  /* REMOVED: Padding based on header/footer height */
+  /* padding-top: var(--current-header-height); */
+  /* padding-bottom: var(--current-footer-height); */
+
+  /* Add consistent vertical padding to ensure content isn't flush with header/footer */
+  padding-top: 20px; /* Adjust as needed */
+  padding-bottom: 20px; /* Adjust as needed */
+
+  padding-left: 20px; /* Default horizontal padding */
+  padding-right: 20px; /* Default horizontal padding */
+}
+
+/* Responsive adjustments for main content padding */
+@media (max-width: 900px) {
+  :root {
+    /* No longer needed to set current-header/footer-height for padding */
+    /* --current-header-height: var(--header-tablet-height); */
+    /* --current-footer-height: var(--footer-tablet-height); */
+  }
+  .teacher-main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    /* No longer needed to set current-header/footer-height for padding */
+    /* --current-header-height: var(--header-mobile-height); */
+    /* --current-footer-height: var(--footer-mobile-height); */
+  }
+  .teacher-main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

@@ -1,0 +1,105 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG
+   ==================================== */
+:root {
+  --primary-color: #007bff; /* Xanh dương */
+  --secondary-color: #6c757d; /* Xám */
+  --accent-color: #28a745; /* Xanh lá */
+  --text-color: #343a40;
+  --bg-light: #f8f9fa; /* Nền sáng */
+  --bg-dark: #343a40; /* Nền tối */
+  --shadow-base: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --sidebar-width: 250px;
+}
+
+/* ====================================
+   RESET VÀ STYLE CƠ BẢN
+   ==================================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-color);
+}
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width); /* Tạo khoảng trống cho Sidebar */
+}
+
+/* ====================================
+   SIDEBAR STYLES
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: #ffffff;
+  padding: 1rem 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+}
+
+.sidebar-title {
+  color: var(--secondary-color);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 1.5rem 0.5rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+  border-left: 5px solid transparent;
+}
+
+.sidebar-link:hover {
+  background-color: #e9ecef;
+  color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: #e9f5ff;
+  color: var(--primary-color);
+  border-left: 5px solid var(--primary-color);
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
+
+/* ====================================
+   NỘI DUNG TRANG (PAGE CONTENT)
+   ==================================== */
+.admin-page-content {
+  padding: 2rem;
+  flex-grow: 1;
+}

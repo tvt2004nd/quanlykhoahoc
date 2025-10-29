@@ -1,0 +1,52 @@
+/* StudentFooter.css */
+.student-footer {
+  background-color: #212529; /* Nền đen đậm cho footer */
+  color: #e0e0e0; /* Chữ màu xám sáng */
+  padding: 30px 40px;
+  margin-top: auto;
+  border-top: 1px solid #343a40;
+  font-size: 15px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+}
+
+.student-footer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px; /* Khoảng cách giữa các link */
+}
+
+.footer-links a {
+  color: #87ceeb; /* Màu xanh da trời cho link */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #aaddff;
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

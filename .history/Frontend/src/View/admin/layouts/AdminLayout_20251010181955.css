@@ -1,0 +1,375 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG (Kero Admin Style)
+   ==================================== */
+:root {
+  --primary-color: #3f6ad8; /* Xanh dương sâu (Kero Primary) */
+  --secondary-color: #f7b924; /* Vàng cam (Accent nổi bật) */
+  --text-dark: #333;
+  --text-light: #c5d9e2; /* Chữ Sidebar xám sáng */
+  --bg-light: #f2f4f7; /* Nền Dashboard chính */
+  --bg-sidebar: #343a40; /* Nền Sidebar Tối (Dark Slate) */
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --shadow-base: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  --border-color: #4d5359; /* Viền trong Sidebar */
+  --sidebar-width: 200px;
+  --font-family-base: "Inter", "Roboto", sans-serif;
+}
+
+/* ====================================
+   RESET VÀ STYLE CƠ BẢN
+   ==================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width);
+  transition: padding-left 0.3s ease-in-out;
+}
+
+/* ====================================
+   SIDEBAR STYLES (Dark Mode - Kero)
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: none;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-title {
+  color: var(--secondary-color); /* Tiêu đề dùng màu cam nổi bật */
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 1.5rem 1.5rem 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-left: none;
+  border-radius: 0;
+  margin: 0.1rem 0;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(63, 106, 216, 0.15);
+  color: var(--primary-color);
+}
+.sidebar-link:hover .link-icon {
+  color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: rgba(63, 106, 216, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.3rem;
+  margin-right: 1rem;
+  color: var(--text-light);
+  transition: color 0.2s;
+}
+
+.sidebar-link.active .link-icon {
+  color: #ffffff;
+}
+
+/* STYLE CHO NÚT ĐĂNG XUẤT TRONG SIDEBAR */
+.sidebar-footer {
+  padding: 1rem 1.5rem 1.5rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  border: none;
+  padding: 0.7rem 0;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 8px rgba(247, 185, 36, 0.3);
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #f5ad0f;
+  box-shadow: 0 6px 12px rgba(247, 185, 36, 0.5);
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 0.5rem;
+}
+
+/* ====================================
+   NỘI DUNG TRANG (FULL CONTENT - Sắc nét)
+   ==================================== */
+.admin-page-content {
+  padding: 0; /* Bỏ padding ngoài */
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  margin: 2rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  min-height: calc(100vh - 100px);
+  border: 1px solid #e9ecef;
+}
+
+/* ====================================
+   RESPONSIVE (Mobile)
+   ==================================== */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-main-content {
+    padding-left: 0;
+  }
+} /* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG (Kero Admin Style)
+   ==================================== */
+:root {
+  --primary-color: #3f6ad8; /* Xanh dương sâu (Kero Primary) */
+  --secondary-color: #f7b924; /* Vàng cam (Accent nổi bật) */
+  --text-dark: #333;
+  --text-light: #c5d9e2; /* Chữ Sidebar xám sáng */
+  --bg-light: #f2f4f7; /* Nền Dashboard chính */
+  --bg-sidebar: #343a40; /* Nền Sidebar Tối (Dark Slate) */
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --shadow-base: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  --border-color: #4d5359; /* Viền trong Sidebar */
+  --sidebar-width: 200px;
+  --font-family-base: "Inter", "Roboto", sans-serif;
+}
+
+/* ====================================
+   RESET VÀ STYLE CƠ BẢN
+   ==================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* ====================================
+   BỐ CỤC CHÍNH CỦA TRANG ADMIN
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width);
+  transition: padding-left 0.3s ease-in-out;
+}
+
+/* ====================================
+   SIDEBAR STYLES (Dark Mode - Kero)
+   ==================================== */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: none;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-title {
+  color: var(--secondary-color); /* Tiêu đề dùng màu cam nổi bật */
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 1.5rem 1.5rem 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-left: none;
+  border-radius: 0;
+  margin: 0.1rem 0;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(63, 106, 216, 0.15);
+  color: var(--primary-color);
+}
+.sidebar-link:hover .link-icon {
+  color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: rgba(63, 106, 216, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.link-icon {
+  font-size: 1.3rem;
+  margin-right: 1rem;
+  color: var(--text-light);
+  transition: color 0.2s;
+}
+
+.sidebar-link.active .link-icon {
+  color: #ffffff;
+}
+
+/* STYLE CHO NÚT ĐĂNG XUẤT TRONG SIDEBAR */
+.sidebar-footer {
+  padding: 1rem 1.5rem 1.5rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.logout-btn-sidebar {
+  width: 100%;
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  border: none;
+  padding: 0.7rem 0;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 8px rgba(247, 185, 36, 0.3);
+}
+
+.logout-btn-sidebar:hover {
+  background-color: #f5ad0f;
+  box-shadow: 0 6px 12px rgba(247, 185, 36, 0.5);
+}
+
+.logout-btn-sidebar .icon {
+  margin-right: 0.5rem;
+}
+
+/* ====================================
+   NỘI DUNG TRANG (FULL CONTENT - Sắc nét)
+   ==================================== */
+.admin-page-content {
+  padding: 0; /* Bỏ padding ngoài */
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  margin: 2rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  min-height: calc(100vh - 100px);
+  border: 1px solid #e9ecef;
+}
+
+/* ====================================
+   RESPONSIVE (Mobile)
+   ==================================== */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-main-content {
+    padding-left: 0;
+  }
+}

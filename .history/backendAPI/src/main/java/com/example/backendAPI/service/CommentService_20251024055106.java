@@ -1,0 +1,178 @@
+package com.example.backendAPI.service;
+
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Comments;
+import com.example.backendAPI.domain.Courses;
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.CommentRepository;
+import com.example.backendAPI.repository.CourseRepository;
+import com.example.backendAPI.repository.UserRepository;
+
+import jakarta.transaction.Transactional;
+
+@Service
+public class CommentService {
+    private final CommentRepository commentRepository;
+    private final UserRepository userRepository;
+    private final CourseRepository courseRepository;
+
+    public CommentService(CommentRepository commentRepository, UserRepository userRepository, CourseRepository courseRepository) {
+        this.commentRepository = commentRepository;
+        this.userRepository = userRepository;
+        this.courseRepository = courseRepository;
+    }
+
+    public Users getUserLogined() {
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username;
+
+        if (principal instanceof UserDetails) {
+            username = ((UserDetails) principal).getUsername();
+        } else {
+            username = principal.toString();
+        }
+
+        Optional<Users> user = userRepository.findByEmail(username);
+        if (user.isEmpty()) {
+            throw new RuntimeException("Không tìm thấy người dùng có email: " + username + " đang đăng nhập.");
+        }
+        return user.get();
+    }
+
+    // comment
+    @Transactional
+    public void createComment(Comments comment, Integer courseId) {
+        Courses course = courseRepository.findById(courseId)
+                                         .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học với ID: " + courseId));
+        Users currentUser = getUserLogined();
+
+        // Kiểm tra nếu đây là bình luận gốc và có rating
+        if (comment.getParentComment() == null && comment.getRating() > 0) {
+            // Cập nhật lời gọi phương thức
+            Optional<Comments> existingRating = commentRepository.findByUserAndCourseAndParentCommentIsNullAndRatingGreaterThan(currentUser, course, 0);
+            if (existingRating.isPresent()) {
+                throw new RuntimeException("Bạn đã đánh giá khóa học này rồi. Vui lòng sửa bình luận hiện có nếu muốn thay đổi đánh giá.");
+            }
+        }
+        
+        comment.setUser(currentUser);
+        comment.setDate(new Date());
+        comment.setCourse(course);
+        comment.setParentComment(null); // Đảm bảo đây là comment gốc khi tạo qua endpoint này
+        commentRepository.save(comment);
+    }
+
+    // reply
+    @Transactional
+    public void replyComment(Comments commentReply, Integer commentParentId) {
+        Comments parentComment = commentRepository.findById(commentParentId)
+                                                  .orElseThrow(() -> new RuntimeException("Không tìm thấy comment gốc có ID: " + commentParentId));
+        
+        Users currentUser = getUserLogined();
+        
+        commentReply.setParentComment(parentComment);
+        commentReply.setDate(new Date());
+        commentReply.setUser(currentUser);
+        commentReply.setCourse(parentComment.getCourse());
+        commentReply.setRating(0); // Đảm bảo các phản hồi không có rating
+        commentRepository.save(commentReply);
+    }
+
+@Transactional
+public List<Comments> getRootCommentsForCourse(Integer courseId) {
+    Courses course = courseRepository.findById(courseId)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học với ID: " + courseId));
+    // Lấy comment gốc (parentComment IS NULL)
+    return commentRepository.findByCourseAndParentCommentIsNullOrderByDateDesc(course);
+}
+
+@Transactional
+public List<Comments> getRepliesForComment(Integer commentId) {
+    Comments parent = commentRepository.findById(commentId)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy bình luận cha có ID: " + commentId));
+    return commentRepository.findByParentCommentOrderByDateAsc(parent);
+}
+
+// In CommentService.java
+@Transactional
+public void updateComment(Integer commentId, String newContent, Integer newRating) {
+    Users currentUser = getUserLogined();
+    Comments existingComment = commentRepository.findById(commentId)
+            .orElseThrow(() -> new RuntimeException("Không tìm thấy bình luận có ID: " + commentId));
+
+    // Kiểm tra quyền chỉnh sửa: chỉ chủ bình luận hoặc admin
+    boolean isOwner = existingComment.getUser().getId()==currentUser.getId(); // Use .equals for object comparison
+    boolean isAdmin = currentUser.getUserRoles().stream()
+            .anyMatch(role -> role.getRole().getName().equalsIgnoreCase("ADMIN"));
+
+    if (!isOwner && !isAdmin) {
+        throw new RuntimeException("Bạn không có quyền chỉnh sửa bình luận này.");
+    }
+
+    // Nếu là bình luận gốc, có thể cập nhật rating
+    if (existingComment.getParentComment() == null && newRating != null) {
+        // Here, if you want to ensure a user only has *one* rating, you'd check
+        // if changing this rating conflicts with another existing rating by *this user*
+        // for *this course*. But usually, an edit means changing the existing one.
+        existingComment.setRating(newRating);
+    }
+
+    // Cập nhật nội dung và ngày sửa
+    existingComment.setContent(newContent);
+    existingComment.setDate(new Date()); // Update last modified date
+    
+    commentRepository.save(existingComment);
+}
+
+    public void deleteComment(int commentId) {
+        // Lấy user đang đăng nhập
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        Users currentUser = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Comments comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new RuntimeException("Comment not found"));
+
+        // Kiểm tra quyền xóa
+        if (canDeleteComment(currentUser, comment)) {
+            commentRepository.delete(comment);
+        } else {
+            throw new RuntimeException("Bạn không có quyền xóa bình luận này");
+        }
+    }
+
+    private boolean canDeleteComment(Users user, Comments comment) {
+        // 1️⃣ Nếu là student và là chủ sở hữu comment
+        boolean isStudentOwner = user.getUserRoles().stream()
+                .anyMatch(role -> role.getRole().getName().equals("ROLE_STUDENT"))
+                && comment.getUser().getId() == user.getId();
+
+        // 2️⃣ Nếu là teacher và là chủ sở hữu khóa học
+        boolean isTeacherOwner = user.getUserRoles().stream()
+                .anyMatch(role -> role.getRole().getName().equals("ROLE_TEACHER"))
+                && comment.getCourse().getTeacher() != null
+                && comment.getCourse().getTeacher().getUser().getId() == user.getId();
+
+        return isStudentOwner || isTeacherOwner;
+    }
+
+@Transactional
+    public List<Comments> getAllCommentsForCourseFlat(Integer courseId) {
+        Courses course = courseRepository.findById(courseId)
+                                         .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học với ID: " + courseId));
+        return commentRepository.findByCourseOrderByDateAsc(course);
+    }
+public Users getUserComment(Integer commentId){
+    Comments comment = commentRepository.findById(commentId).orElseThrow(()-> new RuntimeException("không tìm thấy comment"));
+    Integer userId = comment.getUser().getId();
+    Optional<Users> user = userRepository.findById(userId);
+    return  user.get();
+}
+}

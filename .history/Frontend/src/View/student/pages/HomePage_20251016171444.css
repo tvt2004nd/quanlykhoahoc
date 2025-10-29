@@ -1,0 +1,468 @@
+/* ==============================================
+   1. VARIABLES & GLOBALS
+   ============================================== */
+:root {
+  --primary-color: #5624d0; /* Màu chủ đạo (ví dụ: Udemy purple) */
+  --secondary-color: #a435f0; /* Màu nhấn */
+  --text-color-dark: #1c1d1f;
+  --text-color-light: #6a6f73;
+  --background-light: #f7f9fa;
+  --background-white: #ffffff;
+  --price-color: #b32d0f; /* Màu giá tiền */
+  --discount-color: #a435f0;
+  --rating-color: #fa9d00; /* Màu vàng sao */
+  --border-color: #d1d7dc;
+  --hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --default-padding: 1rem;
+}
+
+/* Thiết lập cơ bản */
+.homepage-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color-dark);
+}
+
+/* ==============================================
+   2. LOADER & ERROR
+   ============================================== */
+.loading-container,
+.error-message,
+.no-results {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: var(--text-color-light);
+}
+
+.loading-container i {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.no-results i {
+  color: var(--border-color);
+  margin-bottom: 1rem;
+}
+
+/* ==============================================
+   3. HEADER / HERO SECTION
+   ============================================== */
+.hero-section {
+  background-color: var(--text-color-dark); /* Nền tối */
+  color: var(--background-white);
+  padding: 4rem 2rem;
+  margin-bottom: 2rem;
+  /* Thêm gradient hoặc background image nếu cần */
+}
+
+.hero-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.search-bar {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px; /* Tròn hẳn */
+  font-size: 1rem;
+}
+
+.search-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color-light);
+  cursor: pointer;
+}
+
+/* Hiệu ứng focus cho thanh tìm kiếm */
+.animated-input input:focus {
+  outline: 2px solid var(--secondary-color);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 2px rgba(164, 53, 240, 0.2);
+}
+
+/* ==============================================
+   4. MAIN CONTENT LAYOUT
+   ============================================== */
+.main-content {
+  display: flex;
+  gap: 2rem;
+  padding: 0 2rem;
+}
+
+/* Sidebar - Bộ lọc */
+.sidebar {
+  flex-basis: 250px; /* Chiều rộng cố định */
+  flex-shrink: 0;
+  padding: var(--default-padding);
+  background-color: var(--background-white);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  height: fit-content; /* Giữ sidebar không dài hơn nội dung */
+  position: sticky; /* Giữ sidebar khi cuộn */
+  top: 1rem;
+}
+
+.sidebar h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.sidebar select,
+.sidebar input[type="number"] {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.price-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-range-inputs span {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.reset-filters-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--background-light);
+  color: var(--text-color-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 1rem;
+}
+
+.reset-filters-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Course Listing */
+.course-listing {
+  flex-grow: 1;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(280px, 1fr)
+  ); /* 3-4 cột trên màn hình lớn */
+  gap: 1.5rem;
+}
+
+/* ==============================================
+   5. COURSE CARD STYLING (THE KEY SECTION)
+   ============================================== */
+.course-card {
+  background-color: var(--background-white);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s, transform 0.3s;
+  position: relative; /* Dùng cho badge */
+}
+
+/* Hiệu ứng hover giống Ud*** */
+.course-card:hover {
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-5px);
+  cursor: pointer;
+}
+
+/* Header của Card (dùng cho Ratings/Bestseller) */
+.course-card-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  z-index: 10;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4),
+    transparent
+  ); /* Tạo nền mờ */
+}
+
+.bestseller-badge {
+  background-color: #eceb98; /* Màu vàng nhạt */
+  color: var(--text-color-dark);
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+}
+
+.ratings-info {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.rating-star {
+  color: var(--rating-color);
+  margin-right: 0.25rem;
+}
+
+.rating-value {
+  font-weight: bold;
+  color: var(--text-color-dark);
+}
+
+.rating-count {
+  color: var(--text-color-light);
+  margin-left: 0.25rem;
+}
+
+/* Discount Badge */
+.discount-badge {
+  position: absolute;
+  top: 15px; /* Dưới header 1 chút */
+  right: 15px;
+  background-color: var(--discount-color);
+  color: var(--background-white);
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+/* Image */
+.course-image-wrapper {
+  width: 100%;
+  height: 180px; /* Chiều cao cố định cho ảnh */
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.course-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Đảm bảo ảnh cover hết khung */
+  display: block;
+  transition: transform 0.3s;
+}
+
+.course-card:hover .course-card-image {
+  transform: scale(1.05); /* Zoom nhẹ khi hover */
+}
+
+.no-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--text-color-light);
+  font-size: 1.2rem;
+}
+
+.no-image-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Content */
+.course-card-content {
+  padding: var(--default-padding);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  /* Giới hạn 2 dòng */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.2rem;
+}
+
+.course-teacher {
+  font-size: 0.9rem;
+  color: var(--text-color-light);
+  margin-bottom: 0.75rem;
+}
+
+/* Price Info */
+.course-price-info {
+  margin-top: auto; /* Đẩy giá xuống dưới cùng */
+  margin-bottom: 0.75rem;
+}
+
+.full-price strong,
+.discounted-price strong {
+  font-size: 1.2rem;
+  color: var(--price-color);
+  font-weight: bold;
+}
+
+.original-price del {
+  color: var(--text-color-light);
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.promotion-end-date {
+  font-size: 0.8rem;
+  color: var(--discount-color);
+  margin-top: 0.25rem;
+}
+
+.promotion-end-date i {
+  margin-right: 0.25rem;
+}
+
+/* Actions */
+.course-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.course-actions button {
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+}
+
+.btn-view-details {
+  background-color: var(--background-white);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.btn-view-details:hover {
+  background-color: #f0f0ff;
+}
+
+.btn-add-cart {
+  background-color: #ef4444; /* Màu đỏ nổi bật */
+  color: white;
+  border: none;
+}
+
+.btn-add-cart:hover {
+  background-color: #dc2626;
+}
+
+.btn-buy-now {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.btn-buy-now:hover {
+  background-color: #431b9e;
+}
+
+/* ==============================================
+   6. RESPONSIVENESS
+   ============================================== */
+@media (max-width: 992px) {
+  .main-content {
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .hero-section {
+    padding: 3rem 1rem;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(250px, 1fr)
+    ); /* Giảm kích thước tối thiểu */
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+  }
+
+  .course-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

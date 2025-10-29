@@ -1,0 +1,471 @@
+/* src/View/student/components/StudentFooter.css */
+/* Updated to align with TeacherFooter and modern aesthetics */
+
+:root {
+  --student-footer-bg: #2c3e50; /* Darker blue-grey for a modern, calm feel */
+  --student-footer-text: #ecf0f1; /* Light grey for good contrast */
+  --student-footer-link: #ffffff; /* White links */
+  --student-footer-link-hover: #1abc9c; /* A fresh green for hover */
+}
+
+.student-footer {
+  background-color: var(--student-footer-bg);
+  color: var(--student-footer-text);
+  padding: 25px 30px; /* Consistent with TeacherFooter */
+  text-align: center;
+  font-size: 0.9rem; /* Consistent font size */
+  border-top: 1px solid #34495e; /* Slightly lighter border for subtle separation */
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* Ensure it spans full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+  margin-top: auto; /* Pushes footer to the bottom */
+}
+
+.footer-content {
+  /* No need for extra padding here, main padding on .student-footer handles it */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-footer p {
+  margin: 2px 0; /* Reduced margin for a compact look */
+  line-height: 1.4;
+}
+
+.student-footer a {
+  color: var(--student-footer-link);
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+  margin: 0 10px; /* Space between links */
+}
+
+.student-footer a:hover {
+  color: var(--student-footer-link-hover);
+  text-decoration: underline;
+}
+
+.footer-links {
+  display: flex; /* Arrange links horizontally */
+  gap: 15px; /* Space between the footer links */
+  margin-top: 5px; /* Small space above links */
+}
+
+/* Responsive adjustments for footer */
+@media (max-width: 900px) {
+  .student-footer {
+    padding: 20px 25px;
+  }
+  .student-footer p {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-footer {
+    padding: 15px 15px;
+  }
+  .student-footer p {
+    font-size: 0.8rem;
+  }
+  .footer-links {
+    flex-direction: column; /* Stack links vertically on mobile */
+    gap: 5px;
+  }
+  .student-footer a {
+    margin: 0; /* Remove horizontal margin when stacked */
+  }
+}
+
+/* src/View/student/components/StudentHeader.css */
+/* Updated to align with TeacherHeader and modern aesthetics */
+
+:root {
+  --student-header-bg: #ffffff; /* Clean white background */
+  --student-header-shadow: rgba(0, 0, 0, 0.08); /* Subtle shadow */
+  --student-nav-link-color: #34495e; /* Darker text for links */
+  --student-nav-link-hover: #3498db; /* A vibrant blue for hover/active */
+  --student-primary-color: #3498db; /* Main brand color */
+  --student-accent-color: #1abc9c; /* Secondary accent color (green) */
+  --student-text-dark: #2c3e50; /* Dark text */
+  --student-text-light: #7f8c8d; /* Lighter text for icons/secondary info */
+  --student-border-color: #e0e0e0; /* Light border */
+  --student-search-bg: #f5f7fa; /* Light background for search */
+  --student-search-border: #bdc3c7; /* Border for search */
+  --student-search-focus-border: #3498db; /* Focus border for search */
+
+  /* Header heights for layout compensation */
+  --student-header-desktop-height: 80px; /* Match Teacher's desktop height */
+  --student-header-tablet-height: 120px; /* Match Teacher's tablet height */
+  --student-header-mobile-height: 55px; /* Match Teacher's mobile height */
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px; /* Consistent with TeacherHeader */
+  background-color: var(--student-header-bg);
+  box-shadow: 0 2px 10px var(--student-header-shadow);
+
+  position: fixed; /* Fixed position */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--student-header-desktop-height); /* Desktop height */
+  box-sizing: border-box;
+  z-index: 1000;
+  border-bottom: 1px solid var(--student-border-color);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  gap: 30px; /* Spacing between logo and search */
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 800; /* Bolder logo */
+  font-size: 1.6rem; /* Larger logo font */
+  letter-spacing: -0.8px;
+  transition: all 0.3s ease;
+  background: linear-gradient(
+    90deg,
+    var(--student-primary-color),
+    var(--student-accent-color) 70%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* Gradient text for logo */
+  white-space: nowrap;
+}
+
+.header-logo:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.logo-icon {
+  margin-right: 8px;
+  color: var(--student-primary-color); /* Icon color */
+}
+
+/* Search Bar */
+.header-search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--student-search-border);
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--student-search-bg);
+  flex-grow: 1;
+  max-width: 600px;
+  transition: all 0.3s ease;
+}
+
+.header-search-bar:focus-within {
+  border-color: var(--student-search-focus-border);
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25); /* Blue shadow on focus */
+}
+
+.header-search-bar input {
+  border: none;
+  padding: 8px 15px;
+  flex-grow: 1;
+  outline: none;
+  background-color: transparent;
+  font-size: 15px;
+  color: var(--student-text-dark);
+}
+
+.header-search-bar input::placeholder {
+  color: var(--student-text-light);
+}
+
+.search-button {
+  background-color: transparent; /* No background for button */
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--student-text-light); /* Lighter icon color */
+  transition: color 0.3s ease;
+}
+
+.search-button:hover {
+  color: var(--student-primary-color); /* Primary color on hover */
+}
+
+/* Nav Links */
+.header-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--student-nav-link-color);
+  font-weight: 600; /* Bolder nav links */
+  font-size: 1.05rem; /* Larger font size */
+  padding: 8px 0; /* Consistent padding */
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-item svg {
+  margin-right: 5px; /* Space between icon and text */
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--student-primary-color),
+    var(--student-accent-color)
+  );
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+.nav-item:hover {
+  color: var(--student-nav-link-hover);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.nav-item.active {
+  color: var(--student-primary-color);
+}
+
+.cart-link {
+  position: relative;
+}
+
+/* User Menu Dropdown */
+.user-menu-dropdown {
+  position: relative;
+  /* margin-left: 20px; Removed, as it's part of the nav-links gap now */
+  flex-shrink: 0;
+}
+
+.user-menu-toggle {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 12px; /* Consistent padding */
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.user-menu-toggle:hover,
+.user-menu-dropdown.open .user-menu-toggle {
+  background-color: #f0f2f5; /* Light hover background */
+}
+
+.header-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid var(--student-primary-color); /* Border with primary color */
+  transition: all 0.3s ease;
+}
+
+.user-menu-toggle:hover .header-avatar {
+  border-color: var(--student-accent-color); /* Accent color on hover */
+  transform: scale(1.05);
+}
+
+.student-name {
+  font-weight: 600;
+  color: var(--student-text-dark);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.dropdown-icon {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-icon.rotate {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--student-header-bg);
+  border: 1px solid var(--student-border-color);
+  border-radius: 8px;
+  box-shadow: 0 5px 25px var(--student-header-shadow);
+  min-width: 200px;
+  overflow: hidden;
+  margin-top: 10px; /* Space below toggle */
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.user-menu-dropdown.open .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px; /* Consistent padding */
+  text-decoration: none;
+  color: var(--student-text-dark);
+  font-size: 0.95rem; /* Consistent font size */
+  transition: all 0.2s ease;
+}
+
+.dropdown-item .lucide {
+  color: var(--student-text-light);
+}
+
+.dropdown-item:hover {
+  background-color: #f0f8ff; /* Light blue background on hover */
+  color: var(--student-primary-color);
+}
+
+.dropdown-item:hover .lucide {
+  color: var(--student-primary-color);
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: #e74c3c; /* Red for logout */
+  font-weight: 500;
+  border-top: 1px solid var(--student-border-color);
+  margin-top: 5px;
+  padding: 12px 20px; /* Consistent padding */
+}
+
+.logout-button:hover {
+  background-color: #ffebeb; /* Light red hover */
+  color: #c0392b; /* Darker red on hover */
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 992px) {
+  .student-header {
+    height: var(--student-header-tablet-height); /* Tablet height */
+    padding: 15px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-left {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+
+  .header-search-bar {
+    width: calc(100% - 0px); /* Adjust to full width within parent */
+    margin: 0 0 15px 0; /* No horizontal margin here as parent handles */
+    max-width: unset;
+  }
+
+  .header-nav-links {
+    width: 100%;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    border-top: 1px solid var(--student-border-color);
+    padding-top: 10px;
+  }
+
+  .nav-item {
+    font-size: 0.95rem; /* Smaller font for tablet nav */
+    padding: 3px 0;
+  }
+
+  .user-menu-dropdown {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 15px;
+    order: 3;
+    padding: 0 20px; /* Add padding to align with other content */
+  }
+
+  .user-menu-toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+  }
+
+  .dropdown-content {
+    width: calc(100% - 40px); /* Full width minus padding */
+    left: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-header {
+    height: var(--student-header-mobile-height); /* Mobile height */
+    padding: 10px 15px;
+  }
+  .header-logo {
+    font-size: 1.4rem;
+    margin-right: 15px;
+  }
+  .header-avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .student-name {
+    display: none; /* Hide name on very small screens */
+  }
+  .nav-item {
+    font-size: 0.9rem;
+  }
+  .user-menu-dropdown {
+    padding: 0 15px; /* Adjust padding for mobile */
+  }
+  .dropdown-content {
+    width: calc(100% - 30px);
+    left: 15px;
+    right: 15px;
+  }
+}

@@ -1,0 +1,1541 @@
+/* Biến màu sắc và kích thước - Kế thừa từ MyCoursesSV.css hoặc tạo mới nếu cần */
+:root {
+  --primary: #5624d0;
+  --primary-dark: #401b9c;
+  --accent: #a435f0;
+  --secondary-bg: #f7f9fa;
+  --card-bg: #fff;
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --border-radius-sm: 8px;
+  --box-shadow-light: 0 4px 20px 0 rgba(34, 24, 122, 0.07),
+    0 1.5px 5px 0 rgba(80, 24, 122, 0.02);
+  --box-shadow-hover: 0 8px 32px 0 rgba(86, 36, 208, 0.13);
+  --delete-color: #e63757;
+  --delete-hover-color: #c70039;
+  --text-dark: #333;
+  --text-medium: #636376;
+  --text-light: #888;
+  --input-border: #d1d7dc;
+  --input-focus-border: var(--primary);
+  --input-bg: #fdfdfd;
+  --rating-star-color: #faaf00; /* Màu vàng cho sao rating */
+}
+
+/* General Layout */
+.std-course-detail-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 96vw; /* Kích thước tương tự homepage-container */
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto; /* Center the wrapper */
+  background-color: var(--secondary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.std-course-detail-container {
+  max-width: 1900px; /* Tương tự MyCoursesSV */
+  margin: 30px auto;
+  padding: 0 24px;
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hero Section (Course Header) */
+.std-hero-section {
+  position: relative;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-bottom-left-radius: var(--border-radius-lg);
+  border-bottom-right-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 30px;
+  /* Add a background image or color here */
+  background-image: linear-gradient(
+      to right top,
+      #5624d0cc,
+      #7b3dccbb,
+      #a435f0aa
+    ),
+    url("https://images.unsplash.com/photo-1549646639-c124e4d5ed0d?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+}
+
+.std-hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/cubes.png")
+    repeat;
+  opacity: 0.1; /* Thêm texture nhẹ */
+  z-index: 2;
+}
+
+.std-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center; /* Căn giữa nội dung hero */
+  width: 100%;
+}
+
+.std-hero-title {
+  font-size: 2.8em;
+  font-weight: 900;
+  margin-bottom: 15px;
+  color: #fff; /* Override default color */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.std-hero-subtitle {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Căn giữa */
+  gap: 10px;
+}
+
+.std-search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto 0 auto;
+}
+
+.std-search-bar input {
+  width: 100%;
+  padding: 12px 20px 12px 50px; /* Thêm padding trái cho icon */
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1em;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+}
+
+.std-search-bar input::placeholder {
+  color: var(--text-medium);
+  opacity: 0.8;
+}
+
+.std-search-bar input:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(86, 36, 208, 0.2);
+  background-color: #fff;
+}
+
+.std-search-bar .std-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 1.2em;
+}
+
+.std-page-title {
+  font-size: 2.8em;
+  font-weight: 900;
+  margin-bottom: 15px;
+  color: var(--primary-dark);
+  text-shadow: none;
+}
+
+.std-course-subtitle {
+  font-size: 1em;
+  margin-bottom: 10px;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-medium);
+}
+
+.std-course-rating {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--rating-star-color);
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Căn giữa */
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.std-course-rating span {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: normal;
+}
+
+.std-course-hero-description {
+  font-size: 1.1em;
+  opacity: 0.9;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Main Content Grid */
+.std-course-main-content {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* Main content + sidebar */
+  gap: 30px;
+}
+
+/* Left Section: Course Info and Lessons */
+.std-course-info-section {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+}
+
+.std-section-title {
+  font-size: 1.8em;
+  color: var(--primary-dark);
+  margin-bottom: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.std-lessons-title {
+  margin-top: 40px;
+}
+
+.std-full-description {
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+}
+
+.std-no-lessons-message {
+  text-align: center;
+  padding: 30px;
+  border: 1px dashed var(--input-border);
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1em;
+}
+
+.std-no-lessons-message i {
+  font-size: 2.5em;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.std-lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.std-lesson-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  background-color: #fcfcfc;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.std-lesson-item:first-child {
+  border-top-left-radius: var(--border-radius-sm);
+  border-top-right-radius: var(--border-radius-sm);
+}
+
+.std-lesson-item:last-child {
+  border-bottom: none;
+  border-bottom-left-radius: var(--border-radius-sm);
+  border-bottom-right-radius: var(--border-radius-sm);
+}
+
+.std-lesson-item:hover {
+  background-color: #f0f0f5;
+  transform: translateX(5px);
+}
+
+.std-lesson-icon {
+  color: var(--primary);
+  margin-right: 15px;
+  font-size: 1.2em;
+}
+
+.std-lesson-title {
+  flex-grow: 1;
+  font-size: 1.05em;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.std-view-lesson-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.std-view-lesson-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* Right Section: Action Card */
+.std-course-action-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+  align-self: flex-start; /* Stick to top */
+  position: sticky;
+  top: 30px; /* Adjust based on desired scroll position */
+  margin-top: 0; /* Override default margin */
+}
+
+.std-price-box {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.std-price-label {
+  font-size: 1em;
+  color: var(--text-medium);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.std-price-value {
+  font-size: 2.5em;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.std-modern-action-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1.05em;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 15px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.std-modern-action-btn:last-of-type {
+  margin-bottom: 0;
+}
+
+.std-enrolled-btn {
+  background-color: #28a745; /* Green for enrolled */
+}
+
+.std-enrolled-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(40, 167, 69, 0.25);
+}
+
+.std-back-to-mycourses-btn {
+  background-color: var(--primary);
+}
+
+.std-back-to-mycourses-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(86, 36, 208, 0.25);
+}
+
+.std-additional-actions {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px dashed #eee;
+  text-align: center;
+}
+
+.std-additional-actions-title {
+  font-size: 1.1em;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.std-additional-actions p {
+  font-size: 0.9em;
+  color: var(--text-medium);
+  line-height: 1.5;
+}
+
+/* Comments Section */
+.std-comments-section {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+  margin-top: 30px;
+}
+
+.std-comment-list {
+  margin-top: 20px;
+}
+
+/* Base comment item styling */
+.std-comment-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.std-comment-item:last-child {
+  border-bottom: none;
+}
+
+/* Updated Comment Header */
+.std-comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  position: relative; /* For reply button positioning if needed */
+}
+
+.std-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+}
+
+.std-comment-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.std-comment-user {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 1.05em;
+  margin-bottom: 2px;
+}
+
+/* Star Rating Display in Comments */
+.std-comment-rating {
+  font-size: 0.9em; /* Kích thước nhỏ hơn cho sao hiển thị */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px; /* Khoảng cách với tên người dùng */
+}
+
+.std-comment-rating .std-star-filled {
+  color: var(--rating-star-color);
+}
+
+.std-comment-rating .std-star-empty {
+  color: #ccc; /* Màu xám cho sao chưa được điền */
+}
+
+.std-comment-content {
+  font-size: 0.95em;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-top: 5px; /* Khoảng cách với header */
+  padding-left: 55px; /* Align with user name: avatar 40px + margin 15px */
+}
+
+.std-comment-date {
+  font-size: 0.8em;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.std-no-comments-message {
+  text-align: center;
+  padding: 30px;
+  border: 1px dashed var(--input-border);
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1em;
+  margin-top: 20px;
+}
+
+.std-no-comments-message i {
+  font-size: 3em;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.std-add-comment-form {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #eee;
+}
+
+.std-add-comment-title {
+  font-size: 1.4em;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+
+.std-comment-textarea {
+  width: calc(100% - 20px);
+  min-height: 100px;
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--border-radius-md);
+  font-family: inherit;
+  font-size: 0.95em;
+  margin-bottom: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.std-comment-textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px rgba(86, 36, 208, 0.15);
+}
+
+.std-comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+/* NEW: Star Rating Input */
+.std-rating-input {
+  display: flex;
+  gap: 5px;
+  font-size: 1.5em; /* Kích thước lớn hơn cho sao input */
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.std-rating-input .std-star-filled {
+  color: var(--rating-star-color);
+  transition: color 0.2s;
+}
+
+.std-rating-input .std-star-empty {
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+.std-rating-input .std-star-empty:hover,
+.std-rating-input .std-star-filled:hover {
+  color: var(--rating-star-color);
+}
+.std-rating-input .std-star-empty:hover ~ .std-star-empty {
+  color: #ccc; /* Ensure stars to the right of hover are empty */
+}
+
+/* Loading and Error States (from MyCoursesSV.css) */
+.std-loading-state,
+.std-error-state,
+.std-no-data-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 100px);
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.std-loading-spinner,
+.std-error-message-box,
+.std-no-data-message {
+  text-align: center;
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  color: var(--primary);
+  max-width: 600px;
+  width: 100%;
+}
+
+.std-loading-spinner i,
+.std-error-message-box i,
+.std-no-data-message i {
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+.std-error-message-box i {
+  color: var(--delete-color);
+}
+.std-no-data-message i {
+  color: var(--accent);
+}
+
+.std-loading-spinner p,
+.std-error-message-box p,
+.std-no-data-message p {
+  font-size: 1.2em;
+  color: var(--text-medium);
+  margin: 0;
+}
+
+.std-error-message-box .std-btn-primary,
+.std-no-data-message .std-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+.std-error-message-box .std-btn-primary:hover,
+.std-no-data-message .std-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+/* Helper button for error/no data states */
+.std-btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+
+.std-btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* NEW STYLES FOR STUDENT LESSON VIEW (inspired by Admin Lesson View) */
+.std-lessons-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Sidebar 1 phần, Main Content 2.5 phần */
+  gap: 30px; /* Khoảng cách giữa các cột */
+  align-items: start; /* Căn chỉnh nội dung ở trên cùng */
+  margin-top: 20px;
+}
+
+.std-lessons-sidebar {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky; /* Giữ sidebar khi cuộn */
+  top: 30px; /* Khoảng cách từ trên cùng */
+  max-height: calc(100vh - 60px); /* Giới hạn chiều cao */
+  overflow-y: auto; /* Cho phép cuộn */
+}
+
+.std-course-info-card {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.std-course-info-card h3 {
+  color: var(--primary-dark);
+  font-size: 1.6em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.std-course-sidebar-description {
+  color: var(--text-medium);
+  font-size: 0.95em;
+  line-height: 1.6;
+  max-height: 150px;
+  overflow-y: auto;
+  text-align: justify;
+}
+
+.std-lesson-list-card {
+  flex-grow: 1;
+}
+
+.std-lesson-list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.std-lesson-list-card h4 {
+  color: var(--text-dark);
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.std-lesson-items-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.std-lesson-item-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background-color: #f0f4f8; /* Light blue-gray for normal items */
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid transparent;
+}
+
+.std-lesson-item-nav:hover {
+  background-color: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.std-lesson-item-nav.active {
+  background-color: #dbe9f5; /* Lighter blue for active item */
+  border-left-color: var(--primary); /* Primary color for active indicator */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.std-lesson-title-clickable {
+  font-weight: 600;
+  color: var(--text-dark);
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.05em;
+}
+
+.std-lessons-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.std-video-player-section {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-light);
+  padding: 25px;
+  text-align: center;
+}
+
+.std-video-player-section h2 {
+  color: var(--primary-dark);
+  font-size: 2em;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.std-video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: var(--border-radius-md);
+}
+
+.std-lesson-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.std-no-video-message {
+  padding: 50px 20px;
+  background-color: #f8f8f8;
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.std-no-video-message img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.std-no-lesson-selected {
+  padding: 50px 20px;
+  background-color: #f5fafd;
+  border: 1px dashed #c0d8ed;
+  border-radius: var(--border-radius-md);
+  color: var(--text-medium);
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.std-no-lesson-selected img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .std-course-detail-container {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .std-hero-section {
+    height: 300px;
+  }
+  .std-hero-content {
+    padding: 25px 30px 15px 30px;
+  }
+  .std-hero-title {
+    font-size: 2.2em;
+  }
+  .std-hero-subtitle {
+    font-size: 1.1em;
+  }
+  .std-course-rating {
+    font-size: 1.1em;
+  }
+  .std-course-main-content {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+  }
+  .std-section-title {
+    font-size: 1.6em;
+  }
+  .std-full-description {
+    font-size: 1em;
+  }
+  .std-lesson-item {
+    padding: 12px 15px;
+  }
+  .std-view-lesson-btn {
+    padding: 7px 12px;
+    font-size: 0.85em;
+  }
+  .std-course-hero-description {
+    font-size: 1em;
+  }
+
+  /* Specific for new student lesson view */
+  .std-lessons-content-grid {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 25px;
+  }
+  .std-lessons-sidebar {
+    order: 2; /* Đặt sidebar xuống dưới trên di động */
+    position: static; /* Hủy sticky trên mobile */
+    max-height: none;
+    overflow-y: visible;
+  }
+  .std-lessons-main-content {
+    order: 1; /* Đặt nội dung chính lên trên */
+  }
+}
+
+@media (max-width: 768px) {
+  .std-course-detail-container {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+  .std-hero-section {
+    height: 250px;
+  }
+  .std-hero-content {
+    padding: 20px 25px 10px 25px;
+  }
+  .std-hero-title {
+    font-size: 2em;
+  }
+  .std-hero-subtitle,
+  .std-course-rating {
+    font-size: 1em;
+  }
+  .std-section-title {
+    font-size: 1.4em;
+  }
+  .std-full-description {
+    font-size: 0.95em;
+  }
+  .std-lesson-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 15px;
+  }
+  .std-lesson-icon {
+    margin-bottom: 5px;
+  }
+  .std-lesson-title {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .std-view-lesson-btn {
+    align-self: flex-end;
+  }
+  .std-modern-action-btn {
+    padding: 10px 15px;
+    font-size: 0.95em;
+  }
+  .std-comment-textarea {
+    min-height: 80px;
+  }
+  .std-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .std-rating-input {
+    justify-content: center;
+    font-size: 1.2em;
+  }
+  .std-course-hero-description {
+    font-size: 1em;
+    max-width: 90%;
+  }
+
+  /* Specific for new student lesson view */
+  .std-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .std-lesson-item-nav {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .std-course-detail-container {
+    margin: 15px auto;
+    padding: 0 10px;
+  }
+  .std-hero-section {
+    height: 200px;
+    border-bottom-left-radius: var(--border-radius-md);
+    border-bottom-right-radius: var(--border-radius-md);
+  }
+  .std-hero-content {
+    padding: 15px;
+  }
+  .std-hero-title {
+    font-size: 1.8em;
+    margin-bottom: 8px;
+  }
+  .std-hero-subtitle,
+  .std-course-rating {
+    font-size: 0.9em;
+    gap: 6px;
+  }
+  .std-section-title {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    gap: 8px;
+  }
+  .std-course-info-section,
+  .std-comments-section {
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+  }
+  .std-full-description {
+    font-size: 0.9em;
+  }
+  .std-lesson-item {
+    padding: 8px 10px;
+  }
+  .std-lesson-icon {
+    font-size: 1em;
+  }
+  .std-lesson-title {
+    font-size: 0.9em;
+  }
+  .std-view-lesson-btn {
+    padding: 6px 10px;
+    font-size: 0.8em;
+  }
+  .std-modern-action-btn {
+    padding: 8px 12px;
+    font-size: 0.9em;
+  }
+  .std-comment-item {
+    padding: 10px 0;
+  }
+  .std-comment-user {
+    font-size: 0.9em;
+  }
+  .std-comment-content {
+    font-size: 0.85em;
+  }
+  .std-comment-date {
+    font-size: 0.7em;
+  }
+  .std-add-comment-title {
+    font-size: 1.2em;
+  }
+  .std-course-hero-description {
+    display: none; /* Hide on very small screens to save space */
+  }
+
+  /* Specific for new student lesson view */
+  .std-video-player-section h2 {
+    font-size: 1.5em;
+  }
+  .std-lesson-item-nav {
+    padding: 8px;
+  }
+  .std-lesson-title-clickable {
+    font-size: 0.9em;
+  }
+}
+
+/* Comment Avatar */
+.std-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--primary);
+  flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+/* Star styles for display */
+.std-star-filled {
+  color: var(--rating-star-color);
+}
+.std-star-empty {
+  color: #ccc; /* Light grey for unselected stars */
+}
+
+/* NEW: Comment Actions Footer for reply/view replies buttons */
+.std-comment-actions-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between reply button and view replies button */
+  margin-top: 10px;
+  padding-left: 55px; /* Align with user name */
+}
+
+/* Reply Button */
+.std-btn-reply {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+
+.std-btn-reply:hover {
+  color: var(--primary-dark);
+}
+
+/* NEW: Style for "View X replies" button */
+.std-btn-view-replies {
+  background: none;
+  border: none;
+  color: var(--text-medium);
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  transition: color 0.2s ease;
+}
+
+.std-btn-view-replies:hover {
+  color: var(--primary-dark);
+}
+
+.std-btn-view-replies i {
+  font-size: 1em; /* Adjust icon size */
+  transition: transform 0.2s ease;
+}
+
+/* Optional: Rotate caret on active state */
+.std-btn-view-replies .fa-caret-up {
+  transform: rotate(180deg);
+}
+
+/* Add Reply Form */
+.std-add-reply-form {
+  margin-top: 15px;
+  padding-left: 55px; /* Align with user name */
+  border-top: 1px dashed #eee;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.std-add-reply-form .std-comment-textarea {
+  width: 100%; /* Adjust to fit parent */
+  box-sizing: border-box;
+}
+
+.std-reply-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end; /* Căn nút về bên phải */
+}
+
+.std-btn-small {
+  padding: 8px 15px;
+  font-size: 0.85em;
+  width: fit-content;
+}
+
+/* Specific styling for the actual reply block container */
+.std-comment-replies {
+  margin-top: 15px; /* Space between parent comment's content and its replies block */
+}
+
+/* Override padding-left for immediate children of std-comment-replies,
+   as their own .level-N classes will handle indentation */
+.std-comment-replies > .std-comment-item {
+  padding-left: 0; /* Reset this specific padding if it somehow inherited */
+}
+
+/* General button styles for .std-btn-primary and .std-btn-secondary */
+.std-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.std-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(86, 36, 208, 0.15);
+}
+
+.std-btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.std-btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments for comments and replies */
+@media (max-width: 768px) {
+  .std-comment-avatar {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+  }
+  .std-comment-user {
+    font-size: 0.95em;
+  }
+  .std-comment-rating {
+    font-size: 0.85em;
+  }
+  .std-comment-content {
+    font-size: 0.9em;
+  }
+  .std-comment-date {
+    font-size: 0.75em;
+  }
+  .std-btn-reply {
+    font-size: 0.85em;
+    gap: 3px;
+  }
+  .std-add-reply-form {
+    padding-left: 0; /* Remove indent on small screens */
+  }
+  .std-comment-replies {
+    margin-left: 20px; /* Reduce indent for replies */
+    padding-left: 10px;
+    border-left: 2px solid #e0e0e0; /* Thinner line for mobile */
+  }
+  .std-add-comment-form .std-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .std-add-comment-form .std-btn-primary {
+    width: 100%;
+    max-width: none;
+  }
+  .std-rating-input {
+    justify-content: center; /* Center stars on small screens */
+  }
+  .std-reply-form-actions {
+    flex-direction: column; /* Stack buttons on small screens */
+    align-items: stretch;
+  }
+  .std-btn-small {
+    width: 100%; /* Full width for small buttons on small screens */
+  }
+  /* Responsive for the new comment actions footer */
+  .std-comment-actions-footer {
+    flex-direction: column; /* Stack buttons vertically on small screens */
+    align-items: flex-start; /* Align stacked buttons to the left */
+    gap: 8px;
+  }
+}
+/* NEW: Style for disabled rating input */
+.std-rating-input.disabled {
+  pointer-events: none; /* Disable all mouse events */
+  opacity: 0.7; /* Make it look disabled */
+}
+
+.std-rating-input.disabled .std-star-empty,
+.std-rating-input.disabled .std-star-filled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.std-rated-message {
+  color: var(--delete-color); /* Make message stand out as a warning */
+  font-size: 0.95em;
+  font-style: italic;
+  flex-grow: 1; /* Allow it to take up space */
+  text-align: left;
+}
+
+/* Ensure reply form is correctly indented on larger screens */
+@media (min-width: 769px) {
+  .std-add-reply-form {
+    /* Removed specific padding-left here, will be managed by level class */
+  }
+}
+
+/* Adjustments for the main comment list for better spacing */
+.std-comment-list > .std-comment-item {
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.std-comment-list > .std-comment-item:last-child {
+  border-bottom: none;
+}
+/* NEW: Style for average rating and total comments display */
+.std-course-rating-summary {
+  display: flex;
+  justify-content: center; /* Center the summary */
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 15px 25px;
+  background-color: var(--secondary-bg);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-light);
+  border: 1px solid var(--input-border);
+}
+
+.std-average-rating-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.std-rating-value {
+  color: var(--rating-star-color); /* Make the number yellow too */
+}
+
+.std-rating-stars .std-star-filled {
+  color: var(--rating-star-color);
+  font-size: 0.8em; /* Adjust size of stars in display */
+}
+
+.std-rating-stars .std-star-empty,
+.std-rating-stars .fa-star-half-alt {
+  color: #ccc; /* Grey for empty stars */
+  font-size: 0.8em;
+}
+
+.std-total-comments-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1em;
+  color: var(--text-medium);
+  font-weight: 600;
+}
+
+.std-total-comments-display i {
+  color: var(--accent);
+}
+
+/* Make sure .std-comment-textarea and button align well */
+.std-comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.std-comment-form-footer .std-btn-primary {
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+/* Responsive adjustments for the new summary section */
+@media (max-width: 768px) {
+  .std-course-rating-summary {
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 15px;
+  }
+  .std-average-rating-display {
+    font-size: 1.5em;
+  }
+  .std-rating-stars .std-star-filled,
+  .std-rating-stars .std-star-empty,
+  .std-rating-stars .fa-star-half-alt {
+    font-size: 0.7em;
+  }
+  .std-total-comments-display {
+    font-size: 1em;
+  }
+  .std-comment-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .std-comment-form-footer .std-btn-primary {
+    width: 100%;
+  }
+  .std-rating-input {
+    justify-content: center; /* Center stars on small screens */
+  }
+  .std-rated-message {
+    text-align: center;
+  }
+}
+
+/* Comment Action Menu (Ellipsis Button, Dropdown) */
+.std-comment-actions-menu {
+  position: relative;
+  margin-left: auto; /* Pushes the menu to the right */
+  align-self: flex-start; /* Align to the top of the comment header */
+}
+
+.std-menu-toggle-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  width: 30px; /* Ensure a clickable area */
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.std-menu-toggle-btn:hover {
+  background-color: #eee;
+}
+
+.std-actions-dropdown {
+  position: absolute;
+  top: 100%; /* Position below the button */
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  z-index: 100;
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.std-actions-dropdown .std-action-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9em;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+.std-actions-dropdown .std-action-item:hover {
+  background-color: #f0f0f0;
+}
+
+.std-actions-dropdown .std-action-item i {
+  margin-right: 8px;
+  width: 18px; /* Standardize icon width */
+  text-align: center;
+}
+
+.std-action-delete {
+  color: var(--delete-color); /* Red color for delete action */
+}
+
+.std-action-delete:hover {
+  background-color: #fde0e0; /* Lighter red hover */
+}
+
+/* Edit Comment Form */
+.std-edit-comment-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 55px; /* Align with user name */
+}
+
+.std-edit-rating-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2em; /* Smaller stars for edit form */
+}
+
+.std-edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* --- NEW CSS FOR COMMENT INDENTATION (REPLIES) --- */
+/*
+   Purpose: Create a nested visual structure for replies.
+   Key Idea: Use `margin-left` and `border-left` on the `.std-comment-item.level-N`
+             itself, and ensure its direct children (content, forms, actions)
+             align correctly within that nested block.
+*/
+
+/* Base `std-comment-item` has no specific `margin-left` or `padding-left` for content indentation,
+   its direct children such as `.std-comment-content`, `.std-add-reply-form`, etc.,
+   have `padding-left: 55px` to align with the user's name (after avatar).
+*/
+
+/* Indentation for replies */
+.std-comment-item.level-1 {
+  margin-left: 60px; /* Indent the entire comment block */
+  border-left: 3px solid #e0e0e0; /* Vertical line for hierarchy */
+  padding-left: 20px; /* Space between the line and the comment content */
+  margin-top: 20px; /* Space from the parent comment */
+}
+
+.std-comment-item.level-2 {
+  margin-left: 60px; /* Further indent */
+  border-left: 3px solid #d0d0d0;
+  padding-left: 20px;
+  margin-top: 15px; /* Slightly less space for deeper nesting */
+}
+
+.std-comment-item.level-3 {
+  margin-left: 60px; /* Even further indent */
+  border-left: 3px solid #c0c0c0;
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+/* Responsive adjustments for comment indentation */
+@media (max-width: 768px) {
+  /* Remove specific padding-left from children for mobile,
+     as the main `.std-comment-item`'s `padding-left` (from border) will suffice */
+  .std-comment-content,
+  .std-edit-comment-form,
+  .std-comment-actions-footer,
+  .std-add-reply-form {
+    padding-left: 0; /* Reset */
+  }
+
+  /* Reduce overall indentation for all reply levels on smaller screens */
+  .std-comment-item.level-1,
+  .std-comment-item.level-2,
+  .std-comment-item.level-3 {
+    margin-left: 20px; /* Reduced margin */
+    padding-left: 10px; /* Reduced padding */
+    border-left: 2px solid #e0e0e0; /* Thinner line */
+    margin-top: 15px;
+  }
+}

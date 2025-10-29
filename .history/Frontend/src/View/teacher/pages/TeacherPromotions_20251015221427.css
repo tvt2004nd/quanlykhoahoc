@@ -1,0 +1,329 @@
+.teacher-promotions-container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 20px auto;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  position: relative; /* Needed for modal overlay z-index */
+}
+
+.teacher-promotions-container h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2em;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.add-promotion-section {
+  margin-bottom: 30px;
+  text-align: right;
+}
+
+.add-promotion-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.add-promotion-btn:hover {
+  background-color: #0056b3;
+}
+
+.promotion-list-card {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.promotion-list-card h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.6em;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.promotion-list {
+  list-style: none;
+  padding: 0;
+}
+
+.promotion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background-color: #fefefe;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease-in-out;
+}
+
+.promotion-item:hover {
+  border-color: #b0d8ff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+.promotion-info {
+  flex-grow: 1;
+}
+
+.promotion-info h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #007bff;
+  font-size: 1.25em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promotion-info p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.promotion-info p strong {
+  color: #333;
+}
+
+.promotion-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon.btn-edit {
+  color: #ffc107;
+}
+
+.btn-icon.btn-edit:hover {
+  background-color: #fff3cd;
+  color: #e0a800;
+}
+
+.btn-icon.btn-delete {
+  color: #dc3545;
+}
+
+.btn-icon.btn-delete:hover {
+  background-color: #f8d7da;
+  color: #bd2130;
+}
+
+/* Status styles */
+.status-text {
+  font-weight: bold;
+}
+
+.status-upcoming {
+  color: #ffc107; /* Warning yellow */
+}
+
+.status-active {
+  color: #28a745; /* Success green */
+}
+
+.status-inactive {
+  color: #6c757d; /* Muted gray */
+  opacity: 0.8;
+}
+
+.promotion-item.status-inactive {
+  background-color: #f5f5f5;
+  border-color: #ddd;
+}
+
+/* Modal specific styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure it's on top */
+  backdrop-filter: blur(3px); /* Optional: blur background */
+}
+
+.modal-content {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f0f8ff 100%
+  ); /* Light gradient background */
+  padding: 30px;
+  border-radius: 12px; /* More rounded corners */
+  width: 90%;
+  max-width: 550px; /* Slightly wider */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* More prominent shadow */
+  position: relative;
+  animation: fadeIn 0.3s ease-out; /* Add a subtle animation */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px; /* More space */
+  border-bottom: 1px solid #e9ecef; /* Lighter border */
+  padding-bottom: 15px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.8em;
+  color: #343a40; /* Darker text */
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 28px; /* Larger icon */
+  cursor: pointer;
+  color: #6c757d; /* Muted color */
+  transition: color 0.2s ease-in-out;
+}
+
+.modal-close-btn:hover {
+  color: #dc3545; /* Red on hover */
+}
+
+.promotion-form .form-group {
+  margin-bottom: 18px; /* Slightly more space */
+}
+
+.promotion-form label {
+  display: block;
+  margin-bottom: 8px; /* More space */
+  font-weight: bold;
+  color: #495057; /* Darker label text */
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between icon and text */
+}
+
+.promotion-form input[type="text"],
+.promotion-form input[type="number"],
+.promotion-form input[type="date"],
+.promotion-form select {
+  width: calc(100% - 24px); /* Account for padding */
+  padding: 12px; /* More padding */
+  border: 1px solid #ced4da; /* Lighter border */
+  border-radius: 6px; /* Slightly more rounded */
+  font-size: 1.05em; /* Slightly larger font */
+  box-sizing: border-box;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.promotion-form input[type="text"]:focus,
+.promotion-form input[type="number"]:focus,
+.promotion-form input[type="date"]:focus,
+.promotion-form select:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px; /* More space between buttons */
+  margin-top: 30px; /* More top margin */
+}
+
+.form-actions .btn {
+  padding: 12px 25px; /* More padding */
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-actions .btn-primary {
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
+.form-actions .btn-primary:hover {
+  background-color: #0056b3;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.form-actions .btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+}
+
+.form-actions .btn-secondary:hover {
+  background-color: #5a6268;
+  box-shadow: 0 4px 10px rgba(108, 117, 125, 0.3);
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.2em;
+  color: #666;
+}
+
+.error-message {
+  color: #dc3545;
+}
+
+.course-link {
+  font-size: 0.8em;
+  color: #6c757d;
+  margin-left: 10px;
+}

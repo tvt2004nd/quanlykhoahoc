@@ -1,0 +1,181 @@
+package com.example.backendAPI.service;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.example.backendAPI.domain.Courses;
+import com.example.backendAPI.domain.Teachers;
+import com.example.backendAPI.domain.Users;
+import com.example.backendAPI.repository.CourseRepository;
+import com.example.backendAPI.repository.TeacherRepository;
+import com.example.backendAPI.repository.UserRepository;
+
+@Service
+public class CourseService {
+    @Value("${file.upload-dir}")
+    private String uploadDir;
+    private final CourseRepository courseRepository;
+    private final TeacherRepository teacherRepository;
+    private final UserRepository userRepository; 
+
+    public CourseService(CourseRepository courseRepository, TeacherRepository teacherRepository, UserRepository userRepository) {
+        this.courseRepository = courseRepository;
+        this.teacherRepository = teacherRepository;
+        this.userRepository = userRepository;
+    }
+
+    public List<Courses> getAllCourses() {
+        return courseRepository.findAll();
+    }
+    public List<Courses> getCoursesByLoggedInTeacher() {
+        // Lấy thông tin người dùng hiện tại
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username;
+
+        if (principal instanceof UserDetails) {
+            username = ((UserDetails) principal).getUsername();
+        } else {
+            username = principal.toString();
+        }
+
+        // Tìm teacher theo email đăng nhập
+        Optional<Teachers> teacher = teacherRepository.findByUserEmail(username);
+        if (teacher.isEmpty()) {
+            throw new RuntimeException("Không tìm thấy teacher có email: " + username + " đang đăng nhập.");
+        }
+
+        // Trả về tất cả các khóa học của giáo viên này
+        return courseRepository.findByTeacher(teacher.get());
+    }
+    public void createCourse(Courses courses, MultipartFile imageCourse) {
+        // Lấy thông tin người dùng hiện tại
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String username;
+
+        if (principal instanceof UserDetails) {
+            username = ((UserDetails) principal).getUsername();
+        } else {
+            username = principal.toString();
+        }
+
+
+        Optional<Teachers> teacher = teacherRepository.findByUserEmail(username); 
+        if (teacher.isEmpty()) {
+            throw new RuntimeException("Không tìm thấy teacher có email: " + username);
+        }
+
+        // Gán thông tin cho course
+        courses.setTeacher(teacher.get());
+        courses.setStatus("Waiting");
+
+        // Xử lý ảnh nếu có
+        if (imageCourse != null && !imageCourse.isEmpty()) {
+            try {
+                Path uploadPath = Paths.get(uploadDir);
+                Files.createDirectories(uploadPath);
+
+                String filename = System.currentTimeMillis() + "_" + imageCourse.getOriginalFilename();
+                Path filePath = uploadPath.resolve(filename);
+
+                imageCourse.transferTo(filePath.toFile());
+                courses.setImage(filename);
+
+            } catch (Exception e) {
+                throw new RuntimeException("Lỗi upload ảnh trong createCourse: " + e.getMessage(), e);
+            }
+        }
+
+        // Lưu course vào DB
+        courseRepository.save(courses);
+    }
+
+    public Courses getCourseById(Integer id) {
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học có id: " + id));
+    }
+
+    public void deleteCourse(Integer id) {
+        Optional<Courses> course = courseRepository.findById(id);
+        courseRepository.delete(course.get());
+    }
+
+    public void updateCourse(Courses updatedCourse, Integer id, MultipartFile imageCourse) {
+        Courses existingCourse = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học với ID: " + id));
+
+        // Cập nhật các thông tin cơ bản
+        existingCourse.setCategory(updatedCourse.getCategory());
+        existingCourse.setDescription(updatedCourse.getDescription());
+        existingCourse.setName(updatedCourse.getName());
+        existingCourse.setPrice(updatedCourse.getPrice());
+
+        // Nếu người dùng upload ảnh mới
+        if (imageCourse != null && !imageCourse.isEmpty()) {
+            try {
+                Path uploadPath = Paths.get(uploadDir);
+                Files.createDirectories(uploadPath);
+
+                String filename = System.currentTimeMillis() + "_" + imageCourse.getOriginalFilename();
+                Path filePath = uploadPath.resolve(filename);
+                imageCourse.transferTo(filePath.toFile());
+
+                // Xóa ảnh cũ (nếu có)
+                if (existingCourse.getImage() != null) {
+                    Path oldImagePath = uploadPath.resolve(existingCourse.getImage());
+                    Files.deleteIfExists(oldImagePath);
+                }
+
+                existingCourse.setImage(filename);
+            } catch (Exception e) {
+                throw new RuntimeException("Lỗi upload ảnh: " + e.getMessage(), e);
+            }
+        }
+
+        courseRepository.save(existingCourse);
+    }
+
+    public void confirmCourseByAdmin(Integer id) {
+        Courses course = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học để xác nhận"));
+        course.setStatus("Activate");
+        courseRepository.save(course);
+    }
+    //lấy teacher bằng id ở bảng course
+    public Optional<Users> getUserByCourseId(Integer courseId) {
+        Optional<Courses> courseOpt = courseRepository.findById(courseId);
+        if (courseOpt.isEmpty()) {
+            return Optional.empty();
+        }
+
+        Teachers teacher = courseOpt.get().getTeacher();
+        if (teacher == null || teacher.getUser() == null) {
+            return Optional.empty();
+        }
+
+        return Optional.of(teacher.getUser());
+    }
+    // ẩn khóa học
+    public void hiddenCourseByTeacher(Integer id){
+         Courses course = courseRepository.findById(id) .orElseThrow(() -> new RuntimeException("Không tìm thấy khóa học để xác nhận"));
+         course.setStatus("Hidden");
+         courseRepository.save(course);
+    }
+
+    //lấy khóa học đã activate để hiển thị cho sinh viên
+    public List<Courses> getCourseForStudent(){
+        List<Courses> listCourse =courseRepository.findByStatus("Activate");
+        return  listCourse;
+    }
+    public List<Courses> findCoursesByTeacherId(Integer teacherId) {
+    return courseRepository.findByTeacher_Id(teacherId);
+}
+}

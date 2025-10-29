@@ -1,0 +1,132 @@
+/* ====================================
+   BIẾN MÀU VÀ BIẾN CHUNG MỚI (Trẻ trung, Năng động)
+   ==================================== */
+:root {
+  --primary-color: #00bfa5; /* Xanh Mint/Ngọc lục bảo nổi bật */
+  --secondary-color: #616161; /* Xám đậm */
+  --accent-color: #ffc107; /* Vàng chanh/cam nổi bật */
+  --text-color: #212121; /* Chữ tối */
+  --text-light: #757575; /* Chữ xám */
+  --bg-light: #f9fbe7; /* Nền trắng ngà rất nhẹ */
+  --bg-sidebar: #ffffff; /* Nền sidebar trắng */
+  --bg-header: #212121; /* Nền header đen hiện đại */
+  --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
+  --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.15); /* Đổ bóng khi hover */
+  --border-color: #e0e0e0; /* Màu viền nhẹ */
+  --sidebar-width: 250px;
+  --font-family-base: "Inter", "Arial", sans-serif;
+}
+
+/* ====================================
+   LAYOUT VÀ SIDEBAR
+   ==================================== */
+.admin-layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--sidebar-width); /* Khoảng trống cho Sidebar */
+  transition: padding-left 0.3s ease-in-out; /* Hiệu ứng chuyển Sidebar */
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  box-shadow: var(--shadow-light);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 999;
+  border-right: 1px solid var(--border-color);
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-title {
+  color: var(--primary-color); /* Màu tiêu đề Menu Chính */
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 1.5rem 1.5rem 0.5rem;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  padding: 0 0 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Hiệu ứng chuyển động mượt */
+  border-left: 5px solid transparent;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(0, 191, 165, 0.08); /* Nền hover từ màu Primary */
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  transform: translateX(5px); /* Hiệu ứng nhích nhẹ sang phải */
+}
+
+.sidebar-link.active {
+  background-color: rgba(0, 191, 165, 0.15);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05); /* Hiệu ứng chiều sâu nhẹ */
+}
+
+.link-icon {
+  font-size: 1.4rem;
+  margin-right: 1rem;
+  color: var(--secondary-color);
+  transition: color 0.3s;
+}
+
+.sidebar-link.active .link-icon {
+  color: var(--primary-color);
+}
+
+/* Nội dung trang */
+.admin-page-content {
+  padding: 2.5rem;
+  flex-grow: 1;
+  background-color: var(--bg-light);
+}
+
+.admin-page-content > div {
+  background-color: #ffffff;
+  padding: 3rem;
+  border-radius: 12px; /* Bo góc lớn hơn, mềm mại hơn */
+  box-shadow: var(--shadow-light);
+  min-height: calc(100vh - 120px - 5rem);
+  transition: box-shadow 0.3s ease;
+}
+
+/* ====================================
+   RESPONSIVE (Mobile) - Layout
+   ==================================== */
+@media (max-width: 992px) {
+  /* Ẩn Sidebar khi ở Mobile */
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* Kéo Main Content ra Full Width */
+  .admin-main-content {
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,16 @@
+/* TeacherFooter.css */
+.teacher-footer {
+  background-color: #1c1d1f;
+  color: #fff;
+  padding: 20px 40px; /* Nhất quán với header và main content */
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #3e4143;
+}
+
+/* Media queries cho di động */
+@media (max-width: 768px) {
+  .teacher-footer {
+    padding: 20px 15px;
+  }
+}

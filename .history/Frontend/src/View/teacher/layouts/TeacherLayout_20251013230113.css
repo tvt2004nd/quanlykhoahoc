@@ -1,0 +1,31 @@
+/* TeacherLayout.css - Tối ưu cho Header Sticky và Footer tĩnh */
+
+/* Định nghĩa biến CSS (nếu chưa có trong file khác) */
+:root {
+  --secondary-bg: #f7f9fa; /* Màu nền phụ */
+}
+
+/* 1. Container chính của toàn bộ layout */
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  /* Đảm bảo layout chiếm tối thiểu 100% chiều cao viewport */
+  min-height: 100vh;
+  background-color: var(--secondary-bg);
+}
+
+/* 2. Nội dung chính (phần giữa Header và Footer) */
+.teacher-main-content {
+  /* 💪 Mấu chốt: Cho phép phần nội dung chính mở rộng để lấp đầy không gian 
+     còn lại, đẩy TeacherFooter (static) xuống cuối cùng. */
+  flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
+  /* Không cần padding-top hay margin-top ở đây, vì đã xử lý ở .lessons-header 
+     trong Lessons.css để tránh xung đột. */
+}
+
+/* 3. Media Adjustments (Nếu cần) */
+@media (max-width: 768px) {
+  /* Không cần điều chỉnh layout framework quá nhiều */
+}

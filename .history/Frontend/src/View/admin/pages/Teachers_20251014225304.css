@@ -1,0 +1,314 @@
+/* General Styling & Page Layout */
+.teachers-page {
+  padding: 30px;
+  background-color: #f0f2f5; /* Slightly darker background for better contrast */
+  min-height: calc(100vh - 60px);
+  font-family: "Segoe UI", sans-serif;
+  color: #34495e; /* Darker text for readability */
+  margin-top: 20px; /* Adjusted margin-top for better spacing */
+  border-radius: 12px; /* More rounded corners for the page container */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+}
+
+.teachers-page h2 {
+  color: #2c3e50; /* Even darker heading */
+  margin-bottom: 30px; /* Increased margin for heading */
+  font-size: 2.5em; /* Larger heading */
+  font-weight: 700; /* Bolder heading */
+  border-bottom: 3px solid #e0e6ec; /* Thicker, lighter border */
+  padding-bottom: 15px;
+  text-align: center; /* Center align heading */
+}
+
+/* Button Styling */
+.btn {
+  margin: 8px 10px 8px 0; /* More balanced margins */
+  padding: 12px 25px; /* More padding for a larger touch area */
+  border: none;
+  border-radius: 10px; /* Even more rounded buttons */
+  cursor: pointer;
+  font-size: 1.05em; /* Slightly larger font */
+  font-weight: 600; /* Bolder button text */
+  transition: all 0.3s ease-in-out; /* Smoother transition */
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* More space between icon and text */
+}
+
+.btn:hover {
+  opacity: 0.95;
+  transform: translateY(-3px); /* More pronounced lift */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+}
+
+.btn-primary {
+  background-color: #3498db; /* A vibrant blue */
+  color: white;
+}
+
+.btn-success {
+  background-color: #2ecc71; /* A fresh green */
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #95a5a6; /* A neutral gray */
+  color: white;
+}
+
+.btn-warning {
+  background-color: #f39c12; /* A warm orange */
+  color: white; /* White text for better contrast */
+}
+
+.btn-danger {
+  background-color: #e74c3c; /* A strong red */
+  color: white;
+}
+
+/* Table Styling */
+.teacher-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 40px; /* More space above the table */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Enhanced table shadow */
+  border-radius: 12px; /* More rounded table corners */
+  overflow: hidden;
+  background-color: #ffffff; /* White background for table */
+}
+
+.teacher-table th,
+.teacher-table td {
+  padding: 15px 20px; /* More padding inside cells */
+  text-align: left;
+  border-bottom: 1px solid #ebf0f5; /* Lighter, more subtle border */
+}
+
+.teacher-table th {
+  background-color: #f4f7f9; /* Light gray header background */
+  color: #5d6d7e; /* Darker header text */
+  font-weight: 700; /* Bolder header text */
+  font-size: 1em; /* Slightly larger header font */
+  text-transform: uppercase;
+}
+
+.teacher-table tbody tr:hover {
+  background-color: #f9fcff; /* Very light blue on hover */
+  transform: translateY(-1px); /* Gentle lift on hover */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Soft shadow on hover */
+}
+
+.teacher-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Avatar Styling */
+.teacher-table .teacher-avatar {
+  width: 50px; /* Slightly smaller for table to save space */
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%; /* Perfectly round avatars */
+  border: 2px solid #ecf0f1; /* Thicker, subtle border */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Alert Modal Styling */
+.alert-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44, 62, 80, 0.7); /* Darker, more prominent overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.alert-form {
+  background: #ffffff;
+  padding: 35px 45px; /* Increased padding */
+  border-radius: 18px; /* Even more rounded corners */
+  width: 550px; /* Wider form */
+  max-width: 90%; /* Better responsiveness */
+  display: flex;
+  flex-direction: column;
+  gap: 22px; /* Increased gap */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); /* Stronger, more elegant shadow */
+  animation: fadeIn 0.4s ease-out; /* Slightly longer animation */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.alert-form h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 2.2em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.alert-form .form-group {
+  margin-bottom: 18px;
+}
+
+.alert-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #4a657c; /* Darker label color */
+  font-size: 1em;
+}
+
+.alert-form input[type="file"] {
+  padding: 12px;
+  border: 1px solid #dce1e6;
+  border-radius: 10px;
+  background-color: #f7f9fb;
+  cursor: pointer;
+  width: 100%; /* Ensure it takes full width */
+}
+
+.alert-form input,
+.alert-form textarea {
+  width: 100%;
+  padding: 14px 20px; /* More padding */
+  border-radius: 10px; /* Consistent rounded corners */
+  border: 1px solid #d4dbe2; /* Softer border color */
+  font-size: 1.05em;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  background-color: #ffffff;
+}
+
+.alert-form input:focus,
+.alert-form textarea:focus {
+  border-color: #3498db; /* Blue focus border */
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25); /* More prominent focus shadow */
+  background-color: #ffffff;
+}
+
+.alert-form textarea {
+  resize: vertical;
+  min-height: 120px; /* Taller textarea */
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px; /* More gap between buttons */
+  margin-top: 25px; /* More space above buttons */
+}
+
+.form-buttons .btn {
+  padding: 12px 30px; /* Larger buttons in form */
+  font-size: 1.1em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .teachers-page {
+    padding: 20px;
+  }
+  .teachers-page h2 {
+    font-size: 2em;
+  }
+  .teacher-table th,
+  .teacher-table td {
+    padding: 10px 12px;
+  }
+  .teacher-table .teacher-avatar {
+    width: 45px;
+    height: 45px;
+  }
+  .alert-form {
+    padding: 30px;
+    gap: 18px;
+    width: 95%;
+  }
+  .alert-form h3 {
+    font-size: 2em;
+  }
+  .form-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-buttons .btn {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
+
+/* ========== 🔍 Search Bar Styling ========== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: 25px 0 30px; /* Increased top/bottom margin */
+  background: #ffffff; /* White background for search bar */
+  border-radius: 30px; /* More rounded search bar */
+  padding: 10px 18px; /* Increased padding */
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08); /* Stronger, softer shadow */
+  width: 100%;
+  max-width: 450px; /* Slightly wider search bar */
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid #e0e6ec; /* Subtle border */
+}
+
+.search-bar:focus-within {
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25); /* Blue shadow on focus */
+  border-color: #3498db; /* Blue border on focus */
+}
+
+.search-icon {
+  color: #3498db; /* Match button primary blue */
+  margin-right: 12px;
+  font-size: 1.15rem; /* Slightly larger icon */
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1.05em; /* Slightly larger font */
+  color: #34495e;
+}
+
+.search-bar input::placeholder {
+  color: #95a5a6; /* Softer placeholder color */
+}
+
+/* ========== Avatar Preview ========== */
+.avatar-preview {
+  display: block;
+  margin-top: 15px; /* More space above preview */
+  width: 110px; /* Slightly larger preview */
+  height: 110px;
+  border-radius: 12px; /* Consistent rounded corners */
+  object-fit: cover;
+  border: 2px solid #dce1e6; /* Thicker, softer border */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); /* Enhanced shadow */
+}
+
+/* Override .teacher-avatar for table specifically if needed */
+.teacher-table .teacher-avatar {
+  width: 50px; /* Keep it consistent for table */
+  height: 50px;
+  border-radius: 50%; /* Make it round */
+  object-fit: cover;
+  border: 2px solid #ecf0f1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

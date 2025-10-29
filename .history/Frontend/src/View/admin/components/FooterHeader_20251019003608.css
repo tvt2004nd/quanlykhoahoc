@@ -1,0 +1,110 @@
+/* AdminFooterHeader.css */ /* This is a mental note, actual filename is FooterHeader.css */
+
+/* AdminHeader.css */
+.admin-admin-header {
+  /* Prefix added */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: fixed; /* Changed from sticky to fixed */
+  top: 0;
+  left: 0; /* Added to ensure it starts from the left edge */
+  right: 0; /* Added to ensure it spans to the right edge */
+  z-index: 1000;
+  width: 1600px; /* Ensured full width */
+  box-sizing: border-box;
+}
+
+.admin-header-brand {
+  /* Prefix added */
+  display: flex;
+  align-items: center;
+}
+
+.admin-brand-icon {
+  /* Prefix added */
+  font-size: 28px;
+  margin-right: 10px;
+  color: #4a69bd;
+}
+
+.admin-brand-title {
+  /* Prefix added */
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+/* AdminFooter.css */
+.admin-admin-footer {
+  /* Prefix added */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  color: #666;
+  font-size: 14px;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-admin-footer p {
+  /* Prefix added to parent selector */
+  margin: 0;
+  flex-grow: 1;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 768px) {
+  .admin-admin-footer p {
+    /* Prefix added to parent selector */
+    margin-bottom: 0;
+  }
+}
+
+.admin-admin-footer strong {
+  /* Prefix added to parent selector */
+  color: #333;
+}
+
+.admin-footer-links {
+  /* Prefix added */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+}
+
+.admin-footer-links a {
+  /* Prefix added to parent selector */
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.admin-footer-links a:hover {
+  /* Prefix added to parent selector */
+  color: #0056b3;
+}
+
+.admin-footer-links .admin-separator {
+  /* Prefix added */
+  color: #ccc;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .admin-footer-links .admin-separator {
+    /* Prefix added to parent selector */
+    display: inline;
+  }
+}

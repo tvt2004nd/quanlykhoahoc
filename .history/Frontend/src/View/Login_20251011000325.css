@@ -1,0 +1,412 @@
+:root {
+  --primary-color: #6a5acd; /* Thistle / MediumPurple */
+  --secondary-color: #8a2be2; /* Blue Violet */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-light: #ffffff;
+  --bg-gradient-start: #a3c2f0; /* Light Steel Blue */
+  --bg-gradient-end: #b3a0f7; /* Lavender / Light Purple */
+  --border-light: #e0e0e0;
+  --error-color: #e74c3c; /* Alizarin Red */
+  --success-color: #2ecc71; /* Emerald Green */
+  --link-color: #6a5acd;
+  --link-hover-color: #8a2be2;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  color: var(--text-dark);
+  overflow: hidden; /* Prevent scrollbars */
+}
+
+.modern-split-container {
+  display: flex;
+  width: 900px;
+  height: 550px;
+  background-color: var(--bg-light);
+  border-radius: 15px;
+  overflow: hidden; /* Ensures rounded corners */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeInScale 0.8s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.form-pane {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative; /* For error/success text positioning if needed */
+}
+
+.form-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.modern-auth-form {
+  width: 100%;
+  max-width: 320px; /* Constrain form width */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.modern-input-field {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-size: 16px;
+  color: var(--text-dark);
+  background-color: #f9f9f9;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box; /* Include padding/border in element's total width/height */
+}
+
+.modern-input-field::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.modern-input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(106, 90, 205, 0.25);
+  outline: none; /* Remove default outline */
+}
+
+.modern-action-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--primary-color);
+  color: var(--bg-light);
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 8px 20px rgba(106, 90, 205, 0.25);
+}
+
+.modern-action-btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(138, 43, 226, 0.35);
+}
+
+.modern-action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(106, 90, 205, 0.2);
+}
+
+.form-footer-links {
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.form-footer-links p {
+  color: var(--text-light);
+  margin: 0; /* Remove default paragraph margin */
+}
+
+.modern-link {
+  color: var(--link-color);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.modern-link:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+.error-text {
+  color: var(--error-color);
+  margin-top: 10px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+  text-align: left; /* Align error/success text to left within its max-width */
+  width: 100%;
+  max-width: 320px; /* Match form width */
+}
+
+.success-text {
+  color: var(--success-color);
+  margin-top: 10px;
+  font-size: 14px;
+  animation: fadeIn 0.4s ease-out;
+  text-align: left;
+  width: 100%;
+  max-width: 320px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-section {
+  flex: 1;
+  /* Ensure this path is correct relative to your CSS file */
+  background: url("../public/image/welcome2.jpg") no-repeat center center/cover; /* Corrected path assuming public/image */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Align content to bottom */
+  align-items: flex-start; /* Align content to left */
+  padding: 40px;
+  color: var(--bg-light);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  position: relative;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.welcome-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    /* Darker at the bottom */ rgba(0, 0, 0, 0) 50% /* Transparent at the top */
+  );
+  z-index: 1; /* Ensure gradient is above image but below text */
+}
+
+.welcome-text,
+.welcome-subtext {
+  position: relative;
+  z-index: 2; /* Ensure text is above gradient */
+  text-align: left;
+}
+
+.welcome-text {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.welcome-subtext {
+  font-size: 19px;
+  opacity: 0.95;
+  max-width: 90%;
+  line-height: 1.5;
+}
+
+/* -------------------------------------
+   RESPONSIVE DESIGN
+   ------------------------------------- */
+
+/* Tablet and smaller desktops */
+@media (max-width: 880px) {
+  .modern-split-container {
+    flex-direction: column; /* Stack vertically */
+    width: 90%;
+    height: auto; /* Adjust height dynamically */
+    min-height: unset;
+    max-width: 450px; /* Max width for single column layout */
+    border-radius: 15px;
+  }
+
+  .form-pane {
+    padding: 30px;
+    order: 2; /* Form below welcome section */
+  }
+
+  .form-title {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .modern-auth-form {
+    max-width: 300px; /* Adjust form width */
+    gap: 18px;
+  }
+
+  .modern-action-btn {
+    margin-top: 18px;
+  }
+
+  .welcome-section {
+    order: 1; /* Welcome section above form */
+    height: 250px; /* Fixed height for welcome section */
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 0; /* Remove bottom right radius for stacked layout */
+    border-bottom-left-radius: 0; /* Remove bottom left radius for stacked layout */
+  }
+
+  .welcome-section::before {
+    background: rgba(0, 0, 0, 0.5); /* Simpler overlay for smaller screens */
+  }
+
+  .welcome-text {
+    font-size: 32px;
+  }
+
+  .welcome-subtext {
+    font-size: 17px;
+    max-width: 90%;
+  }
+
+  .form-footer-links {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column; /* Stack links vertically */
+    gap: 8px;
+  }
+
+  .error-text,
+  .success-text {
+    max-width: 300px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .modern-split-container {
+    width: 100%;
+    min-height: 100vh; /* Full height on mobile */
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body {
+    align-items: flex-start; /* Align content to top */
+    background: var(--bg-light); /* Solid background on mobile */
+  }
+
+  .form-pane {
+    padding: 25px 15px;
+  }
+
+  .form-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .modern-auth-form {
+    max-width: 280px;
+    gap: 15px;
+  }
+
+  .modern-action-btn {
+    margin-top: 15px;
+  }
+
+  .welcome-section {
+    height: 180px;
+    padding: 20px;
+    border-radius: 0; /* No border-radius on full-width mobile */
+  }
+
+  .welcome-text {
+    font-size: 28px;
+  }
+
+  .welcome-subtext {
+    font-size: 15px;
+  }
+
+  .error-text,
+  .success-text {
+    max-width: 280px;
+  }
+}
+
+/* Styles for single form view (e.g., when Register is the only visible part) */
+.modern-split-container.single-form-view {
+  width: 450px; /* Set a specific width for the single form */
+  height: auto;
+  min-height: 600px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row; /* Keep flex-direction row, but it will only have one child */
+}
+
+.modern-split-container.single-form-view .form-pane {
+  flex: none; /* Do not grow/shrink */
+  width: 100%; /* Take full width of its container (450px) */
+  max-width: none; /* Remove max-width constraint for form-pane itself */
+  padding: 40px; /* Restore padding */
+}
+
+.modern-split-container.single-form-view .welcome-section {
+  display: none; /* Hide welcome section in single form view */
+}
+
+/* Specific adjustments for Register form or other single forms */
+.form-pane .sub-title {
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.form-pane .form-title {
+  margin-bottom: 25px; /* Slightly adjusted for better spacing */
+}
+
+.modern-auth-form.register-form {
+  gap: 15px; /* Tighter spacing for register form fields */
+}
+
+.modern-auth-form.register-form .modern-action-btn {
+  margin-top: 15px; /* Slightly less margin for register button */
+}
+
+.form-pane .form-footer-links {
+  margin-top: 25px;
+}

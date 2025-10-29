@@ -1,0 +1,21 @@
+package com.example.backendAPI.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.example.backendAPI.domain.Lessons;
+import com.example.backendAPI.repository.LessonRepository;
+
+@Service
+public class LessonService {
+    private final LessonRepository lessonRepository;
+    public LessonService(LessonRepository lessonRepository){
+        this.lessonRepository=lessonRepository;
+
+    }
+    public List<Lessons> getAllLessonByCourseId(Integer id){
+        List<Lessons> lessons=lessonRepository.getLessonByCourse(id);
+        
+    }
+}

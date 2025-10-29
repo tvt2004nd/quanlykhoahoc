@@ -1,0 +1,209 @@
+/* TeacherHeader.css - Professional and responsive design for Teacher Layout Header */
+
+:root {
+  /* Định nghĩa các biến cần thiết cho bố cục và màu sắc */
+  --primary: #5624d0; /* Udemy Purple */
+  --primary-dark: #401b9c;
+  --card-bg: #fff;
+  --text-dark: #29303b;
+  --text-medium: #6a6f73;
+  --border-color: #d1d7dc;
+
+  /* Kích thước Header ĐỒNG BỘ (quan trọng cho việc bù trừ padding) */
+  --header-desktop-height: 80px;
+  --header-tablet-height: 120px;
+  --header-mobile-height: 55px;
+}
+
+/* 1. Thanh Navbar Chính */
+.teacher-navbar {
+  /* Mấu chốt: Header luôn dính ở trên cùng */
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  /* Áp dụng chiều cao Desktop */
+  height: var(--header-desktop-height);
+
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Thêm bóng nhẹ */
+  border-bottom: 1px solid var(--border-color);
+
+  /* Đảm bảo Header luôn nằm trên nội dung cuộn (quan trọng!) */
+  z-index: 900;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-sizing: border-box;
+  transition: height 0.3s ease; /* Hiệu ứng chuyển đổi mượt mà */
+}
+
+/* 2. Logo và Tên Ứng dụng */
+.teacher-logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.teacher-logo {
+  height: 30px;
+  width: auto;
+}
+
+.teacher-app-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+/* 3. Phần Menu/Navigation */
+.teacher-nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.teacher-nav-item a {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 5px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.teacher-nav-item a:hover {
+  color: var(--primary);
+}
+
+.teacher-nav-item a.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* 4. Phần Người Dùng */
+.teacher-user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.teacher-user-dropdown {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.teacher-user-dropdown:hover {
+  background-color: #f7f9fa;
+}
+
+.teacher-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.teacher-username {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.teacher-dropdown-arrow {
+  font-size: 0.8rem;
+  color: var(--text-medium);
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 992px) {
+  .teacher-navbar {
+    /* Áp dụng chiều cao Tablet (ví dụ: khi menu stack) */
+    height: var(--header-tablet-height);
+    padding: 15px 20px;
+    flex-direction: column; /* Stack các phần tử dọc */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .teacher-logo-section,
+  .teacher-user-section,
+  .teacher-nav-links {
+    width: 100%; /* Đảm bảo các phần tử chiếm toàn bộ chiều rộng */
+    justify-content: space-between;
+  }
+
+  .teacher-nav-links {
+    justify-content: space-around; /* Căn đều các link */
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .teacher-nav-item a {
+    font-size: 0.95rem;
+  }
+
+  .teacher-user-section {
+    position: absolute; /* Đẩy phần user lên góc trên cùng bên phải */
+    top: 15px;
+    right: 20px;
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-navbar {
+    /* Áp dụng chiều cao Mobile */
+    height: var(--header-mobile-height);
+    flex-direction: row; /* Trở lại bố cục ngang */
+    align-items: center;
+    padding: 0 15px;
+    justify-content: space-between;
+  }
+
+  .teacher-nav-links {
+    /* Ẩn menu chính trên mobile (Thường được thay bằng menu burger) */
+    display: none;
+  }
+
+  .teacher-app-name {
+    font-size: 1.2rem;
+  }
+
+  .teacher-logo {
+    height: 25px;
+  }
+
+  .teacher-user-section {
+    /* Đưa user section vào luồng bình thường */
+    position: static;
+    width: auto;
+    gap: 5px;
+  }
+
+  .teacher-username {
+    display: none; /* Ẩn tên người dùng trên mobile */
+  }
+
+  .teacher-user-avatar {
+    width: 35px;
+    height: 35px;
+  }
+}

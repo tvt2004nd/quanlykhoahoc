@@ -1,0 +1,49 @@
+/* TeacherLayout.css */
+:root {
+  --primary-bg: #f0f2f5;
+  --content-bg: #ffffff;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  /* Removed fixed height variables for header/footer */
+}
+
+.teacher-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+.teacher-main-content {
+  flex-grow: 1;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* Removed padding-top and padding-bottom specific to fixed header/footer */
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 20px; /* Add some general top padding */
+  padding-bottom: 20px; /* Add some general bottom padding */
+}
+
+/* Responsive adjustments for main content padding */
+@media (max-width: 900px) {
+  .teacher-main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}

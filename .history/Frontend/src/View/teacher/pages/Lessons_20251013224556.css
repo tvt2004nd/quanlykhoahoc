@@ -1,0 +1,899 @@
+/* Lessons.css - Professional and responsive design */
+
+:root {
+  --primary: #5624d0; /* Udemy Purple */
+  --primary-dark: #401b9c; /* Darker Purple */
+  --accent: #a435f0; /* Lighter Purple/Pink */
+  --secondary-bg: #f7f9fa; /* Light Grey Background */
+  --card-bg: #fff; /* White Card Background */
+  --text-dark: #29303b; /* Dark Grey Text */
+  --text-medium: #6a6f73; /* Medium Grey Text */
+  --text-light: #8a8a8a; /* Light Grey Text */
+  --border-color: #d1d7dc; /* Light Grey Border */
+  --border-radius: 10px; /* Slightly less rounded for modern look */
+  --box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05); /* Soft Shadow */
+  --box-shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.1); /* Medium Shadow */
+  --hover-shadow: 0 8px 20px rgba(86, 36, 208, 0.1); /* Primary Hover Shadow */
+  --focus-ring: rgba(86, 36, 208, 0.25); /* Primary Focus Ring */
+  --active-lesson-bg: linear-gradient(90deg, var(--primary), var(--accent));
+  --active-lesson-text: #ffffff;
+  --button-primary-bg: var(--primary);
+  --button-primary-text: #ffffff;
+  --button-secondary-bg: #e9ecef;
+  --button-secondary-text: var(--text-dark);
+  --success-color: #28a745;
+  --error-color: #dc3545;
+}
+
+/* Base Container Styling */
+.lessons-container {
+  width: 100%; /* Chiều rộng 100% của phần tử cha (teacher-main-content) */
+  max-width: 1280px; /* Giới hạn chiều rộng tối đa cho nội dung chính */
+  margin: 0 auto; /* Căn giữa container trong main-content */
+  padding: 0 20px 40px 20px; /* Padding tổng thể, bottom đủ để footer không bị dính */
+  background: var(--secondary-bg);
+  box-sizing: border-box;
+  /* Dòng điều chỉnh quan trọng: min-height để tính toán động */
+  /* min-height của lessons-container sẽ bằng chiều cao viewport trừ đi
+     chiều cao hiện tại của header, footer và padding-bottom của chính lessons-container */
+  min-height: calc(
+    100vh - var(--current-header-height) - var(--current-footer-height) - 40px
+  );
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header Styling */
+.lessons-header {
+  margin: 40px 0 28px 0; /* Khoảng cách trên và dưới tiêu đề trang */
+  padding-left: 4px; /* Căn lề nhẹ */
+  animation: slideInLeft 0.7s ease-out;
+}
+
+.lessons-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.lessons-header .course-title-highlight {
+  background: linear-gradient(90deg, var(--primary), var(--accent) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main Grid Layout */
+.lessons-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Sidebar 1/3, Main content 2/3 */
+  gap: 30px; /* Khoảng cách giữa các cột */
+  align-items: start; /* Căn nội dung lên đầu */
+}
+
+/* Left Panel - Sidebar */
+.lessons-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Khoảng cách giữa các card trong sidebar */
+  /* Loại bỏ các thuộc tính sticky/fixed */
+  /* position: static; */
+  /* top: auto; */
+  /* max-height: none; */
+  /* overflow-y: visible; */
+  padding-right: 0; /* Không cần padding-right */
+}
+
+.course-info-card,
+.lesson-list-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-light);
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.course-info-card:hover,
+.lesson-list-card:hover {
+  box-shadow: var(--box-shadow-medium);
+}
+
+.course-info-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-top: 0;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.course-sidebar-description {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  line-height: 1.6;
+  max-height: 100px; /* Giới hạn chiều cao mô tả */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4; /* Hiển thị tối đa 4 dòng */
+  -webkit-box-orient: vertical;
+}
+
+.lesson-list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  border-bottom: 3px solid var(--primary); /* Đường viền dưới đậm hơn */
+  padding-bottom: 8px;
+}
+
+.lesson-list-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.add-lesson-btn {
+  background: var(--primary);
+  color: var(--button-primary-text);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(86, 36, 208, 0.1);
+  outline: none; /* Loại bỏ outline khi focus */
+}
+
+.add-lesson-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(86, 36, 208, 0.2);
+}
+.add-lesson-btn:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.lesson-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lesson-item {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  background-color: #fcfcfc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.lesson-item:hover:not(.active) {
+  background-color: #eff3f7;
+  transform: translateX(3px);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  box-shadow: 0 1px 5px rgba(86, 36, 208, 0.05);
+}
+
+.lesson-item.active {
+  background: var(--active-lesson-bg);
+  color: var(--active-lesson-text);
+  font-weight: 600;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(86, 36, 208, 0.2);
+  transform: translateX(0);
+}
+
+.lesson-item.active::before {
+  content: "▶"; /* Icon play */
+  position: absolute;
+  left: 8px;
+  font-size: 0.8em;
+  transform: translateY(0);
+  color: var(--active-lesson-text);
+}
+.lesson-item.active .lesson-title-clickable {
+  padding-left: 22px; /* Tạo khoảng trống cho icon */
+}
+
+.lesson-title-clickable {
+  flex-grow: 1; /* Cho phép tiêu đề chiếm không gian còn lại */
+  padding-right: 10px; /* Khoảng cách giữa tiêu đề và nút */
+  white-space: nowrap; /* Ngăn tiêu đề xuống dòng */
+  overflow: hidden; /* Ẩn phần bị tràn */
+  text-overflow: ellipsis; /* Hiển thị dấu ... nếu tràn */
+}
+
+.lesson-actions {
+  display: flex;
+  gap: 8px; /* Khoảng cách giữa các nút sửa/xóa */
+  flex-shrink: 0; /* Ngăn các nút bị co lại */
+}
+
+.edit-lesson-btn,
+.delete-lesson-btn {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  border: none; /* Bỏ border mặc định */
+  outline: none;
+}
+
+.edit-lesson-btn {
+  background: #007bff; /* Màu xanh cho sửa */
+  color: white;
+}
+.edit-lesson-btn:hover {
+  background: #0056b3;
+}
+.edit-lesson-btn:focus {
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.delete-lesson-btn {
+  background: #dc3545; /* Màu đỏ cho xóa */
+  color: white;
+}
+.delete-lesson-btn:hover {
+  background: #bd2130;
+}
+.delete-lesson-btn:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+.no-lessons-message {
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Right Panel - Video Player and Comments */
+.lessons-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.video-player-section,
+.comments-section {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-light);
+  padding: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.video-player-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* Tỷ lệ khung hình 16:9 */
+  height: 0;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow-medium);
+  margin-bottom: 20px;
+}
+
+.lesson-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover; /* Đảm bảo video lấp đầy khung mà không bị méo */
+}
+
+.no-video-message,
+.no-lesson-selected {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f8f8f8;
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  color: var(--text-light);
+}
+.no-video-message h2,
+.no-lesson-selected h2 {
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+.no-video-message p,
+.no-lesson-selected p {
+  font-size: 1rem;
+  color: var(--text-medium);
+  margin-bottom: 20px;
+}
+.no-video-message img,
+.no-lesson-selected img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 8px;
+  opacity: 0.7;
+  margin-top: 15px;
+}
+
+/* Comments Section */
+.comments-section h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comment-input {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.comment-input textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.comment-input textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.comment-input button {
+  align-self: flex-end; /* Căn nút sang phải */
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(86, 36, 208, 0.15);
+  outline: none;
+}
+
+.comment-input button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(86, 36, 208, 0.25);
+}
+.comment-input button:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.comment-item {
+  background-color: #fdfdfd;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.comment-item p {
+  margin: 0 0 8px 0;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.comment-item strong {
+  color: var(--primary-dark);
+}
+
+.comment-item .comment-date {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  display: block;
+  text-align: right;
+}
+
+/* --- Lesson Add/Edit Form Modal --- */
+.lesson-form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.lesson-form-modal-content {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 35px 40px;
+  box-shadow: var(--box-shadow-medium);
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  animation: slideInTop 0.4s ease-out;
+  border: 1px solid var(--primary);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-medium);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+  outline: none;
+}
+
+.modal-close-btn:hover {
+  color: var(--error-color);
+}
+.modal-close-btn:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.lesson-form-modal-content h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 30px;
+  text-align: center;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="file"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Video Preview in Form */
+.video-preview-wrapper {
+  margin-top: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f0f6fb;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+.video-preview-player {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  background-color: black;
+}
+
+.video-preview-text {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.form-actions button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border: none;
+  outline: none;
+}
+
+.form-actions button[type="submit"] {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.form-actions button[type="submit"]:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(86, 36, 208, 0.2);
+}
+.form-actions button[type="submit"]:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-actions button[type="button"] {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: 1px solid var(--border-color);
+}
+
+.form-actions button[type="button"]:hover {
+  background: #dee2e6;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+.form-actions button[type="button"]:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+  .lessons-container {
+    max-width: 1000px; /* Giảm max-width cho màn hình nhỏ hơn */
+  }
+  .lessons-content-grid {
+    grid-template-columns: 1fr 2fr; /* Giữ tỷ lệ 1/3, 2/3 */
+  }
+  .lesson-form-modal-content {
+    max-width: 500px;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 992px) {
+  .lessons-container {
+    padding: 0 25px 40px 25px; /* Giảm padding ngang */
+  }
+  .lessons-header h1 {
+    font-size: 2.2rem;
+  }
+  .lessons-content-grid {
+    grid-template-columns: 1fr; /* Stack cột trên màn hình nhỏ hơn */
+    gap: 25px;
+  }
+  .lessons-sidebar {
+    /* Khi stacked, sidebar không còn need sticky */
+    position: static;
+    top: auto;
+    max-height: none;
+  }
+  .course-info-card,
+  .lesson-list-card,
+  .video-player-section,
+  .comments-section {
+    padding: 20px;
+  }
+  .course-info-card h3 {
+    font-size: 1.25rem;
+  }
+  .course-sidebar-description {
+    font-size: 0.9rem;
+  }
+  .lesson-list-card h4 {
+    font-size: 1.15rem;
+  }
+  .lesson-item {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+  }
+  .lesson-item.active .lesson-title-clickable {
+    padding-left: 18px;
+  }
+  .video-player-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .comments-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  .lesson-form-modal-content {
+    max-width: 90%;
+    padding: 25px;
+  }
+  .lesson-form-modal-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+  }
+  .form-actions {
+    flex-direction: column; /* Stack nút hành động */
+    align-items: stretch;
+  }
+  .form-actions button {
+    width: 100%;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lessons-container {
+    padding: 0 15px 30px 15px;
+  }
+  .lessons-header h1 {
+    font-size: 1.8rem;
+    letter-spacing: -0.8px;
+    margin: 30px 0 20px 0;
+  }
+  .course-info-card,
+  .lesson-list-card,
+  .video-player-section,
+  .comments-section {
+    padding: 18px;
+  }
+  .course-info-card h3 {
+    font-size: 1.1rem;
+    margin-top: 10px;
+    margin-bottom: 8px;
+  }
+  .course-sidebar-description {
+    font-size: 0.85rem;
+    max-height: 80px;
+    -webkit-line-clamp: 3;
+  }
+  .lesson-list-card h4 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .add-lesson-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .lesson-item {
+    font-size: 0.85rem;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+  }
+  .lesson-item.active .lesson-title-clickable {
+    padding-left: 15px;
+  }
+  .edit-lesson-btn,
+  .delete-lesson-btn {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+  .video-player-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  .comments-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+  }
+  .comment-input textarea {
+    min-height: 80px;
+    padding: 12px;
+  }
+  .comment-input button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .comment-item {
+    padding: 12px 15px;
+  }
+  .comment-item p {
+    font-size: 0.9rem;
+  }
+  .comment-item .comment-date {
+    font-size: 0.75rem;
+  }
+  .lesson-form-modal-content h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    font-size: 0.9rem;
+  }
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .lessons-container {
+    padding: 0 10px 20px 10px;
+  }
+  .lessons-header h1 {
+    font-size: 1.5rem;
+    margin: 20px 0 15px 0;
+    letter-spacing: -0.5px;
+  }
+  .course-info-card,
+  .lesson-list-card,
+  .video-player-section,
+  .comments-section {
+    padding: 15px;
+  }
+  .course-info-card h3 {
+    font-size: 1rem;
+    margin-top: 10px;
+    margin-bottom: 8px;
+  }
+  .course-sidebar-description {
+    font-size: 0.8rem;
+    max-height: 60px;
+    -webkit-line-clamp: 2;
+  }
+  .lesson-list-card h4 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+  }
+  .add-lesson-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+  .lesson-item {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+  }
+  .lesson-item.active .lesson-title-clickable {
+    padding-left: 12px;
+  }
+  .edit-lesson-btn,
+  .delete-lesson-btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+  .video-player-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  .comments-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+  }
+  .comment-input textarea {
+    min-height: 70px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  .comment-input button {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+  }
+  .lesson-form-modal-content h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Utility classes for loading/error states */
+.lessons-container.loading-state,
+.lessons-container.error-state,
+.lessons-container.no-data-state {
+  text-align: center;
+  padding-top: 50px;
+  font-size: 1.2rem;
+  color: var(--text-medium);
+}
+.lessons-container.error-state {
+  color: var(--error-color);
+  font-weight: 600;
+}
+
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: var(--primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
